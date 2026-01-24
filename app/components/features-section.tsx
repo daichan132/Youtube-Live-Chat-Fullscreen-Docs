@@ -78,7 +78,7 @@ export function FeatureSection() {
 
   return (
     <LazyMotion features={domAnimation} strict>
-      <section id="features" className="relative pt-24 pb-32 px-6 sm:px-10">
+      <section id="features" className="relative h-screen flex flex-col justify-center px-6 sm:px-10 snap-start snap-always">
         <div className="relative">
           <m.h2
             className="text-center text-2xl sm:text-3xl font-semibold mb-16"

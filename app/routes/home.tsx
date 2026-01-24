@@ -41,7 +41,7 @@ export default function Index() {
       <ThemeToggle />
       <LanguageSwitcher />
 
-      <main className="relative pb-12">
+      <main className="relative h-screen overflow-y-auto snap-y snap-mandatory">
         <HeroSection />
         <FeatureSection />
         <SupportSection />
