@@ -6,6 +6,7 @@ import { LanguageSwitcher } from "~/components/ui/language-switcher";
 import { HeroSection } from "~/components/hero-section";
 import { FeatureSection } from "~/components/features-section";
 import { SupportSection } from "~/components/support-section";
+import { NoiseBackground } from "~/components/ui/noise-background";
 
 /* -------------------------------------------------------------------------- */
 /*                                  meta                                      */
@@ -35,18 +36,14 @@ export default function Index() {
 
   return (
     <>
+      <NoiseBackground />
       <GlowCursor />
       <ThemeToggle />
       <LanguageSwitcher />
 
-      <main className="min-h-screen relative pb-12 geometric-accent">
-        {/* ヒーローセクション */}
+      <main className="relative pb-12">
         <HeroSection />
-
-        {/* 特徴セクション */}
         <FeatureSection />
-
-        {/* サポートセクション */}
         <SupportSection />
       </main>
     </>

@@ -15,8 +15,6 @@ const languages = Object.entries(languageCodes).map(([code, name]) => ({ code, n
 export function LanguageSwitcher() {
   const { i18n } = useTranslation();
 
-  // Find the current language object based on i18n.language
-  // Fallback to English if the current language isn't in our list
   const currentLanguage = languages.find(lang => i18n.language?.startsWith(lang.code)) || languages[0];
 
   const switchLanguage = (langCode: string) => {
@@ -24,29 +22,22 @@ export function LanguageSwitcher() {
   };
 
   return (
-    <div className="fixed top-6 left-6 z-[10002] group">
+    <div className="fixed top-6 left-6 z-[10002]">
       <Select value={currentLanguage.code} onValueChange={switchLanguage}>
         <SelectTrigger
-          className="relative h-11 px-4 rounded-lg bg-card/80 backdrop-blur-md border border-border/40 shadow-md flex items-center justify-center transition-all duration-300 cursor-pointer focus:ring-2 focus:ring-primary focus:ring-offset-2 hover:bg-card/90 hover:shadow-lg hover:scale-[1.02] group"
+          className="h-11 px-4 rounded-full bg-white/40 dark:bg-white/10 backdrop-blur-2xl border border-white/50 dark:border-white/20 shadow-lg shadow-black/5 transition-all duration-150 cursor-pointer focus:ring-2 focus:ring-primary focus:ring-offset-2 hover:bg-white/60 dark:hover:bg-white/20 hover:shadow-xl active:scale-95"
           aria-label="Change language"
         >
-          <div className="absolute inset-0 bg-gradient-to-br from-primary/3 to-accent/3 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-          <div className="relative z-10 flex items-center gap-2">
-            <SelectValue placeholder={currentLanguage.name} />
-          </div>
+          <SelectValue placeholder={currentLanguage.name} />
         </SelectTrigger>
-        <SelectContent className="bg-popover/95 backdrop-blur-md border border-border/50 rounded-lg shadow-xl">
-          {/* Map over the languages array to create SelectItems */}
+        <SelectContent className="bg-white/70 dark:bg-neutral-900/70 backdrop-blur-2xl border border-white/50 dark:border-white/20 rounded-2xl shadow-xl">
           {languages.map((lang) => (
             <SelectItem
               key={lang.code}
               value={lang.code}
-              className="text-popover-foreground hover:bg-primary/10 hover:text-primary focus:bg-primary/10 focus:text-primary cursor-pointer transition-all duration-200 relative group"
+              className="cursor-pointer rounded-xl"
             >
-              <div className="flex items-center gap-2">
-                <div className="w-1 h-1 bg-accent/60 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-200"></div>
-                {lang.name}
-              </div>
+              {lang.name}
             </SelectItem>
           ))}
         </SelectContent>

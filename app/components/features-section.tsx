@@ -1,7 +1,24 @@
 import { LazyMotion, domAnimation, m } from "framer-motion";
 import { FaComments, FaEdit, FaArrowsAlt } from "react-icons/fa";
-import { fadeUp } from "~/lib/animations";
 import { useTranslation } from "react-i18next";
+
+const snappyTransition = {
+  type: "spring",
+  stiffness: 400,
+  damping: 30,
+};
+
+const cardVariants = {
+  hidden: { opacity: 0, y: 30 },
+  visible: (i: number) => ({
+    opacity: 1,
+    y: 0,
+    transition: {
+      ...snappyTransition,
+      delay: i * 0.1,
+    },
+  }),
+};
 
 interface FeatureCardProps {
   icon: React.ReactNode;
@@ -14,27 +31,28 @@ export function FeatureCard({ icon, title, desc, index }: FeatureCardProps) {
   return (
     <m.article
       custom={index}
-      variants={fadeUp}
+      variants={cardVariants}
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount: 0.2 }}
-      className="rounded-2xl border border-border bg-card/95 backdrop-blur p-8 flex flex-col items-center text-center gap-4 hover:shadow-xl hover:shadow-primary/15 hover:scale-[1.03] hover:-rotate-1 transition-all duration-500 focus-within:ring-2 focus-within:ring-primary relative overflow-hidden group"
+      viewport={{ once: true, amount: 0.3 }}
+      whileHover={{ y: -6, transition: { type: "spring", stiffness: 400, damping: 25 } }}
       tabIndex={0}
+      className="group relative p-8 rounded-3xl bg-white/40 dark:bg-white/5 backdrop-blur-2xl border border-white/50 dark:border-white/10 shadow-xl shadow-black/5 hover:shadow-2xl hover:bg-white/60 dark:hover:bg-white/10 transition-all duration-200 focus-within:ring-2 focus-within:ring-primary focus-within:ring-offset-2 overflow-hidden"
     >
-      <div className="absolute -top-3 -right-3 w-8 h-8 bg-accent/20 rounded-full group-hover:scale-150 transition-transform duration-500"></div>
-      <div className="absolute -bottom-2 -left-2 w-6 h-6 border-2 border-secondary/40 rotate-45 group-hover:rotate-180 transition-transform duration-700"></div>
-      
-      <div className="text-4xl text-primary mb-3 flex-shrink-0 relative z-10 group-hover:scale-110 transition-transform duration-300">
-        {icon}
+      {/* Inner highlight */}
+      <div className="absolute inset-0 rounded-3xl bg-white/20 dark:bg-white/5 pointer-events-none" style={{ mask: 'linear-gradient(180deg, white 0%, transparent 50%)' }} />
+
+      <div className="relative z-10">
+        <div className="w-12 h-12 mb-5 rounded-2xl bg-primary flex items-center justify-center text-xl text-primary-foreground">
+          {icon}
+        </div>
+        <h3 className="font-semibold text-base text-card-foreground mb-2">
+          {title}
+        </h3>
+        <p className="text-sm text-muted-foreground leading-relaxed">
+          {desc}
+        </p>
       </div>
-      <h3 className="font-semibold text-xl text-card-foreground relative z-10 group-hover:text-primary transition-colors duration-300">
-        {title}
-      </h3>
-      <p className="text-base text-muted-foreground leading-relaxed relative z-10">
-        {desc}
-      </p>
-      <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-accent/3 to-secondary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-      <div className="absolute top-4 left-4 w-1 h-12 bg-gradient-to-b from-primary to-transparent opacity-30"></div>
     </m.article>
   );
 }
@@ -42,14 +60,12 @@ export function FeatureCard({ icon, title, desc, index }: FeatureCardProps) {
 export function FeatureSection() {
   const { t } = useTranslation();
 
-  // JSONからデータを取得して変換
   const features = t('features', { returnObjects: true }) as Array<{
     icon: string;
     title: string;
     desc: string;
   }>;
 
-  // アイコンをReactコンポーネントに変換
   const featureItems = features.map((f) => ({
     ...f,
     icon:
@@ -62,31 +78,28 @@ export function FeatureSection() {
 
   return (
     <LazyMotion features={domAnimation} strict>
-      <section id="features" className="pt-20 pb-28 px-6 sm:px-10 relative wave-shape">
-        <div className="absolute top-10 left-10 w-20 h-20 bg-gradient-to-br from-primary to-transparent rounded-full opacity-20"></div>
-        <div className="absolute bottom-20 right-20 w-16 h-16 border-4 border-accent/30 rotate-45"></div>
-        
-        <m.h2
-          className="text-center text-3xl sm:text-4xl font-semibold mb-14 relative"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          variants={fadeUp}
-        >
-          <div className="absolute -top-8 left-1/2 transform -translate-x-1/2 w-24 h-1 bg-gradient-to-r from-transparent via-primary to-transparent"></div>
-          {t('featuresTitle')}
-          <div className="absolute -bottom-4 left-1/2 transform -translate-x-1/2 w-16 h-16 border border-accent/40 rounded-full"></div>
-        </m.h2>
-        <div className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 relative">
-          {featureItems.map((f, i) => (
-            <FeatureCard
-              key={f.title}
-              icon={f.icon}
-              title={f.title}
-              desc={f.desc}
-              index={i}
-            />
-          ))}
+      <section id="features" className="relative pt-24 pb-32 px-6 sm:px-10">
+        <div className="relative">
+          <m.h2
+            className="text-center text-2xl sm:text-3xl font-semibold mb-16"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={snappyTransition}
+          >
+            {t('featuresTitle')}
+          </m.h2>
+          <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6">
+            {featureItems.map((f, i) => (
+              <FeatureCard
+                key={f.title}
+                icon={f.icon}
+                title={f.title}
+                desc={f.desc}
+                index={i}
+              />
+            ))}
+          </div>
         </div>
       </section>
     </LazyMotion>
