@@ -21,6 +21,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="google-site-verification" content="mRcYAdfLj4mcbjffnFSUVW5_Zk9Nh5zjI0LTcj9SPT0" />
         <link rel="icon" href={`${import.meta.env.BASE_URL}favicon.ico`} />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
         <Meta />
         <Links />
       </head>
