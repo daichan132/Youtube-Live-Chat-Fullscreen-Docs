@@ -1,7 +1,6 @@
 import { LazyMotion, domAnimation, m } from "framer-motion";
 import { FaComments, FaEdit, FaArrowsAlt } from "react-icons/fa";
 import { useTranslation } from "react-i18next";
-import { ScrollSection } from "~/components/ui/scroll-section";
 
 const snappyTransition = {
   type: "spring",
@@ -78,8 +77,8 @@ export function FeatureSection() {
   }));
 
   return (
-    <ScrollSection id="features" className="px-6 sm:px-10" direction="left">
-      <LazyMotion features={domAnimation} strict>
+    <LazyMotion features={domAnimation} strict>
+      <section id="features" className="relative h-screen flex flex-col justify-center px-6 sm:px-10 snap-start snap-always">
         <div className="relative">
           <m.h2
             className="text-center text-2xl sm:text-3xl font-semibold mb-16"
@@ -102,7 +101,7 @@ export function FeatureSection() {
             ))}
           </div>
         </div>
-      </LazyMotion>
-    </ScrollSection>
+      </section>
+    </LazyMotion>
   );
 }

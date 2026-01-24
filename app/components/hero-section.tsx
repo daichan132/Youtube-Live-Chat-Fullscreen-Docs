@@ -2,7 +2,6 @@ import { LazyMotion, domAnimation, m } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import { HeroButtons } from "~/components/ui/cta-button";
 import { TextWithTags } from "~/components/ui/text-with-tags";
-import { ScrollSection } from "~/components/ui/scroll-section";
 
 const snappyTransition = {
   type: "spring",
@@ -26,9 +25,10 @@ export function HeroSection() {
   const { t } = useTranslation();
 
   return (
-    <ScrollSection className="px-6 sm:px-10" direction="up">
-      <LazyMotion features={domAnimation} strict>
-        <div className="relative z-10 flex flex-col items-center max-w-4xl mx-auto">
+    <LazyMotion features={domAnimation} strict>
+      <section className="relative h-screen flex flex-col justify-center items-center px-6 sm:px-10 snap-start snap-always">
+
+        <div className="relative z-10 flex flex-col items-center max-w-4xl">
           <m.div
             className="mb-8"
             initial="hidden"
@@ -60,7 +60,7 @@ export function HeroSection() {
             <HeroButtons />
           </m.div>
         </div>
-      </LazyMotion>
-    </ScrollSection>
+      </section>
+    </LazyMotion>
   );
 }

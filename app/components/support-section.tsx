@@ -1,7 +1,6 @@
 import { LazyMotion, domAnimation, m } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import { TextWithTags } from "~/components/ui/text-with-tags";
-import { ScrollSection } from "~/components/ui/scroll-section";
 
 const snappyTransition = {
   type: "spring",
@@ -13,8 +12,8 @@ export function SupportSection() {
   const { t } = useTranslation();
 
   return (
-    <ScrollSection id="donate" className="px-6 sm:px-10" direction="right">
-      <LazyMotion features={domAnimation} strict>
+    <LazyMotion features={domAnimation} strict>
+      <section id="donate" className="relative h-screen flex flex-col justify-center px-6 sm:px-10 snap-start snap-always">
         <div className="relative max-w-3xl mx-auto flex flex-col items-center gap-10">
           <m.h2
             className="text-center text-2xl sm:text-3xl font-semibold"
@@ -54,7 +53,7 @@ export function SupportSection() {
             />
           </m.a>
         </div>
-      </LazyMotion>
-    </ScrollSection>
+      </section>
+    </LazyMotion>
   );
 }
