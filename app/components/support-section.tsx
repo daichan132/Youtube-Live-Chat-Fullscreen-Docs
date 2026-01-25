@@ -13,7 +13,7 @@ export function SupportSection() {
 
   return (
     <LazyMotion features={domAnimation} strict>
-      <section id="donate" className="relative h-screen flex flex-col justify-center px-6 sm:px-10 snap-start snap-always">
+      <section id="donate" className="relative h-screen flex flex-col justify-center px-10 sm:px-16 snap-start snap-always">
         <div className="relative max-w-3xl mx-auto flex flex-col items-center gap-10">
           <m.h2
             className="text-center text-2xl sm:text-3xl font-semibold"

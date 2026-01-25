@@ -26,7 +26,7 @@ export function HeroSection() {
 
   return (
     <LazyMotion features={domAnimation} strict>
-      <section id="hero" className="relative h-screen flex flex-col justify-center items-center px-6 sm:px-10 pt-16 snap-start snap-always">
+      <section id="hero" className="relative h-screen flex flex-col justify-center items-center px-10 sm:px-16 pt-16 snap-start snap-always">
 
         <div className="relative z-10 flex flex-col items-center max-w-4xl">
           <m.div

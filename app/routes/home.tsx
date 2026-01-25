@@ -43,7 +43,7 @@ export default function Index() {
       <LanguageSwitcher />
       <ScrollIndicator />
 
-      <main className="relative h-screen overflow-y-auto snap-y snap-mandatory">
+      <main className="relative h-screen overflow-y-auto snap-y snap-mandatory hide-scrollbar">
         <HeroSection />
         <FeatureSection />
         <SupportSection />

@@ -38,14 +38,14 @@ export function ScrollIndicator() {
   return (
     <LazyMotion features={domAnimation} strict>
       <nav
-        className="fixed right-2 sm:right-3 top-1/2 -translate-y-1/2 z-50 flex flex-col gap-3"
+        className="fixed right-3 sm:right-4 top-1/2 -translate-y-1/2 z-50 flex flex-col gap-3"
         aria-label="Page sections"
       >
         {sectionIds.map((id, index) => (
           <button
             key={id}
             onClick={() => scrollToSection(index)}
-            className="relative w-3 h-3 rounded-full bg-foreground/20 hover:bg-foreground/40 transition-colors duration-200"
+            className="relative w-2.5 h-2.5 rounded-full bg-foreground/20 hover:bg-foreground/40 transition-colors duration-200"
             aria-label={`Go to section ${index + 1}`}
             aria-current={activeIndex === index ? "true" : undefined}
           >
