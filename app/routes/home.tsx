@@ -7,6 +7,7 @@ import { HeroSection } from "~/components/hero-section";
 import { FeatureSection } from "~/components/features-section";
 import { SupportSection } from "~/components/support-section";
 import { NoiseBackground } from "~/components/ui/noise-background";
+import { ScrollIndicator } from "~/components/ui/scroll-indicator";
 
 /* -------------------------------------------------------------------------- */
 /*                                  meta                                      */
@@ -40,6 +41,7 @@ export default function Index() {
       <GlowCursor />
       <ThemeToggle />
       <LanguageSwitcher />
+      <ScrollIndicator />
 
       <main className="relative h-screen overflow-y-auto snap-y snap-mandatory">
         <HeroSection />
