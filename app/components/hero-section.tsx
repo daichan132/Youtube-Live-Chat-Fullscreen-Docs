@@ -2,21 +2,19 @@ import { LazyMotion, domAnimation, m } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import { HeroButtons } from "~/components/ui/cta-button";
 import { TextWithTags } from "~/components/ui/text-with-tags";
+import { GradientText } from "~/components/ui/gradient-text";
 
-const snappyTransition = {
-  type: "spring",
-  stiffness: 400,
-  damping: 30,
-};
-
-const fadeInUp = {
-  hidden: { opacity: 0, y: 20 },
+const fadeUpScale = {
+  hidden: { opacity: 0, y: 30, scale: 0.95 },
   visible: (i: number) => ({
     opacity: 1,
     y: 0,
+    scale: 1,
     transition: {
-      ...snappyTransition,
-      delay: i * 0.1,
+      delay: i * 0.15,
+      type: "spring" as const,
+      stiffness: 300,
+      damping: 25,
     },
   }),
 };
@@ -34,19 +32,25 @@ export function HeroSection() {
             initial="hidden"
             animate="visible"
             custom={0}
-            variants={fadeInUp}
+            variants={fadeUpScale}
           >
-            <h1 className="text-center text-3xl sm:text-5xl lg:text-6xl font-display tracking-tight text-foreground">
-              {t('heroTitle')}
+            <h1 className="text-center text-4xl sm:text-6xl lg:text-7xl font-display tracking-tight text-foreground">
+              <GradientText
+                from="var(--primary)"
+                to="var(--accent)"
+                className="font-display"
+              >
+                {t('heroTitle')}
+              </GradientText>
             </h1>
           </m.div>
 
           <m.p
-            className="max-w-2xl text-center text-sm sm:text-base text-muted-foreground mb-12"
+            className="max-w-2xl text-center text-sm sm:text-base lg:text-lg text-muted-foreground mb-12"
             initial="hidden"
             animate="visible"
             custom={1}
-            variants={fadeInUp}
+            variants={fadeUpScale}
           >
             <TextWithTags content={t('heroDesc')} />
           </m.p>
@@ -55,7 +59,7 @@ export function HeroSection() {
             initial="hidden"
             animate="visible"
             custom={2}
-            variants={fadeInUp}
+            variants={fadeUpScale}
           >
             <HeroButtons />
           </m.div>

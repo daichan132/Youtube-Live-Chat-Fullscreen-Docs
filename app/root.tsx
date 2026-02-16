@@ -9,7 +9,6 @@ import {
 
 import type { Route } from "./+types/root";
 import "./app.css";
-import "@fontsource/outfit";
 import "./lib/i18n";
 import { LoadingSpinner } from "./components/ui/loading-spinner"; // Import LoadingSpinner
 
@@ -23,7 +22,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <link rel="icon" href={`${import.meta.env.BASE_URL}favicon.ico`} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
         <Meta />
         <Links />
       </head>

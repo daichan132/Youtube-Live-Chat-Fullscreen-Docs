@@ -1,7 +1,7 @@
 import { cn } from "~/lib/utils";
-import type { ButtonHTMLAttributes, ReactNode } from "react";
+import type { ReactNode, AnchorHTMLAttributes } from "react";
 
-interface ShimmerButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+interface ShimmerButtonProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
   children: ReactNode;
   className?: string;
   shimmerColor?: string;
@@ -16,16 +16,16 @@ export function ShimmerButton({
   ...props
 }: ShimmerButtonProps) {
   return (
-    <button
+    <a
       className={cn(
-        "group relative inline-flex h-12 items-center justify-center gap-2 overflow-hidden rounded-lg px-6 font-medium text-primary-foreground transition-all duration-300 hover:shadow-xl hover:shadow-primary/25 hover:scale-[1.02] active:scale-95",
+        "group relative inline-flex h-12 items-center justify-center gap-2.5 overflow-hidden rounded-full px-6 font-medium text-primary-foreground transition-all duration-300 hover:shadow-xl hover:shadow-primary/25 hover:scale-[1.02] active:scale-95 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2",
         className
       )}
       style={{ background }}
       {...props}
     >
       {/* Shimmer effect */}
-      <div className="absolute inset-0 overflow-hidden rounded-lg">
+      <div className="absolute inset-0 overflow-hidden rounded-full">
         <div
           className="absolute inset-0 animate-shimmer"
           style={{
@@ -36,12 +36,12 @@ export function ShimmerButton({
       </div>
 
       {/* Glow effect on hover */}
-      <div className="absolute inset-0 rounded-lg bg-white/10 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+      <div className="absolute inset-0 rounded-full bg-white/10 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
 
       {/* Border glow */}
-      <div className="absolute inset-0 rounded-lg border border-white/20" />
+      <div className="absolute inset-0 rounded-full border border-white/20" />
 
-      <span className="relative z-10 flex items-center gap-2">{children}</span>
-    </button>
+      <span className="relative z-10 flex items-center gap-2.5">{children}</span>
+    </a>
   );
 }
