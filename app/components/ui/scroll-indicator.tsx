@@ -45,18 +45,39 @@ export function ScrollIndicator() {
           <button
             key={id}
             onClick={() => scrollToSection(index)}
-            className="relative flex items-center justify-center w-3 h-3 rounded-full bg-foreground/20 hover:bg-foreground/40 transition-all duration-200"
+            className="relative flex items-center justify-center w-3 h-3 rounded-full"
             aria-label={`Go to section ${index + 1}`}
             aria-current={activeIndex === index ? "true" : undefined}
           >
-            {activeIndex === index && (
-              <m.span
-                layoutId="activeIndicator"
-                className="absolute inset-x-0 -inset-y-1 rounded-full bg-primary"
-                style={{ width: "100%", height: "calc(100% + 8px)" }}
-                transition={{ type: "spring", stiffness: 400, damping: 30 }}
-              />
-            )}
+            {/* Background dot — animates size and opacity */}
+            <m.span
+              className="absolute rounded-full bg-foreground/20"
+              animate={{
+                width: activeIndex === index ? 12 : 10,
+                height: activeIndex === index ? 12 : 10,
+                opacity: activeIndex === index ? 0 : 1,
+              }}
+              transition={{ type: "spring", stiffness: 400, damping: 30 }}
+            />
+
+            {/* Active pill indicator */}
+            <m.span
+              className="absolute rounded-full bg-primary"
+              animate={{
+                width: activeIndex === index ? 12 : 6,
+                height: activeIndex === index ? 24 : 6,
+                opacity: activeIndex === index ? 1 : 0,
+                scale: activeIndex === index ? 1 : 0.5,
+              }}
+              transition={{ type: "spring", stiffness: 400, damping: 30 }}
+            />
+
+            {/* Hover ring */}
+            <m.span
+              className="absolute rounded-full border-2 border-primary/0 hover:border-primary/30"
+              style={{ width: 18, height: 18 }}
+              whileHover={{ borderColor: "var(--primary)", opacity: 0.3 }}
+            />
           </button>
         ))}
       </nav>
