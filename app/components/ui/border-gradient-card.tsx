@@ -20,8 +20,11 @@ export function BorderGradientCard({
       style={{ borderRadius }}
     >
       <div
-        className="absolute inset-0 bg-gradient-to-r from-primary via-accent to-primary opacity-50"
-        style={{ borderRadius }}
+        className="absolute inset-0 opacity-50 animate-rotate-gradient"
+        style={{
+          borderRadius,
+          background: "conic-gradient(from var(--gradient-angle), var(--primary), var(--accent), var(--primary))",
+        }}
       />
       <div
         className={cn("relative bg-card", className)}

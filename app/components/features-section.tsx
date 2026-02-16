@@ -2,6 +2,7 @@ import { LazyMotion, domAnimation, m } from "framer-motion";
 import { FaComments, FaEdit, FaArrowsAlt } from "react-icons/fa";
 import { useTranslation } from "react-i18next";
 import { MagicCard } from "~/components/ui/magic-card";
+import { GradientText } from "~/components/ui/gradient-text";
 
 const cardEntrance = {
   hidden: { opacity: 0, y: 40, rotateX: 8 },
@@ -42,6 +43,7 @@ export function FeatureCard({ icon, title, desc, index }: FeatureCardProps) {
 
   return (
     <m.div
+      className="h-full"
       custom={index}
       variants={cardEntrance}
       initial="hidden"
@@ -50,11 +52,18 @@ export function FeatureCard({ icon, title, desc, index }: FeatureCardProps) {
       style={{ perspective: 800 }}
     >
       <MagicCard
-        className="p-8 rounded-3xl bg-white/40 dark:bg-white/5 backdrop-blur-2xl border-white/50 dark:border-white/10"
+        className="h-full p-8 rounded-3xl bg-white/40 dark:bg-white/5 backdrop-blur-2xl border-white/50 dark:border-white/10 overflow-hidden"
         gradientColor={accent.gradient}
         gradientSize={250}
         gradientOpacity={0.2}
       >
+        {/* Top shine highlight */}
+        <div
+          className="absolute top-0 left-0 right-0 h-[1px]"
+          style={{
+            background: `linear-gradient(90deg, transparent, ${accent.gradient}40, transparent)`,
+          }}
+        />
         <div className="relative z-10">
           {/* Decorative card number */}
           <span
@@ -65,9 +74,10 @@ export function FeatureCard({ icon, title, desc, index }: FeatureCardProps) {
           </span>
 
           <div
-            className="w-14 h-14 mb-5 rounded-2xl flex items-center justify-center text-xl text-white shadow-lg shadow-black/15"
+            className="w-14 h-14 mb-5 rounded-2xl flex items-center justify-center text-xl text-white shadow-lg"
             style={{
               background: `linear-gradient(135deg, ${accent.gradient}, ${accent.gradient})`,
+              boxShadow: `0 8px 24px -4px ${accent.gradient}40, 0 0 0 1px ${accent.gradient}20`,
             }}
           >
             {icon}
@@ -114,7 +124,9 @@ export function FeatureSection() {
             viewport={{ once: true }}
             transition={snappyTransition}
           >
-            {t('featuresTitle')}
+            <GradientText from="var(--primary)" to="var(--accent)">
+              {t('featuresTitle')}
+            </GradientText>
           </m.h2>
           <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6">
             {featureItems.map((f, i) => (

@@ -31,6 +31,14 @@ export function NoiseBackground({ className }: NoiseBackgroundProps) {
         </filter>
         <rect width="100%" height="100%" filter="url(#noise)" />
       </svg>
+
+      {/* Vignette overlay */}
+      <div
+        className="absolute inset-0"
+        style={{
+          background: "radial-gradient(ellipse at center, transparent 50%, rgba(0,0,0,0.15) 100%)",
+        }}
+      />
     </div>
   );
 }

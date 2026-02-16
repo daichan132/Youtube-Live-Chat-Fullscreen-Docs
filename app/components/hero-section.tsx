@@ -46,7 +46,7 @@ export function HeroSection() {
           </m.div>
 
           <m.p
-            className="max-w-2xl text-center text-sm sm:text-base lg:text-lg text-muted-foreground mb-12"
+            className="max-w-2xl text-center text-xs sm:text-sm lg:text-base text-muted-foreground mb-12"
             initial="hidden"
             animate="visible"
             custom={1}

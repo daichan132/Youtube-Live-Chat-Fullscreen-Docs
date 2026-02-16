@@ -2,6 +2,7 @@ import { LazyMotion, domAnimation, m } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import { TextWithTags } from "~/components/ui/text-with-tags";
 import { BorderGradientCard } from "~/components/ui/border-gradient-card";
+import { GradientText } from "~/components/ui/gradient-text";
 import { Coffee } from "lucide-react";
 
 const snappyTransition = {
@@ -26,7 +27,9 @@ export function SupportSection() {
           >
             <Coffee className="w-6 h-6 text-primary" />
             <h2 className="text-center text-2xl sm:text-3xl font-semibold">
-              {t('supportTitle')}
+              <GradientText from="var(--primary)" to="var(--accent)">
+                {t('supportTitle')}
+              </GradientText>
             </h2>
           </m.div>
           <m.p
@@ -63,6 +66,16 @@ export function SupportSection() {
               />
             </BorderGradientCard>
           </m.a>
+
+          <m.p
+            className="text-xs text-muted-foreground/50"
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ ...snappyTransition, delay: 0.4 }}
+          >
+            © 2025 daichan132
+          </m.p>
         </div>
       </section>
     </LazyMotion>
