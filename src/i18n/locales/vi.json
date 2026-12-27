@@ -1,0 +1,52 @@
+{
+  "title": "YouTube Live Chat Fullscreen | Trang chính thức",
+  "description": "Một tiện ích mã nguồn mở cần thiết cho người xem muốn trải nghiệm sâu và tương tác, cho phép bạn thưởng thức trò chuyện mà không cần thoát khỏi chế độ toàn màn hình.",
+  "headline": [
+    "Toàn màn hình.",
+    "Vẫn trò chuyện."
+  ],
+  "heroDesc": "Dễ dàng đọc và gửi tin nhắn chat ngay cả khi ở chế độ toàn màn hình mà không làm gián đoạn trải nghiệm xem của bạn.",
+  "install": "Thêm vào {browser}",
+  "guide": "Hướng dẫn",
+  "featuresTitle": "Tính năng nổi bật",
+  "features": [
+    {
+      "title": "Chat toàn màn hình",
+      "desc": "Xem và gửi tin nhắn chat trong chế độ toàn màn hình."
+    },
+    {
+      "title": "Cửa sổ linh hoạt",
+      "desc": "Kéo và thay đổi kích thước cửa sổ theo ý muốn."
+    },
+    {
+      "title": "Tùy chỉnh chat",
+      "desc": "Thay đổi màu nền, màu chữ, kích thước chữ và nhiều hơn nữa."
+    }
+  ],
+  "free": "Miễn phí và mã nguồn mở",
+  "supportDesc": "Tiện ích này luôn hoàn toàn miễn phí và mã nguồn mở! Nếu bạn thấy hữu ích, hãy ủng hộ mình một ly cà phê để tiếp thêm động lực phát triển nhé",
+  "donate": "Ủng hộ trên Ko-fi",
+  "ui": {
+    "language": "Chọn ngôn ngữ",
+    "theme": "Giao diện",
+    "close": "Đóng",
+    "settings": "Mở cài đặt",
+    "demo": "Bản dùng thử tương tác",
+    "chat": "Trò chuyện trực tiếp",
+    "placeholder": "Nhập tin nhắn…",
+    "send": "Gửi",
+    "fullscreen": "Toàn màn hình",
+    "pause": "Tạm dừng",
+    "play": "Phát",
+    "move": "Trỏ vào cuộc trò chuyện",
+    "toggleChat": "Hiển thị hoặc ẩn chat trực tiếp",
+    "reset": "Đặt lại bản dùng thử",
+    "local": "Tin nhắn của bạn chỉ hiển thị trong bản dùng thử này.",
+    "defaults": "Thử chế độ cài đặt mặc định",
+    "watch": "Xem video",
+    "latest": "Đến tin nhắn mới nhất",
+    "you": "Bạn",
+    "emoji": "Biểu tượng cảm xúc",
+    "chatOnlyHelp": "Nếu chỉ thấy tin nhắn, hãy di chuột lên khung trò chuyện. Ô nhập tin nhắn sẽ xuất hiện lại và vẫn mở khi bạn gõ."
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "title": "YouTube Live Chat Fullscreen | Site officiel",
+  "description": "Une extension open source indispensable pour ceux qui recherchent immersion et interaction : profitez du chat sans jamais quitter le mode plein écran.",
+  "headline": [
+    "En plein écran,",
+    "gardez le chat."
+  ],
+  "heroDesc": "Lisez et envoyez des messages dans le chat, même en plein écran, sans interrompre votre visionnage.",
+  "install": "Ajouter à {browser}",
+  "guide": "Mode d’emploi",
+  "featuresTitle": "Fonctionnalités principales",
+  "features": [
+    {
+      "title": "Chat en plein écran",
+      "desc": "Affichez et envoyez des messages dans le chat en mode plein écran."
+    },
+    {
+      "title": "Fenêtre flexible",
+      "desc": "Déplacez et redimensionnez la fenêtre comme vous le souhaitez."
+    },
+    {
+      "title": "Chat personnalisable",
+      "desc": "Modifiez la couleur de fond, la couleur du texte, la taille de la police, et plus encore."
+    }
+  ],
+  "free": "Libre et gratuit",
+  "supportDesc": "Cette extension restera toujours entièrement gratuite et open source ! Si vous l’appréciez, un café pour soutenir le développement serait très apprécié",
+  "donate": "Soutenir sur Ko-fi",
+  "ui": {
+    "language": "Choisir la langue",
+    "theme": "Thème",
+    "close": "Fermer",
+    "settings": "Ouvrir les paramètres",
+    "demo": "Démo interactive",
+    "chat": "Chat en direct",
+    "placeholder": "Votre message…",
+    "send": "Envoyer",
+    "fullscreen": "Plein écran",
+    "pause": "Pause",
+    "play": "Lecture",
+    "move": "Survolez le chat",
+    "toggleChat": "Afficher ou masquer le chat en direct",
+    "reset": "Réinitialiser la démo",
+    "local": "Vos messages restent dans cette démo et ne sont pas publiés sur YouTube.",
+    "defaults": "Essayer les réglages par défaut",
+    "watch": "Voir la vidéo",
+    "latest": "Revenir au dernier message",
+    "you": "Vous",
+    "emoji": "Émojis",
+    "chatOnlyHelp": "Si seuls les messages sont visibles, survolez le chat pour afficher le champ de saisie. Il reste ouvert pendant que vous écrivez."
+  }
+}

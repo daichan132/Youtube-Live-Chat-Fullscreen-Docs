@@ -1,0 +1,52 @@
+{
+  "title": "YouTube Live Chat Fullscreen | Ametlik leht",
+  "description": "Oluline avatud lähtekoodiga laiendus kõigile, kes soovivad süveneda ja suhelda – naudi vestlust lahkumata täisekraanirežiimist.",
+  "headline": [
+    "Täisekraan.",
+    "Vestlus jätkub."
+  ],
+  "heroDesc": "Loe ja kirjuta vestlusse täisekraanil sujuvalt ilma vaatamiskogemust katkestamata.",
+  "install": "Lisa brauserisse {browser}",
+  "guide": "Kasutusjuhend",
+  "featuresTitle": "Põhifunktsioonid",
+  "features": [
+    {
+      "title": "Täisekraani vestlus",
+      "desc": "Vaata ja kirjuta vestlusesse otse täisekraanirežiimis."
+    },
+    {
+      "title": "Paindlik aken",
+      "desc": "Lohista ja muuda akna suurust täpselt nii, nagu soovid."
+    },
+    {
+      "title": "Kohandatav vestlusaken",
+      "desc": "Muuda taustavärvi, teksti värvi, fondi suurust ja palju muud."
+    }
+  ],
+  "free": "Tasuta ja avatud lähtekoodiga",
+  "supportDesc": "See laiendus jääb alati täiesti tasuta ja avatud lähtekoodiga! Kui see sulle meeldib, saad arenduse toetamiseks teha mulle kohvi — oleksin väga tänulik",
+  "donate": "Toeta Ko-fis",
+  "ui": {
+    "language": "Vali keel",
+    "theme": "Teema",
+    "close": "Sulge",
+    "settings": "Ava seaded",
+    "demo": "Interaktiivne demo",
+    "chat": "Otsevestlus",
+    "placeholder": "Kirjuta sõnum…",
+    "send": "Saada",
+    "fullscreen": "Täisekraan",
+    "pause": "Paus",
+    "play": "Esita",
+    "move": "Osuta vestlusele",
+    "toggleChat": "Näita või peida otsevestlus",
+    "reset": "Lähtesta demo",
+    "local": "Sinu sõnumeid näidatakse ainult selles demos.",
+    "defaults": "Proovi vaikeseadeid",
+    "watch": "Vaata videot",
+    "latest": "Mine viimase sõnumi juurde",
+    "you": "Sina",
+    "emoji": "Emotikonid",
+    "chatOnlyHelp": "Kui näed vaid sõnumeid, vii hiirekursor vestluse kohale. Sisestusväli ilmub uuesti ja püsib kirjutamise ajal avatuna."
+  }
+}

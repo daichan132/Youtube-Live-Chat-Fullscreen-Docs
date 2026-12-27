@@ -1,0 +1,52 @@
+{
+  "title": "YouTube Live Chat Fullscreen | Officiële site",
+  "description": "Een onmisbare open-source extensie voor kijkers die op zoek zijn naar meer beleving en interactie: geniet van de chat zonder het volledig scherm te verlaten.",
+  "headline": [
+    "Volledig scherm.",
+    "Chat gewoon door."
+  ],
+  "heroDesc": "Lees en verstuur moeiteloos chatberichten, zelfs in de volledig scherm modus, zonder je kijkervaring te onderbreken.",
+  "install": "Toevoegen aan {browser}",
+  "guide": "Handleiding",
+  "featuresTitle": "Belangrijkste functies",
+  "features": [
+    {
+      "title": "Volledig scherm chat",
+      "desc": "Bekijk en stuur chatberichten in de volledig scherm modus."
+    },
+    {
+      "title": "Flexibel venster",
+      "desc": "Versleep en wijzig de grootte van het venster zoals jij wilt."
+    },
+    {
+      "title": "Aanpasbare chat",
+      "desc": "Pas achtergrondkleur, tekstkleur, lettergrootte en meer aan."
+    }
+  ],
+  "free": "Gratis en open source",
+  "supportDesc": "Deze extensie blijft altijd helemaal gratis en open-source! Als je ervan geniet, steun me dan gerust met een kopje koffie om de ontwikkeling te steunen",
+  "donate": "Steunen via Ko-fi",
+  "ui": {
+    "language": "Taal kiezen",
+    "theme": "Thema",
+    "close": "Sluiten",
+    "settings": "Instellingen openen",
+    "demo": "Interactieve demo",
+    "chat": "Livechat",
+    "placeholder": "Schrijf iets…",
+    "send": "Versturen",
+    "fullscreen": "Volledig scherm",
+    "pause": "Pauzeren",
+    "play": "Afspelen",
+    "move": "Wijs de chat aan",
+    "toggleChat": "Livechat tonen of verbergen",
+    "reset": "Demo opnieuw instellen",
+    "local": "Je berichten zijn alleen zichtbaar in deze demo.",
+    "defaults": "Standaardinstellingen proberen",
+    "watch": "Video bekijken",
+    "latest": "Naar het nieuwste bericht",
+    "you": "Jij",
+    "emoji": "Emoji",
+    "chatOnlyHelp": "Zie je alleen berichten? Beweeg de muis over de chat om het invoerveld weer te zien. Het blijft open terwijl je typt."
+  }
+}

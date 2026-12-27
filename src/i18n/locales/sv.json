@@ -1,0 +1,52 @@
+{
+  "title": "YouTube Live Chat Fullscreen | Officiell webbplats",
+  "description": "En oumbärlig öppen källkod-tillägg för tittare som vill ha mer inlevelse och interaktion – njut av chatten utan att lämna helskärm.",
+  "headline": [
+    "Helskärm.",
+    "Fortsätt chatta."
+  ],
+  "heroDesc": "Läs och skriv i chatten smidigt även i helskärmsläge, utan att störa tittarupplevelsen.",
+  "install": "Lägg till i {browser}",
+  "guide": "Guide",
+  "featuresTitle": "Nyckelfunktioner",
+  "features": [
+    {
+      "title": "Chatt i helskärm",
+      "desc": "Visa och skriv meddelanden i chatten när du är i helskärmsläge."
+    },
+    {
+      "title": "Flexibelt fönster",
+      "desc": "Dra och ändra storlek på chattfönstret som du vill."
+    },
+    {
+      "title": "Anpassningsbar chatt",
+      "desc": "Ändra bakgrundsfärg, textfärg, teckenstorlek och mer."
+    }
+  ],
+  "free": "Gratis och öppen källkod",
+  "supportDesc": "Tillägget kommer alltid vara helt gratis och med öppen källkod! Om du gillar det, får du gärna stötta utvecklingen med en kaffe",
+  "donate": "Stötta på Ko-fi",
+  "ui": {
+    "language": "Välj språk",
+    "theme": "Tema",
+    "close": "Stäng",
+    "settings": "Öppna inställningar",
+    "demo": "Interaktiv demo",
+    "chat": "Livechatt",
+    "placeholder": "Skriv något…",
+    "send": "Skicka",
+    "fullscreen": "Helskärm",
+    "pause": "Pausa",
+    "play": "Spela",
+    "move": "Peka på chatten",
+    "toggleChat": "Visa eller dölj livechatten",
+    "reset": "Återställ demon",
+    "local": "Dina meddelanden visas bara i den här demon.",
+    "defaults": "Prova standardinställningarna",
+    "watch": "Se videon",
+    "latest": "Gå till det senaste meddelandet",
+    "you": "Du",
+    "emoji": "Emojier",
+    "chatOnlyHelp": "Om du bara ser meddelanden kan du hålla muspekaren över chatten. Skrivfältet visas igen och förblir öppet medan du skriver."
+  }
+}

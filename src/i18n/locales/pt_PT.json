@@ -1,0 +1,52 @@
+{
+  "title": "YouTube Live Chat Fullscreen | Site Oficial",
+  "description": "Uma extensão essencial e de código aberto para quem busca mais imersão e interação, permitindo aproveitar o chat sem sair do modo tela cheia.",
+  "headline": [
+    "Ecrã inteiro.",
+    "Chat à vista."
+  ],
+  "heroDesc": "Leia e escreva mensagens no chat de forma fluida mesmo no modo tela cheia, sem interromper o que está assistindo.",
+  "install": "Adicionar ao {browser}",
+  "guide": "Guia de utilização",
+  "featuresTitle": "Principais Funcionalidades",
+  "features": [
+    {
+      "title": "Chat em Tela Cheia",
+      "desc": "Veja e envie mensagens no chat estando no modo tela cheia."
+    },
+    {
+      "title": "Janela Flexível",
+      "desc": "Arraste e redimensione a janela como preferir."
+    },
+    {
+      "title": "Chat Personalizável",
+      "desc": "Altere a cor do fundo, cor do texto, tamanho da fonte e muito mais."
+    }
+  ],
+  "free": "Gratuito e de código aberto",
+  "supportDesc": "Esta extensão sempre será totalmente gratuita e de código aberto! Se você gostou, considere apoiar o desenvolvimento com um café",
+  "donate": "Apoiar no Ko-fi",
+  "ui": {
+    "language": "Selecionar idioma",
+    "theme": "Tema",
+    "close": "Fechar",
+    "settings": "Abrir definições",
+    "demo": "Demonstração interativa",
+    "chat": "Chat em direto",
+    "placeholder": "Escreva algo…",
+    "send": "Enviar",
+    "fullscreen": "Ecrã inteiro",
+    "pause": "Pausa",
+    "play": "Reproduzir",
+    "move": "Passe sobre o chat",
+    "toggleChat": "Mostrar ou ocultar o chat em direto",
+    "reset": "Repor a demonstração",
+    "local": "As mensagens aparecem apenas nesta demonstração.",
+    "defaults": "Testar as definições predefinidas",
+    "watch": "Ver vídeo",
+    "latest": "Ir para a mensagem mais recente",
+    "you": "Eu",
+    "emoji": "Emojis",
+    "chatOnlyHelp": "Se só vir as mensagens, passe o rato sobre o chat para mostrar a caixa de texto. A caixa fica visível enquanto escreve."
+  }
+}

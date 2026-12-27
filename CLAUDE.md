@@ -1,52 +1,28 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+YouTube Live Chat Fullscreen ブラウザ拡張機能の[公式サイト](https://daichan132.github.io/Youtube-Live-Chat-Fullscreen-Docs/)。Astro が 55 言語の静的ページを生成する。Node.js 24 とリポジトリ同梱の Yarn 4 を使う。依存関係は yarn.lock で管理し、npm は使わない。
 
-## Project Overview
+## 開発と確認
 
-YouTube Live Chat Fullscreen ブラウザ拡張機能の公式ドキュメント＆ランディングページ。React Router v7 ベースの SPA として構築され、GitHub Pages にデプロイされる。
-
-公開URL: https://daichan132.github.io/Youtube-Live-Chat-Fullscreen-Docs/
-
-## Development Commands
-
-```bash
-yarn dev          # 開発サーバー起動 (http://localhost:5173)
-yarn build        # プロダクションビルド (build/client に出力)
-yarn typecheck    # TypeScript型チェック (react-router typegen + tsc)
-yarn deploy       # GitHub Pages へデプロイ
+```sh
+yarn install --immutable
+yarn dev              # http://localhost:4321/ja/
+yarn typecheck        # astro check と tsc
+yarn build            # dist/ を生成
+yarn playwright install chromium firefox webkit
+yarn test             # ビルド済みの本番パスを 3 エンジンで確認
+yarn preview --host 127.0.0.1 --port 4331
 ```
 
-**パッケージマネージャー:** Yarn 4 (Berry) — `yarn.lock` を使用。npm は使わない。
-**Node.js:** v22 以上推奨 (mise.toml で v24 指定)
+開発時は `/`、本番では `/Youtube-Live-Chat-Fullscreen-Docs/` がベースパス。リンクと静的ファイルのパスは `src/i18n/index.ts` の `base` を使う。main への push で `.github/workflows/deploy.yml` が GitHub Pages に公開する。
 
-## Architecture
+## サイトの構成
 
-### Tech Stack
-- **React 19** + **React Router 7** (SSR無効、SPAモード)
-- **Vite 7** (ビルド & 開発サーバー)
-- **Tailwind CSS 4** + **shadcn/ui** (new-york スタイル)
-- **Framer Motion** (アニメーション、`domAnimation` で遅延ロード)
-- **i18next** (56言語対応の国際化)
-
-### Source Structure (`app/`)
-- `root.tsx` — ルートレイアウト、エラーバウンダリ、HydrateFallback
-- `routes.ts` — ルート定義 (インデックスのみ)
-- `routes/home.tsx` — メインページ (HeroSection → FeatureSection → SupportSection のスクロールスナップ構成)
-- `components/` — ページセクションコンポーネント (hero, features, support)
-- `components/ui/` — 再利用可能なUIコンポーネント群 (shadcn/ui パターン)
-- `lib/i18n.ts` — i18next 設定 (言語検出、HTTP バックエンド)
-- `lib/animations.ts` — 共有 Framer Motion バリアント
-- `lib/utils.ts` — `cn()` ユーティリティ (clsx + tailwind-merge)
-
-### Key Patterns
-
-**パスエイリアス:** `~/*` → `./app/*` (tsconfig.json で定義)
-
-**本番/開発のベースURL分岐:** `vite.config.ts` と `react-router.config.ts` の両方で `NODE_ENV` に基づきベースパスを切り替え。本番は `/Youtube-Live-Chat-Fullscreen-Docs/`、開発は `/`。
-
-**i18n翻訳ファイル:** `public/locales/{{lng}}.json` に各言語の翻訳を配置。翻訳テキストに `<b>`, `<br>`, `<i>` タグを含む場合は `TextWithTags` コンポーネントで安全にパースする。
-
-**UIコンポーネント:** shadcn/ui のパターンに従い `cva` (Class Variance Authority) でバリアントを定義。新しいUIコンポーネントは `app/components/ui/` に配置。
-
-**テーマ:** CSS カスタムプロパティで light/dark モードをサポート。OKLCH カラースペース使用。`.dark` クラスで切り替え。
+- `src/pages/[...lang].astro` が各言語の本文、メタデータ、言語の自動選択を担当する。英語はルートに置き、日本語などは言語別パスを使う。サイトマップの生成元は `src/pages/sitemap.xml.ts`。
+- `src/i18n/languages.json` と `src/i18n/locales/*.json` がサイトの言語一覧と文言。見出しは 2 要素で構成し、インストールラベルでは `{browser}` を置換する。
+- `src/components/` にナビゲーション、配布先、デモ、ガイドを配置。サイトの配色は `src/styles/global.css` と `html[data-theme=dark]` で切り替える。
+- `src/scripts/demo.ts` が動画、全画面表示、架空のチャットを担当する。入力内容はページ内に留める。
+- `src/scripts/overlay.tsx` と `settings.tsx` は拡張機能の UI を遅延読み込みし、Shadow DOM に配置する。状態はデモ専用のメモリ上のストアに保持する。
+- `src/scripts/chatFrame.tsx` がローカルのメッセージを同一オリジンの空の iframe に移し、本体のスタイル、入力フォーカス、チャットのみ表示の遷移とスクロール制御を適用する。
+- `scripts/extension.mjs` は公開済みの固定コミットから `.extension/` を生成する。Git に記録された隣の拡張機能リポジトリか、GitHub を利用する。`@/` はこの生成ディレクトリを参照する。更新時はリビジョンと関連する依存関係を確認する。
+- Blender のシーンや動画の再生成、使用素材については [art/README.md](art/README.md) を参照。プレビューの起動中に `yarn share` を実行すると共有画像を、`yarn guide` を実行すると使い方の操作画像を更新できる。

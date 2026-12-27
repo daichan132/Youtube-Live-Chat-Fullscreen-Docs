@@ -1,0 +1,52 @@
+{
+  "title": "YouTube Live Chat Fullscreen | Oficiali svetainė",
+  "description": "Esminis atvirojo kodo plėtinys žiūrovams, ieškantiems įsitraukimo ir bendravimo – mėgaukitės pokalbiais neišeidami iš viso ekrano režimo.",
+  "headline": [
+    "Visas ekranas.",
+    "Pokalbis lieka."
+  ],
+  "heroDesc": "Skaitykite ir rašykite pokalbį net ir viso ekrano režime – jūsų žiūrėjimo patirtis nenutrūks.",
+  "install": "Pridėti prie „{browser}“",
+  "guide": "Vadovas",
+  "featuresTitle": "Pagrindinės funkcijos",
+  "features": [
+    {
+      "title": "Pokalbis visame ekrane",
+      "desc": "Matykite ir rašykite pranešimus pokalbyje viso ekrano režime."
+    },
+    {
+      "title": "Lankstus langas",
+      "desc": "Vilktelėkite ir keiskite lango dydį taip, kaip patogu."
+    },
+    {
+      "title": "Pokalbio pritaikymas",
+      "desc": "Keiskite fono spalvą, teksto spalvą, šrifto dydį ir daugiau."
+    }
+  ],
+  "free": "Nemokama ir atvirojo kodo",
+  "supportDesc": "Šis plėtinys visada liks visiškai nemokamas ir atviro kodo! Jei jis jums patiko, būčiau dėkingas už kavos puodelį motyvacijai ir tolimesnei plėtrai",
+  "donate": "Paremti per „Ko-fi“",
+  "ui": {
+    "language": "Pasirinkti kalbą",
+    "theme": "Tema",
+    "close": "Uždaryti",
+    "settings": "Atidaryti nustatymus",
+    "demo": "Interaktyvi demonstracija",
+    "chat": "Tiesioginis pokalbis",
+    "placeholder": "Rašykite žinutę…",
+    "send": "Siųsti",
+    "fullscreen": "Visas ekranas",
+    "pause": "Pristabdyti",
+    "play": "Leisti",
+    "move": "Užveskite ant pokalbio",
+    "toggleChat": "Rodyti arba slėpti tiesioginį pokalbį",
+    "reset": "Atkurti demonstraciją",
+    "local": "Jūsų žinutės matomos tik šioje demonstracijoje.",
+    "defaults": "Išbandyti numatytąsias nuostatas",
+    "watch": "Žiūrėti vaizdo įrašą",
+    "latest": "Eiti prie naujausios žinutės",
+    "you": "Jūs",
+    "emoji": "Jaustukai",
+    "chatOnlyHelp": "Jei matote tik žinutes, užveskite pelės žymeklį ant pokalbio. Vėl pasirodys įvesties laukas ir liks atviras, kol rašysite."
+  }
+}

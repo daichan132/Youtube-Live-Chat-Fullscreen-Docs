@@ -1,0 +1,167 @@
+---
+import { ChevronDown, Check, Globe, Moon, Sun, X } from '@lucide/astro';
+import { base, links, locales, product, type Locale, type Copy } from '../i18n';
+import GitHub from './GitHub.astro';
+
+interface Props {
+  locale: Locale;
+  t: Copy;
+}
+const { locale, t } = Astro.props;
+---
+
+<header class="topbar wrap">
+  <a href="#hero" class="brand" dir="ltr">
+    <img src={base + 'icon.png'} alt="" width="36" height="36" />
+    <span>{product}</span>
+  </a>
+  <a class="github" href={links.github} target="_blank" rel="noopener noreferrer"><GitHub />GitHub</a>
+  <div class="preferences">
+    <button class="language" popovertarget="languages" aria-label={locale.name + ' · ' + t.ui.language} title={t.ui.language}>
+      <Globe size={19} stroke-width={1.8} />
+      <span>{locale.name}</span>
+      <ChevronDown size={15} />
+    </button>
+    <button class="theme js-only" aria-label={t.ui.theme} title={t.ui.theme} aria-pressed="false">
+      <Moon size={20} stroke-width={1.85} />
+      <Sun size={21} stroke-width={1.85} />
+    </button>
+  </div>
+  <section popover="auto" id="languages" aria-labelledby="language-title">
+    <div class="language-head">
+      <h2 id="language-title">{t.ui.language}</h2>
+      <button popovertarget="languages" popovertargetaction="hide" aria-label={t.ui.close}>
+        <X size={21} />
+      </button>
+    </div>
+    <ul>
+      {locales.map(item => (
+        <li>
+          <a href={item.href} lang={item.lang} hreflang={item.lang} dir={item.dir}
+             data-code={item.code} aria-current={item.code === locale.code ? 'page' : undefined}>
+            {item.name}
+            {item.code === locale.code && <Check size={17} />}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</header>
+
+<script>
+  const theme = document.querySelector<HTMLButtonElement>('.theme')!;
+  const root = document.documentElement;
+  theme.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
+
+  theme.addEventListener('click', () => {
+    const dark = root.dataset.theme !== 'dark';
+    root.dataset.theme = dark ? 'dark' : 'light';
+    theme.setAttribute('aria-pressed', String(dark));
+    try {
+      localStorage.setItem('theme', root.dataset.theme);
+    } catch { /* Keep the current page usable without persistent storage. */ }
+  });
+
+  const languages = document.getElementById('languages')!;
+  languages.addEventListener('click', event => {
+    const link = (event.target as Element).closest<HTMLAnchorElement>('[data-code]');
+    if (!link) return;
+    try {
+      localStorage.setItem('i18nextLng', link.dataset.code!);
+    } catch {
+      if (link.dataset.code === 'en') link.search = '?lang=en';
+    }
+    languages.hidePopover();
+  });
+</script>
+
+<style>
+  .topbar, .preferences, .github, button, .brand, .language-head {
+    display: flex;
+    align-items: center;
+  }
+  .topbar { min-height: clamp(72px, 9svh, 88px); gap: clamp(15px, 2.65vw, 36px); font-size: 15px; font-weight: 590; }
+  .brand { gap: 11px; flex-shrink: 0; margin-inline-end: auto; }
+  .brand span { font-weight: 760; font-size: 20px; letter-spacing: -.042em; line-height: 1.13; }
+  .brand img { flex: none; }
+  .github { gap: 6px; min-height: 44px; }
+  .preferences { gap: 9px; }
+  .preferences::before { content: ''; height: 23px; width: 1px; background: var(--line); margin-inline-end: 10px; }
+  button {
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    border-radius: 50%;
+    transition: background-color .18s;
+  }
+  button:hover, #languages a:hover { background: var(--surface-tint); }
+  .github:hover { color: var(--accent-link); }
+  .language { border-radius: 30px; gap: 7px; padding: 0 11px; max-width: 246px; }
+  .language span { max-width: 13rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  :global(html:not([data-theme=dark])) .theme :global(.lucide-sun),
+  :global(html[data-theme=dark]) .theme :global(.lucide-moon) { display: none; }
+  #languages {
+    width: min(820px, 92vw);
+    max-height: 78dvh;
+    margin: auto;
+    overflow: auto;
+    padding: 0 22px 22px;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    box-shadow: 0 24px 100px #0b163135;
+    overscroll-behavior: contain;
+  }
+  #languages::backdrop { background: #080e1e66; }
+  .language-head {
+    position: sticky;
+    top: 0;
+    background: var(--surface);
+    min-height: 74px;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--line);
+  }
+  #languages h2 { font-size: 21px; margin-inline-start: 10px; }
+  ul {
+    padding: 12px 0 0;
+    margin: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(164px,100%), 1fr));
+    gap: 2px;
+    font-weight: 500;
+  }
+  #languages a {
+    font-family: 'DM Sans Variable', system-ui, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+    padding: 7px 10px;
+    border-radius: 9px;
+    min-height: 44px;
+  }
+  #languages a[aria-current] { color: var(--accent-link); font-weight: 730; }
+  @media (min-width: 991px) and (max-height: 970px) {
+    .topbar { min-height: clamp(62px, 8svh, 78px); }
+  }
+  @media (max-width: 990px) {
+    .topbar { min-height: 78px; }
+  }
+  @media (max-width: 880px) {
+    .language span, .language :global(.lucide-chevron-down) { display: none; }
+    .language { padding: 0; }
+    .topbar { gap: 15px; }
+  }
+  @media (max-width: 640px) {
+    .topbar { min-height: 69px; gap: 4px; }
+    .brand { gap: 9px; flex-shrink: 1; }
+    .brand img { width: 31px; height: 31px; }
+    .brand span { font-size: clamp(14px, 4.08vw, 16px); text-wrap: balance; }
+    .github, .preferences::before { display: none; }
+    .preferences { gap: 0; margin-inline-end: -8px; }
+    #languages { padding-inline: 13px; }
+    ul { grid-template-columns: repeat(2, minmax(0, 1fr)); font-size: 14px; }
+  }
+</style>

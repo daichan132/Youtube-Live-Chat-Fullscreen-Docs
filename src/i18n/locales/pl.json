@@ -1,0 +1,52 @@
+{
+  "title": "YouTube Live Chat Fullscreen | Oficjalna Strona",
+  "description": "Niezbędne, otwarte rozszerzenie dla widzów ceniących sobie immersję i interakcję — korzystaj z czatu bez konieczności wychodzenia z trybu pełnoekranowego.",
+  "headline": [
+    "Pełny ekran.",
+    "Czat zostaje."
+  ],
+  "heroDesc": "Czytaj i pisz wiadomości na czacie płynnie nawet w trybie pełnoekranowym, bez przerywania oglądania.",
+  "install": "Dodaj do {browser}",
+  "guide": "Poradnik",
+  "featuresTitle": "Najważniejsze funkcje",
+  "features": [
+    {
+      "title": "Czat w trybie pełnoekranowym",
+      "desc": "Wyświetlaj i wysyłaj wiadomości na czacie będąc w trybie pełnoekranowym."
+    },
+    {
+      "title": "Elastyczne okno",
+      "desc": "Przeciągaj i zmieniaj rozmiar okna według własnych potrzeb."
+    },
+    {
+      "title": "Personalizacja czatu",
+      "desc": "Zmień kolor tła, kolor tekstu, rozmiar czcionki i wiele więcej."
+    }
+  ],
+  "free": "Bezpłatne, z otwartym kodem",
+  "supportDesc": "To rozszerzenie zawsze będzie całkowicie darmowe i otwarte! Jeśli Ci się podoba, możesz postawić mi kawę, aby wesprzeć dalszy rozwój",
+  "donate": "Wesprzyj na Ko-fi",
+  "ui": {
+    "language": "Wybierz język",
+    "theme": "Motyw",
+    "close": "Zamknij",
+    "settings": "Otwórz ustawienia",
+    "demo": "Interaktywne demo",
+    "chat": "Czat na żywo",
+    "placeholder": "Napisz coś…",
+    "send": "Wyślij",
+    "fullscreen": "Pełny ekran",
+    "pause": "Pauza",
+    "play": "Odtwórz",
+    "move": "Najedź na czat",
+    "toggleChat": "Pokaż lub ukryj czat na żywo",
+    "reset": "Zresetuj demo",
+    "local": "Twoje wiadomości są widoczne tylko w tej demonstracji.",
+    "defaults": "Wypróbuj ustawienia domyślne",
+    "watch": "Obejrzyj film",
+    "latest": "Przejdź do najnowszej wiadomości",
+    "you": "Ty",
+    "emoji": "Emoji",
+    "chatOnlyHelp": "Jeśli widzisz tylko wiadomości, najedź kursorem na czat. Pole tekstowe pojawi się ponownie i pozostanie widoczne podczas pisania."
+  }
+}

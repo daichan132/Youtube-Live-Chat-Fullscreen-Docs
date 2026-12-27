@@ -1,0 +1,52 @@
+{
+  "title": "YouTube Live Chat Fullscreen | Oficiální stránky",
+  "description": "Nezbytné open-source rozšíření pro diváky, kteří chtějí být vtaženi do dění a komunikovat — užijte si chat, aniž byste museli opustit režim celé obrazovky.",
+  "headline": [
+    "Celá obrazovka.",
+    "Chat zůstává."
+  ],
+  "heroDesc": "Bez problémů čtěte a pište zprávy v chatu i v režimu celé obrazovky, aniž byste narušili svůj zážitek ze sledování.",
+  "install": "Přidat do {browser}",
+  "guide": "Návod",
+  "featuresTitle": "Hlavní funkce",
+  "features": [
+    {
+      "title": "Chat na celé obrazovce",
+      "desc": "Zobrazujte a posílejte zprávy v chatu v režimu celé obrazovky."
+    },
+    {
+      "title": "Flexibilní okno",
+      "desc": "Okno chatu si můžete libovolně přesouvat a měnit jeho velikost."
+    },
+    {
+      "title": "Přizpůsobitelný chat",
+      "desc": "Možnost změny barvy pozadí, barvy písma, velikosti fontu a dalších prvků."
+    }
+  ],
+  "free": "Zdarma a s otevřeným kódem",
+  "supportDesc": "Toto rozšíření bude vždy zcela zdarma a open-source! Pokud se vám líbí, velmi ocením podporu třeba šálkem kávy na další vývoj",
+  "donate": "Podpořit na Ko-fi",
+  "ui": {
+    "language": "Vybrat jazyk",
+    "theme": "Motiv",
+    "close": "Zavřít",
+    "settings": "Otevřít nastavení",
+    "demo": "Interaktivní ukázka",
+    "chat": "Živý chat",
+    "placeholder": "Napište zprávu…",
+    "send": "Odeslat",
+    "fullscreen": "Celá obrazovka",
+    "pause": "Pozastavit",
+    "play": "Přehrát",
+    "move": "Najeďte na chat",
+    "toggleChat": "Zobrazit nebo skrýt živý chat",
+    "reset": "Obnovit ukázku",
+    "local": "Vaše zprávy se zobrazují pouze v této ukázce.",
+    "defaults": "Vyzkoušet výchozí nastavení",
+    "watch": "Přehrát video",
+    "latest": "Přejít na nejnovější zprávu",
+    "you": "Vy",
+    "emoji": "Emodži",
+    "chatOnlyHelp": "Pokud vidíte jen zprávy, najeďte myší na chat. Zobrazí se pole pro psaní a zůstane otevřené, dokud píšete."
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "title": "YouTube Live Chat Fullscreen — 全螢幕看直播也能聊天",
+  "description": "在 YouTube 全螢幕播放時讀取和傳送即時訊息，自由調整聊天室位置、大小與透明度。支援電腦版 Chrome 和 Firefox，免費使用。",
+  "headline": [
+    "全螢幕看直播，",
+    "照樣能聊天。"
+  ],
+  "heroDesc": "在 YouTube 直播畫面上讀取和傳送訊息，不必退出全螢幕。",
+  "install": "加到 {browser}",
+  "guide": "使用指南",
+  "featuresTitle": "使用方式",
+  "features": [
+    {
+      "title": "開啟全螢幕",
+      "desc": "在 YouTube 播放器右下角點選對話框圖示，即可顯示或隱藏聊天室。也支援有聊天室重播的影片。"
+    },
+    {
+      "title": "移到想要的位置",
+      "desc": "如果聊天室擋住了字幕或比分，拖曳點狀把手來移動面板，拉動邊框即可調整大小。"
+    },
+    {
+      "title": "調整文字和背景",
+      "desc": "點選滑桿圖示即可調整字型大小、背景透明度和模糊程度。設定會儲存在瀏覽器裡。"
+    }
+  ],
+  "free": "免費且開放原始碼",
+  "supportDesc": "喜歡這個擴充功能嗎？請開發者喝杯咖啡，支持後續開發。",
+  "donate": "前往 Ko-fi 贊助",
+  "ui": {
+    "language": "選擇語言",
+    "theme": "主題",
+    "close": "關閉",
+    "settings": "開啟設定",
+    "demo": "互動示範",
+    "chat": "聊天室",
+    "placeholder": "說點什麼吧…",
+    "send": "傳送",
+    "fullscreen": "全螢幕",
+    "pause": "暫停",
+    "play": "播放",
+    "move": "滑鼠移到這裡",
+    "toggleChat": "切換即時聊天",
+    "reset": "重設示範",
+    "local": "輸入的訊息只會顯示在這個示範中，不會發佈到 YouTube。",
+    "defaults": "試用預設設定",
+    "watch": "觀看影片",
+    "latest": "回到最新訊息",
+    "you": "我",
+    "emoji": "表情符號",
+    "chatOnlyHelp": "只顯示訊息時，把滑鼠移到聊天室上方就會看到輸入欄。輸入時，即使移開滑鼠，輸入欄也不會收起。"
+  }
+}

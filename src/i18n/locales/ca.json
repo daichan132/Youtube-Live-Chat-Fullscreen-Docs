@@ -1,0 +1,52 @@
+{
+  "title": "YouTube Live Chat Fullscreen | Lloc oficial",
+  "description": "Una extensió essencial i de codi obert per als espectadors que volen immersió i interacció, permetent gaudir del xat sense sortir mai del mode de pantalla completa.",
+  "headline": [
+    "Pantalla completa.",
+    "Xat a la vista."
+  ],
+  "heroDesc": "Llegeix i escriu missatges de xat sense interrupcions, fins i tot en mode de pantalla completa, sense afectar la teva experiència de visualització.",
+  "install": "Afegeix al {browser}",
+  "guide": "Guia d’ús",
+  "featuresTitle": "Funcions principals",
+  "features": [
+    {
+      "title": "Xat en pantalla completa",
+      "desc": "Consulta i envia missatges de xat en mode de pantalla completa."
+    },
+    {
+      "title": "Finestra flexible",
+      "desc": "Arrossega i redimensiona la finestra com vulguis."
+    },
+    {
+      "title": "Xat personalitzable",
+      "desc": "Canvia el color de fons, el color del text, la mida de la lletra i més opcions."
+    }
+  ],
+  "free": "Gratuït i de codi obert",
+  "supportDesc": "Aquesta extensió sempre serà totalment gratuïta i de codi obert! Si t’agrada, t’agrairia molt el teu suport amb un cafè per ajudar-me a seguir desenvolupant",
+  "donate": "Dona suport a Ko-fi",
+  "ui": {
+    "language": "Selecciona la llengua",
+    "theme": "Tema",
+    "close": "Tanca",
+    "settings": "Obre la configuració",
+    "demo": "Demostració interactiva",
+    "chat": "Xat en directe",
+    "placeholder": "Escriu alguna cosa…",
+    "send": "Envia",
+    "fullscreen": "Pantalla completa",
+    "pause": "Pausa",
+    "play": "Reprodueix",
+    "move": "Passa pel xat",
+    "toggleChat": "Mostra o amaga el xat en directe",
+    "reset": "Reinicia la demostració",
+    "local": "Els missatges només es veuen en aquesta demostració.",
+    "defaults": "Prova la configuració per defecte",
+    "watch": "Mira el vídeo",
+    "latest": "Ves a l’últim missatge",
+    "you": "Tu",
+    "emoji": "Emojis",
+    "chatOnlyHelp": "Si només veus els missatges, passa el ratolí pel xat per tornar a veure el camp de text. Es manté visible mentre escrius."
+  }
+}

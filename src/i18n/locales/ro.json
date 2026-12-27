@@ -1,0 +1,52 @@
+{
+  "title": "YouTube Live Chat Fullscreen | Site Oficial",
+  "description": "O extensie open-source esențială pentru privitorii care caută imersiune și interacțiune, permițându-ți să te bucuri de chat fără a ieși vreodată din modul ecran complet.",
+  "headline": [
+    "Ecran complet.",
+    "Chatul rămâne."
+  ],
+  "heroDesc": "Citește și scrie mesaje în chat fără întreruperi, chiar și în modul ecran complet, fără să deranjezi experiența de vizionare.",
+  "install": "Adaugă în {browser}",
+  "guide": "Ghid",
+  "featuresTitle": "Funcții principale",
+  "features": [
+    {
+      "title": "Chat pe ecran complet",
+      "desc": "Vezi și trimite mesaje în chat în timp ce ești în modul ecran complet."
+    },
+    {
+      "title": "Fereastră flexibilă",
+      "desc": "Trage și redimensionează fereastra cum dorești."
+    },
+    {
+      "title": "Chat personalizabil",
+      "desc": "Schimbă culoarea de fundal, culoarea textului, dimensiunea fontului și multe altele."
+    }
+  ],
+  "free": "Gratuit și cu sursă deschisă",
+  "supportDesc": "Această extensie va rămâne întotdeauna complet gratuită și open-source! Dacă îți place, mi-ar plăcea să mă susții cu o cafea pentru a sprijini dezvoltarea",
+  "donate": "Susține pe Ko-fi",
+  "ui": {
+    "language": "Selectează limba",
+    "theme": "Temă",
+    "close": "Închide",
+    "settings": "Deschide setările",
+    "demo": "Demonstrație interactivă",
+    "chat": "Chat live",
+    "placeholder": "Scrie un mesaj…",
+    "send": "Trimite",
+    "fullscreen": "Ecran complet",
+    "pause": "Pauză",
+    "play": "Redare",
+    "move": "Du cursorul pe chat",
+    "toggleChat": "Afișează sau ascunde chatul live",
+    "reset": "Resetează demonstrația",
+    "local": "Mesajele tale apar doar în această demonstrație.",
+    "defaults": "Încearcă setările implicite",
+    "watch": "Urmărește videoclipul",
+    "latest": "Mergi la cel mai nou mesaj",
+    "you": "Tu",
+    "emoji": "Emoji",
+    "chatOnlyHelp": "Dacă vezi doar mesajele, treci cu mouse-ul peste chat. Câmpul de text reapare și rămâne deschis în timp ce scrii."
+  }
+}

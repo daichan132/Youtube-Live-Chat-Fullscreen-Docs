@@ -1,0 +1,52 @@
+{
+  "title": "YouTube Live Chat Fullscreen | Situs Resmi",
+  "description": "Ekstensi open-source penting bagi penonton yang ingin merasakan pengalaman imersif dan interaktif, memungkinkan Anda menikmati chat tanpa harus keluar dari mode layar penuh.",
+  "headline": [
+    "Layar penuh.",
+    "Chat jalan terus."
+  ],
+  "heroDesc": "Baca dan tulis pesan chat dengan lancar bahkan saat mode layar penuh tanpa mengganggu tontonan Anda.",
+  "install": "Tambahkan ke {browser}",
+  "guide": "Panduan",
+  "featuresTitle": "Fitur Utama",
+  "features": [
+    {
+      "title": "Chat Layar Penuh",
+      "desc": "Lihat dan kirim pesan chat di mode layar penuh."
+    },
+    {
+      "title": "Jendela Fleksibel",
+      "desc": "Geser dan ubah ukuran jendela sesuai keinginan Anda."
+    },
+    {
+      "title": "Chat yang Dapat Disesuaikan",
+      "desc": "Ubah warna latar, warna teks, ukuran font, dan lainnya."
+    }
+  ],
+  "free": "Gratis dan bersumber terbuka",
+  "supportDesc": "Ekstensi ini akan selalu sepenuhnya gratis dan open-source! Jika Anda menyukainya, dukungan Anda dengan secangkir kopi sangat berarti untuk pengembangan",
+  "donate": "Dukung di Ko-fi",
+  "ui": {
+    "language": "Pilih bahasa",
+    "theme": "Tema",
+    "close": "Tutup",
+    "settings": "Buka pengaturan",
+    "demo": "Demo interaktif",
+    "chat": "Live chat",
+    "placeholder": "Tulis pesan…",
+    "send": "Kirim",
+    "fullscreen": "Layar penuh",
+    "pause": "Jeda",
+    "play": "Putar",
+    "move": "Arahkan ke chat",
+    "toggleChat": "Tampilkan atau sembunyikan live chat",
+    "reset": "Reset demo",
+    "local": "Pesan Anda hanya muncul di demo ini.",
+    "defaults": "Coba setelan bawaan",
+    "watch": "Tonton video",
+    "latest": "Ke pesan terbaru",
+    "you": "Anda",
+    "emoji": "Emoji",
+    "chatOnlyHelp": "Jika hanya pesan yang terlihat, arahkan kursor ke chat. Kolom pesan akan muncul kembali dan tetap terbuka saat Anda mengetik."
+  }
+}

@@ -88,8 +88,10 @@ web-ext.config.ts
 *.sln
 *.sw?
 
-# React Router
-/.react-router/
-/build/
-
 /i18n_scripts/
+# Astro
+/.astro/
+/dist/
+/.extension/
+
+__pycache__/

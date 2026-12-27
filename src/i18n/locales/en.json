@@ -1,0 +1,52 @@
+{
+  "title": "YouTube Live Chat Fullscreen — Chat over your video",
+  "description": "Read and send YouTube live chat messages in fullscreen. Move the chat, resize it and change its background. Free for Chrome and Firefox on desktop.",
+  "headline": [
+    "Go fullscreen.",
+    "Keep chatting."
+  ],
+  "heroDesc": "Read and send messages on YouTube Live without leaving fullscreen.",
+  "install": "Add to {browser}",
+  "guide": "User guide",
+  "featuresTitle": "How it works",
+  "features": [
+    {
+      "title": "Show chat in fullscreen",
+      "desc": "Open a stream in fullscreen. Click the speech bubble at the bottom right to toggle chat. This also works with chat replays."
+    },
+    {
+      "title": "Move and resize",
+      "desc": "Hover over chat and drag the six dots to move it. Drag an edge or corner to resize it."
+    },
+    {
+      "title": "Adjust text and color",
+      "desc": "Click the sliders to adjust text size, background color and opacity. Save your settings as a preset."
+    }
+  ],
+  "free": "Free and open source",
+  "supportDesc": "If you enjoy watching with chat, you can help keep the extension going.",
+  "donate": "Support on Ko-fi",
+  "ui": {
+    "language": "Select language",
+    "theme": "Theme",
+    "close": "Close",
+    "settings": "Open settings",
+    "demo": "Interactive demo",
+    "chat": "Live chat",
+    "placeholder": "Chat…",
+    "send": "Send",
+    "fullscreen": "Fullscreen",
+    "pause": "Pause",
+    "play": "Play",
+    "move": "Hover over chat!",
+    "toggleChat": "Toggle live chat",
+    "reset": "Reset demo",
+    "local": "Messages you type here stay in this demo. Nothing is posted to YouTube.",
+    "defaults": "Try the default settings",
+    "watch": "Watch video",
+    "latest": "Jump to the latest message",
+    "you": "You",
+    "emoji": "Emoji",
+    "chatOnlyHelp": "In Chat-Only Mode, hover over chat to bring back the message box. It stays open while you type."
+  }
+}

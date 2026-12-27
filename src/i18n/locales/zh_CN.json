@@ -1,0 +1,52 @@
+{
+  "title": "YouTube Live Chat Fullscreen｜官方网站",
+  "description": "这是一款专为追求沉浸感和互动体验的观众打造的开源必备扩展，允许你全屏观看时也能畅享聊天。",
+  "headline": [
+    "全屏看直播，",
+    "聊天不中断。"
+  ],
+  "heroDesc": "在 YouTube 直播画面上阅读和发送消息，无需退出全屏。",
+  "install": "添加到 {browser}",
+  "guide": "使用指南",
+  "featuresTitle": "主要功能",
+  "features": [
+    {
+      "title": "全屏聊天",
+      "desc": "在全屏模式下查看和发送聊天消息。"
+    },
+    {
+      "title": "灵活窗口",
+      "desc": "支持拖动和调整窗口大小，随心所欲。"
+    },
+    {
+      "title": "聊天自定义",
+      "desc": "可更改背景色、文字颜色、字体大小等。"
+    }
+  ],
+  "free": "免费开源",
+  "supportDesc": "如果你喜欢这个扩展，可以请开发者喝杯咖啡，支持后续开发。",
+  "donate": "前往 Ko-fi 捐赠",
+  "ui": {
+    "language": "选择语言",
+    "theme": "主题",
+    "close": "关闭",
+    "settings": "打开设置",
+    "demo": "互动演示",
+    "chat": "实时聊天",
+    "placeholder": "说点什么吧…",
+    "send": "发送",
+    "fullscreen": "全屏",
+    "pause": "暂停",
+    "play": "播放",
+    "move": "鼠标移到这里",
+    "toggleChat": "切换实时聊天",
+    "reset": "重置演示",
+    "local": "输入的消息只会显示在此演示中，不会发布到 YouTube。",
+    "defaults": "试用默认设置",
+    "watch": "观看视频",
+    "latest": "返回最新消息",
+    "you": "我",
+    "emoji": "表情符号",
+    "chatOnlyHelp": "只显示消息时，将鼠标移到聊天区即可重新显示输入框。输入时，即使移开鼠标，输入框也会保持打开。"
+  }
+}

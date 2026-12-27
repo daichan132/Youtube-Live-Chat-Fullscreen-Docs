@@ -1,0 +1,79 @@
+---
+import { Image } from 'astro:assets';
+import { ArrowUpRight } from '@lucide/astro';
+import { base, links, product, type Locale, type Copy } from '../i18n';
+import coffee from '../assets/coffee.png';
+interface Props { locale: Locale; t: Copy }
+const { locale, t } = Astro.props;
+---
+<section id="donate" class="wrap" aria-labelledby="support-heading">
+  <Image src={coffee} alt="" width={160} densities={[1, 2]} quality={86} loading="lazy" />
+  <div>
+    <h2 id="support-heading">{t.free}</h2>
+    <p>{t.supportDesc}</p>
+  </div>
+  <a href={links.donate} target="_blank" rel="noopener noreferrer">
+    {t.donate}<ArrowUpRight size={17} />
+  </a>
+</section>
+<footer class="wrap">
+  <a class="home" href="#hero" dir="ltr">
+    <img width="25" height="25" src={base + 'icon.png'} alt="" />
+    <span>{product}</span>
+  </a>
+  <div>
+    <a href={locale.guide} target="_blank" rel="noopener noreferrer">{t.guide}</a>
+    <a href={links.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a href="https://github.com/daichan132" target="_blank" rel="noopener noreferrer">© daichan132</a>
+  </div>
+</footer>
+
+<style>
+  h2 { font-weight: 720; line-height: 1.16; letter-spacing: -.047em; text-wrap: balance; }
+  p { color: var(--copy); font-size: 16px; line-height: 1.6; text-wrap: pretty; }
+  a { display: inline-flex; gap: 5px; align-items: center; min-height: 44px; font-weight: 620; }
+  a:hover { color: var(--accent-link); }
+  #donate, footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    border-top: 1px solid var(--line);
+  }
+  #donate { padding-block: clamp(40px, 4.1vw, 66px); }
+  #donate img {
+    width: clamp(118px, 11vw, 160px);
+    height: auto;
+    flex: none;
+    filter: drop-shadow(0 7px 5px rgb(58 20 0 / 10%));
+  }
+  #donate div { flex: 1; }
+  #donate h2 { font-size: clamp(26px, 2.3vw, 34px); margin-bottom: 10px; }
+  #donate p { max-width: 42em; }
+  #donate a {
+    justify-content: center;
+    flex-shrink: 0;
+    min-height: 50px;
+    gap: 11px;
+    padding: 11px 22px;
+    border-radius: 30px;
+    border: 1px solid var(--line-strong);
+    max-width: min(31%, 310px);
+  }
+  footer { min-height: 102px; font-size: 14px; }
+  footer div { display: flex; gap: 24px; color: var(--copy); }
+  .home { gap: 9px; letter-spacing: -.03em; font-weight: 730; font-size: 16px; }
+  @media (max-width: 790px) {
+    #donate {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 14px;
+      padding-bottom: 28px;
+    }
+    #donate div { grid-area: 1 / 1 / 2 / 3; }
+    #donate img { width: clamp(78px, 26vw, 122px); grid-area: 2 / 2; }
+    #donate a { max-width: 100%; justify-self: start; padding-inline: 18px; }
+    footer { padding-block: 26px; gap: 6px; align-items: flex-start; flex-direction: column; }
+    footer div { flex-wrap: wrap; gap: 2px 22px; }
+  }
+</style>

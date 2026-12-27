@@ -1,0 +1,52 @@
+{
+  "title": "YouTube Live Chat Fullscreen | Laman Rasmi",
+  "description": "Sambungan sumber terbuka yang mesti dimiliki untuk penonton yang mahukan penghayatan dan interaksi—membolehkan anda menikmati chat tanpa perlu keluar dari mod skrin penuh.",
+  "headline": [
+    "Skrin penuh.",
+    "Teruskan sembang."
+  ],
+  "heroDesc": "Baca dan tulis mesej chat dengan lancar walaupun dalam mod skrin penuh, tanpa mengganggu pengalaman menonton anda.",
+  "install": "Tambah pada {browser}",
+  "guide": "Panduan",
+  "featuresTitle": "Ciri-ciri Utama",
+  "features": [
+    {
+      "title": "Chat Skrin Penuh",
+      "desc": "Lihat dan hantar mesej chat dalam mod skrin penuh."
+    },
+    {
+      "title": "Tetingkap Fleksibel",
+      "desc": "Seret dan laraskan saiz tetingkap mengikut keselesaan anda."
+    },
+    {
+      "title": "Chat Boleh Ubahsuai",
+      "desc": "Ubah suai warna latar belakang, warna teks, saiz fon, dan banyak lagi."
+    }
+  ],
+  "free": "Percuma dan sumber terbuka",
+  "supportDesc": "Sambungan ini akan sentiasa PERCUMA dan sumber terbuka! Jika anda menikmatinya, saya amat menghargai sokongan anda dengan secawan kopi untuk semangat pembangunan",
+  "donate": "Sokong di Ko-fi",
+  "ui": {
+    "language": "Pilih bahasa",
+    "theme": "Tema",
+    "close": "Tutup",
+    "settings": "Buka tetapan",
+    "demo": "Demo interaktif",
+    "chat": "Sembang langsung",
+    "placeholder": "Tulis mesej…",
+    "send": "Hantar",
+    "fullscreen": "Skrin penuh",
+    "pause": "Jeda",
+    "play": "Main",
+    "move": "Halakan ke sembang",
+    "toggleChat": "Papar atau sembunyikan sembang langsung",
+    "reset": "Tetapkan semula demo",
+    "local": "Mesej anda hanya dipaparkan dalam demo ini.",
+    "defaults": "Cuba tetapan lalai",
+    "watch": "Tonton video",
+    "latest": "Ke mesej terkini",
+    "you": "Anda",
+    "emoji": "Emoji",
+    "chatOnlyHelp": "Jika hanya mesej dipaparkan, letakkan penuding pada sembang. Ruang mesej akan muncul semula dan kekal terbuka semasa anda menaip."
+  }
+}

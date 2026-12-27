@@ -1,0 +1,71 @@
+---
+import chrome from '@browser-logos/chrome/chrome.svg?url';
+import firefox from '@browser-logos/firefox/firefox.svg?url';
+import { links } from '../i18n';
+
+interface Props {
+  label: string;
+}
+const { label } = Astro.props;
+---
+<div class="install">
+  {[
+    { name: 'Chrome', icon: chrome, href: links.chrome },
+    { name: 'Firefox', icon: firefox, href: links.firefox },
+  ].map(({ name, icon, href }) => (
+    <a class="store" href={href} target="_blank" rel="noopener noreferrer">
+      <img src={icon} alt="" width="24" height="24" />
+      {label.replace('{browser}', name)}
+    </a>
+  ))}
+</div>
+
+<style>
+  .install {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-block-start: 24px;
+  }
+  .store {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 11px;
+    min-height: 54px;
+    padding: 12px 25px;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    color: var(--ink);
+    font-weight: 650;
+    font-size: 16px;
+    line-height: 1.32;
+    letter-spacing: -.015em;
+    transition: transform .18s, background-color .18s, box-shadow .18s;
+  }
+  .store:first-child {
+    color: var(--surface);
+    background: var(--ink);
+    border-color: transparent;
+    box-shadow: 0 2px 3px #1112;
+  }
+  .store:hover { transform: translateY(-2px); box-shadow: 0 5px 15px #191d2521; }
+  .store:last-child:hover { background: var(--surface-tint); }
+  .store:active { transform: translateY(0); }
+  .store img { flex-shrink: 0; width: 25px; height: 25px; }
+  :lang(ja) .store { font-weight: 700; }
+  @media (min-width: 991px) and (max-height: 970px) {
+    .install { margin-top: clamp(16px, 2svh, 20px); }
+    .store { min-height: clamp(48px, 6svh, 54px); }
+  }
+  @media (max-width: 550px) {
+    .install { gap: 8px; margin-top: 22px; }
+    .store { padding: 12px 16px; gap: 7px; min-height: 49px; font-size: 14px; }
+    .store img { width: 22px; height: 22px; }
+  }
+  @media (max-width: 365px) {
+    .store { padding-inline: 7px; font-size: 13px; gap: 5px; }
+    .store img { width: 19px; height: 19px; }
+  }
+</style>

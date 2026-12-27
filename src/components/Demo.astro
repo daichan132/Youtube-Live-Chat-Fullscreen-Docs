@@ -1,0 +1,164 @@
+---
+import { getImage, Image } from 'astro:assets';
+import { ArrowDown, EllipsisVertical, Maximize, Minimize, Pause, Pin, Play, RotateCcw, SendHorizontal, FaceSlightlySmiling, X } from '@lucide/astro';
+import { base, type Copy, type Locale } from '../i18n';
+import cover from '../assets/shiomi.png';
+import portrait from '../assets/shiomi-tall.png';
+import '../styles/demo.css';
+import chatStyles from '../styles/chat.css?inline';
+
+interface Props {
+  ui: Copy['ui'];
+  locale: Locale;
+}
+const { ui, locale } = Astro.props;
+const tall = await getImage({ src: portrait, widths: [400, 640, 800, 1088, 1248], format: 'webp', quality: 84 });
+
+const translations = import.meta.glob<Record<string, unknown>>('../../.extension/shared/i18n/assets/*.json', {
+  eager: true, import: 'default',
+});
+function flatten(messages: Record<string, unknown>, prefix = ''): Record<string, string> {
+  return Object.assign({}, ...Object.entries(messages).map(([id, value]) =>
+    typeof value === 'string' ? { [prefix + id]: value } : flatten(value as Record<string, unknown>, prefix + id + '.')
+  ));
+}
+const messages = flatten(translations[`../../.extension/shared/i18n/assets/${locale.code}.json`]);
+const bundle = JSON.stringify({ code: locale.code, direction: locale.dir, messages }).replaceAll('<', '\\u003c');
+const cast = [
+  ['Kai', '#36688b', 'Love the summer light', '今日は晴れてよかった'],
+  ['Lin', '#7c5368', 'Where are you watching from?', 'どこから見てる？'],
+  ['Ken', '#ab5220', 'There it is!', '来た来た！'],
+  ['ゆず', '#6255c3', '海が見えた！', '海が見えた！'],
+  ['Sora', '#146453', 'What a view', 'この景色、好きだなあ'],
+  ['Mia', '#ac408d', 'I want a window seat', '窓側に座りたい'],
+  ['小安', '#00787a', '好漂亮的海', '海がきれい'],
+  ['Nao', '#3262ad', 'Love that train', 'なつかしい車両'],
+  ['Leo', '#ad423b', 'Next stop?', '次はどこ？'],
+  ['Hana', '#436d35', 'Wish I was there', 'ずっと見てられる'],
+];
+const ja = locale.code === 'ja';
+const highlights = [
+  ['Lin', ja ? '¥500' : '$5', ja ? '海側の席に座りたい！' : 'Save me a seat by the sea!'],
+  ['Kai', ja ? '¥1,000' : '$10', ja ? '毎朝この電車に乗っていました' : 'I used to ride this train every morning.'],
+];
+---
+<style id="chat-styles" is:inline set:html={chatStyles}></style>
+<section id="demo" class="demo wrap" aria-label={ui.demo}>
+  <div class="hint js-only" aria-hidden="true">
+    <span dir={locale.dir}>{ui.move}</span>
+    <svg viewBox="0 0 66 58" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+      <path d="M2 6c27-11 57 4 52 47M41 41c6 4 10 9 13 13 3-6 6-11 10-15"/>
+    </svg>
+  </div>
+  <div class="player" id="player">
+    <div class="stage-art">
+      <picture>
+        <source media="(max-width: 660px)" srcset={tall.srcSet.attribute} sizes="calc(100vw - 28px)" />
+        <Image src={cover} widths={[800, 1024, 1280, 1536, 1664, 2368]} sizes="(max-width: 1340px) 90vw, clamp(1090px, 132svh, clamp(1180px, 76vw, 1440px))"
+          alt="" loading="eager" fetchpriority="high" decoding="async" quality={84} format="webp" />
+      </picture>
+      <video id="coast" preload="none" muted playsinline loop aria-hidden="true" disablepictureinpicture>
+        <source src={base + 'coast-tall-av1.mp4'} media="(max-width: 660px)" type='video/mp4; codecs="av01.0.05M.08"' />
+        <source src={base + 'coast-tall.mp4'} media="(max-width: 660px)" type="video/mp4" />
+        <source src={base + 'coast-av1.mp4'} type='video/mp4; codecs="av01.0.08M.08"' />
+        <source src={base + 'coast.mp4'} type="video/mp4" />
+      </video>
+    </div>
+    <div id="shadow-root-live-chat"></div>
+    <div class="sample-layout">
+      <div id="chat" role="group" aria-label={ui.chat}>
+        <yt-live-chat-renderer>
+          <yt-live-chat-header-renderer class="chat-head">
+            <strong>{ui.chat}</strong>
+            <button class="js-only" id="chat-options" aria-expanded="false" aria-controls="chat-menu"
+              aria-label={ui.chat + '…'}><EllipsisVertical size={20} /></button>
+            <div id="chat-menu" class="chat-menu" hidden>
+              <button id="reset-demo">{ui.reset}</button>
+              <button id="close-chat">{ui.close}</button>
+            </div>
+          </yt-live-chat-header-renderer>
+          <div id="ticker" hidden>
+            <yt-live-chat-ticker-renderer>
+              <div class="highlights">
+                {highlights.map(([author, amount, text], i) => (
+                  <div>
+                    <button id={'highlight-' + i} aria-expanded="false"
+                      aria-label={author + ' · ' + amount} aria-controls={'highlight-text-' + i}>{amount}</button>
+                    <div class="highlight-text" id={'highlight-text-' + i} hidden>
+                      <strong>{author} · {amount}</strong>
+                      <span>{text}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </yt-live-chat-ticker-renderer>
+          </div>
+          <yt-live-chat-banner-renderer hidden>
+            <Pin size={16} />
+            <yt-live-chat-text-message-renderer class="yt-live-chat-banner-renderer">
+              {ja ? '次は終点の汐見です' : 'Last stop, Shiomi'}
+            </yt-live-chat-text-message-renderer>
+            <button aria-label={ui.close}><X size={17} /></button>
+          </yt-live-chat-banner-renderer>
+          <yt-live-chat-item-list-renderer>
+            <div id="item-scroller" class="scrollback" tabindex="0" role="region" aria-label={ui.chat}>
+              <div id="items" role="list" data-viewer={ui.you}>
+                {cast.map(([name,color,en,japanese], i) => (
+                  <yt-live-chat-text-message-renderer role="listitem" dir="ltr"
+                    author-type={i === 2 || i === 7 ? 'member' : undefined}>
+                    <span aria-hidden="true" class="avatar" style={{ backgroundColor: color }}>{name[0]}</span>
+                    <div><yt-live-chat-author-chip class="yt-live-chat-text-message-renderer">{name}</yt-live-chat-author-chip><span>{ja ? japanese : en}</span></div>
+                  </yt-live-chat-text-message-renderer>
+                ))}
+              </div>
+            </div>
+            <button id="show-more" aria-label={ui.latest} title={ui.latest} hidden>
+              <ArrowDown size={21} />
+            </button>
+          </yt-live-chat-item-list-renderer>
+          <div id="input-panel" class="js-only">
+            <form class="chat-input" autocomplete="off" aria-label={ui.demo}>
+              <input type="text" aria-label={ui.placeholder} placeholder={ui.placeholder}
+                maxlength="200" dir="auto" enterkeyhint="send" />
+              <button id="smiles" type="button" aria-label={ui.emoji} aria-controls="emoji-menu" aria-expanded="false">
+                <FaceSlightlySmiling size={20} />
+              </button>
+              <button type="submit" aria-label={ui.send} title={ui.send}><SendHorizontal size={20} /></button>
+              <div id="emoji-menu" class="chat-menu" hidden>
+                {['👋','👏','🚃','🌊','😍','❤️','🎉','😊'].map(face => (
+                  <button type="button">{face}</button>
+                ))}
+              </div>
+            </form>
+          </div>
+        </yt-live-chat-renderer>
+      </div>
+    </div>
+    <div class="transport js-only" dir="ltr">
+      <div class="progress" aria-hidden="true"></div>
+      <button id="playback" data-pause={ui.pause} data-play={ui.play} aria-label={ui.play} title={ui.play}>
+        <Play size={21} fill="currentColor" /><Pause size={21} fill="currentColor" />
+      </button>
+      <span class="live" lang="en"><i></i>LIVE</span>
+      <span class="demo-label" dir={locale.dir}>{ui.demo}</span>
+      <div id="toggle-chat">
+        <button aria-pressed="true" aria-controls="chat" aria-label={ui.toggleChat} title={ui.toggleChat}>
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 3h20v15H9l-4 4v-4H2z"/></svg>
+        </button>
+      </div>
+      <button id="expand" aria-label={ui.fullscreen} title={ui.fullscreen} aria-pressed="false">
+        <Maximize size={22} stroke-width={2.4} /><Minimize size={22} stroke-width={2.4} />
+      </button>
+    </div>
+  </div>
+  <div class="demo-meta js-only">
+    <p>{ui.local}</p>
+    <button id="compare" data-defaults={ui.defaults} data-reset={ui.reset}>
+      <RotateCcw size={16} /><span>{ui.defaults}</span>
+    </button>
+  </div>
+</section>
+<script id="overlay-locale" type="application/json" is:inline set:html={bundle}></script>
+<script>
+  import '../scripts/demo';
+</script>

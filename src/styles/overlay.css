@@ -1,0 +1,13 @@
+@import "../../.extension/entrypoints/content/content.css";
+
+:host { color-scheme: light; }
+[data-ylc-resizable], [data-ylc-control-rail], [data-ylc-control-rail] *, [data-ylc-chat-inner] {
+  box-sizing: border-box;
+}
+button { touch-action: manipulation; }
+[data-ylc-drag-handle] { touch-action: none; }
+[data-ylc-theme=dark] { color-scheme: dark; }
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+[data-ylc-chat-viewport] iframe { display: block; width: 100%; height: 100%; border: none; }

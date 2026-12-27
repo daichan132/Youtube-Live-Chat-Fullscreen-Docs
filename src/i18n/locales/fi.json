@@ -1,0 +1,52 @@
+{
+  "title": "YouTube Live Chat Fullscreen | Virallinen sivu",
+  "description": "Välttämätön avoimen lähdekoodin laajennus katsojille, jotka haluavat syventyä katseluun ja osallistua keskusteluun – voit nauttia chatista poistumatta koko ruudun tilasta.",
+  "headline": [
+    "Koko näyttö.",
+    "Chat mukana."
+  ],
+  "heroDesc": "Lue ja kirjoita chat-viestejä saumattomasti myös koko ruudun tilassa – ilman että katselukokemus keskeytyy.",
+  "install": "Lisää selaimeen {browser}",
+  "guide": "Käyttöohje",
+  "featuresTitle": "Tärkeimmät ominaisuudet",
+  "features": [
+    {
+      "title": "Chat koko ruudulla",
+      "desc": "Katsele ja lähetä chat-viestejä koko ruudun tilassa."
+    },
+    {
+      "title": "Joustava ikkuna",
+      "desc": "Vedä ja muuta chat-ikkunan kokoa tarpeidesi mukaan."
+    },
+    {
+      "title": "Muokattava chat",
+      "desc": "Vaihda taustaväriä, tekstin väriä, fonttikokoa ja paljon muuta."
+    }
+  ],
+  "free": "Ilmainen ja avointa lähdekoodia",
+  "supportDesc": "Tämä laajennus pysyy aina täysin ilmaisena ja avoimen lähdekoodin! Jos pidät siitä, arvostaisin tukeasi kahvikupillisella kehitystyön tueksi",
+  "donate": "Tue Ko-fissa",
+  "ui": {
+    "language": "Valitse kieli",
+    "theme": "Teema",
+    "close": "Sulje",
+    "settings": "Avaa asetukset",
+    "demo": "Kokeile demoa",
+    "chat": "Livechat",
+    "placeholder": "Kirjoita viesti…",
+    "send": "Lähetä",
+    "fullscreen": "Koko näyttö",
+    "pause": "Keskeytä",
+    "play": "Toista",
+    "move": "Vie hiiri chatin päälle",
+    "toggleChat": "Näytä tai piilota livechat",
+    "reset": "Palauta esittely",
+    "local": "Viestisi näkyvät vain tässä esittelyssä.",
+    "defaults": "Kokeile oletusasetuksia",
+    "watch": "Katso video",
+    "latest": "Siirry uusimpaan viestiin",
+    "you": "Sinä",
+    "emoji": "Emojit",
+    "chatOnlyHelp": "Jos näet vain viestit, vie osoitin chatin päälle. Tekstikenttä tulee näkyviin ja pysyy auki kirjoittaessasi."
+  }
+}

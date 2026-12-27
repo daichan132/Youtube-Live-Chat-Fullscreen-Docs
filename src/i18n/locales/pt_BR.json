@@ -1,0 +1,52 @@
+{
+  "title": "YouTube Live Chat Fullscreen | Site Oficial",
+  "description": "Uma extensão essencial e de código aberto para quem busca imersão e interação, permitindo aproveitar o chat sem sair do modo tela cheia.",
+  "headline": [
+    "Tela cheia.",
+    "Chat à vista."
+  ],
+  "heroDesc": "Leia e envie mensagens do chat de forma integrada, mesmo no modo tela cheia, sem interromper a sua experiência.",
+  "install": "Adicionar ao {browser}",
+  "guide": "Guia de uso",
+  "featuresTitle": "Principais Recursos",
+  "features": [
+    {
+      "title": "Chat em Tela Cheia",
+      "desc": "Visualize e envie mensagens do chat no modo tela cheia."
+    },
+    {
+      "title": "Janela Flexível",
+      "desc": "Arraste e redimensione a janela como quiser."
+    },
+    {
+      "title": "Chat Personalizável",
+      "desc": "Altere a cor de fundo, a cor do texto, o tamanho da fonte e muito mais."
+    }
+  ],
+  "free": "Grátis e de código aberto",
+  "supportDesc": "Esta extensão sempre será totalmente gratuita e de código aberto! Se você estiver curtindo, apoie o desenvolvimento com um café",
+  "donate": "Apoiar no Ko-fi",
+  "ui": {
+    "language": "Selecionar idioma",
+    "theme": "Tema",
+    "close": "Fechar",
+    "settings": "Abrir configurações",
+    "demo": "Demonstração interativa",
+    "chat": "Chat ao vivo",
+    "placeholder": "Digite algo…",
+    "send": "Enviar",
+    "fullscreen": "Tela cheia",
+    "pause": "Pausar",
+    "play": "Reproduzir",
+    "move": "Passe sobre o chat",
+    "toggleChat": "Mostrar ou ocultar o chat ao vivo",
+    "reset": "Reiniciar demonstração",
+    "local": "As mensagens aparecem apenas nesta demonstração.",
+    "defaults": "Testar configurações padrão",
+    "watch": "Assistir ao vídeo",
+    "latest": "Ir para a mensagem mais recente",
+    "you": "Você",
+    "emoji": "Emojis",
+    "chatOnlyHelp": "Se apenas as mensagens estiverem visíveis, passe o mouse sobre o chat para ver o campo de texto. Ele continua visível enquanto você digita."
+  }
+}

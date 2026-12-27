@@ -1,0 +1,52 @@
+{
+  "title": "YouTube Live Chat Fullscreen | Sito Ufficiale",
+  "description": "Un'estensione open-source essenziale per chi cerca immersione e interazione, che ti permette di goderti la chat senza mai uscire dalla modalità a schermo intero.",
+  "headline": [
+    "A tutto schermo,",
+    "con la chat."
+  ],
+  "heroDesc": "Leggi e scrivi messaggi in chat senza interruzioni anche a schermo intero, senza compromettere la tua esperienza di visione.",
+  "install": "Aggiungi a {browser}",
+  "guide": "Guida",
+  "featuresTitle": "Funzionalità principali",
+  "features": [
+    {
+      "title": "Chat a Schermo Intero",
+      "desc": "Visualizza e invia messaggi in chat anche in modalità a schermo intero."
+    },
+    {
+      "title": "Finestra Flessibile",
+      "desc": "Trascina e ridimensiona la finestra come preferisci."
+    },
+    {
+      "title": "Chat Personalizzabile",
+      "desc": "Modifica il colore di sfondo, il colore del testo, la dimensione del carattere e molto altro."
+    }
+  ],
+  "free": "Gratis e open source",
+  "supportDesc": "Questa estensione sarà sempre completamente gratuita e open-source! Se ti piace, ti sarei grato se volessi offrirmi un caffè per sostenere lo sviluppo",
+  "donate": "Sostieni su Ko-fi",
+  "ui": {
+    "language": "Seleziona la lingua",
+    "theme": "Tema",
+    "close": "Chiudi",
+    "settings": "Apri impostazioni",
+    "demo": "Demo interattiva",
+    "chat": "Chat dal vivo",
+    "placeholder": "Scrivi qualcosa…",
+    "send": "Invia",
+    "fullscreen": "Schermo intero",
+    "pause": "Pausa",
+    "play": "Riproduci",
+    "move": "Passa sulla chat",
+    "toggleChat": "Mostra o nascondi la chat dal vivo",
+    "reset": "Reimposta la demo",
+    "local": "I messaggi rimangono in questa demo e non vengono pubblicati su YouTube.",
+    "defaults": "Prova le impostazioni predefinite",
+    "watch": "Guarda il video",
+    "latest": "Vai all’ultimo messaggio",
+    "you": "Tu",
+    "emoji": "Emoji",
+    "chatOnlyHelp": "Se vedi solo i messaggi, passa il mouse sulla chat per far riapparire il campo di testo. Rimane visibile mentre scrivi."
+  }
+}

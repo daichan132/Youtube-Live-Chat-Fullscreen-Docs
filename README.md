@@ -1,71 +1,49 @@
-# Youtube Live Chat Fullscreen - Documentation Website
+# YouTube Live Chat Fullscreen
 
-This is the official documentation and landing page for the **Youtube Live Chat Fullscreen** browser extension.
+[Visit the site](https://daichan132.github.io/Youtube-Live-Chat-Fullscreen-Docs/) · [Chrome Web Store](https://chromewebstore.google.com/detail/youtube-live-chat-fullscr/dlnjcbkmomenmieechnmgglgcljhoepd) · [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/youtube-live-chat-fullscreen/) · [Extension source](https://github.com/daichan132/Youtube-Live-Chat-Fullscreen)
 
-## About the Extension
+This is the Astro site for a desktop browser extension that displays YouTube live chat over fullscreen video. Astro generates static HTML for all 55 languages, including the installation links, illustrated guide, localized metadata and demo poster.
 
-Youtube Live Chat Fullscreen enhances your YouTube Live viewing experience by allowing you to display the live chat in fullscreen mode alongside the video stream.
+![A red train heading for Shiomi with a live chat panel and controls over the water](public/share-en.jpg)
 
-**Get the Extension:**
+## Develop
 
-*   [<img src="https://img.shields.io/chrome-web-store/v/dlnjcbkmomenmieechnmgglgcljhoepd?logo=google-chrome&label=Chrome%20Web%20Store&color=blue" alt="Chrome Web Store">](https://chromewebstore.google.com/detail/youtube-live-chat-fullscr/dlnjcbkmomenmieechnmgglgcljhoepd)
-*   [<img src="https://img.shields.io/amo/v/youtube-live-chat-fullscreen?logo=firefox&label=Firefox%20Add-ons&color=orange" alt="Firefox Add-ons">](https://addons.mozilla.org/firefox/addon/youtube-live-chat-fullscreen/)
-*   [<img src="https://img.shields.io/github/stars/daichan132/Youtube-Live-Chat-Fullscreen?style=social" alt="GitHub stars">](https://github.com/daichan132/Youtube-Live-Chat-Fullscreen) - Extension Repository
+Use Node.js 24, Yarn 4.12.0, Git and tar. The pinned Yarn release is included in the repository.
 
-## About This Website
-
-This website provides information about the extension's features and links to install it. It is built using modern web technologies.
-
-**Features:**
-
-*   Built with [React](https://react.dev/) and [React Router](https://reactrouter.com/)
-*   Written in [TypeScript](https://www.typescriptlang.org/)
-*   Styled with [Tailwind CSS](https://tailwindcss.com/)
-*   Internationalization (i18n) support using [i18next](https://www.i18next.com/)
-*   Development server powered by [Vite](https://vitejs.dev/)
-*   Deployment via [GitHub Actions](https://github.com/features/actions) to [GitHub Pages](https://pages.github.com/)
-
-## Getting Started (Development)
-
-### Prerequisites
-
-*   [Node.js](https://nodejs.org/) (Version 22 or later recommended)
-*   [Yarn](https://yarnpkg.com/) (Classic or Berry)
-
-### Installation
-
-Clone the repository and install the dependencies:
-
-```bash
-git clone https://github.com/daichan132/Youtube-Live-Chat-Fullscreen-Docs.git
-cd Youtube-Live-Chat-Fullscreen-Docs
-yarn install
-```
-
-### Development Server
-
-Start the development server with Hot Module Replacement (HMR):
-
-```bash
+```sh
+corepack enable
+yarn install --immutable
 yarn dev
 ```
 
-The application will be available at `http://localhost:5173`.
+Open [the development site](http://localhost:4321/ja/). The English page lives at the root. Locale paths use lowercase BCP 47 tags, for example `/ja/` and `/zh-tw/`. Direct links take precedence over the saved language. The root checks the visitor's language preferences.
 
-## Building for Production
+## How the demo works
 
-Create a production-ready build:
+- [Demo.astro](src/components/Demo.astro) renders the initial chat and the appropriate Blender camera shot. The player pauses when hidden or offscreen. Reduced motion and data saver disable autoplay.
+- [demo.ts](src/scripts/demo.ts) runs the player and a local conversation. Names, messages and Super Chat amounts are fictional. A ticker and a pinned message appear at different points in the replay so the display filters have real elements to hide. Selecting an amount reveals the message. Nothing can be posted or purchased. The demo has no access to YouTube, the visitor's account or their extension settings.
+- [overlay.tsx](src/scripts/overlay.tsx) loads the extension's React overlay, drag and resize behavior, chat switch and profile compiler. [settings.tsx](src/scripts/settings.tsx) loads the extension's editor when opened. Styles are isolated in a shadow root. Choosing an optional font uses the extension's Google Fonts loader.
+- [chatFrame.tsx](src/scripts/chatFrame.tsx) moves the local messages into an empty same-origin iframe. The extension's chat styles, input focus tracking, scroll anchoring and Chat-Only Mode transitions run on these nodes. While the viewer reads earlier messages, new arrivals leave the scroll position alone. The arrow returns to the live edge.
+- [Guide.astro](src/components/Guide.astro) pairs three illustrated steps with an optional recording of the same controls. The recording and captions load when the viewer chooses to watch. Without JavaScript the link opens the MP4 directly.
+- The first view is a customized example. **Try the default settings** restores the extension's original white panel, position and typography. **Reset demo** returns to the example and clears the local conversation and edits. A page reload clears the demo session.
 
-```bash
+The overlay comes from [extension v2.3.27](https://github.com/daichan132/Youtube-Live-Chat-Fullscreen/tree/385de6365572dbb9c2c2b64c116cbb168fb9a3bc), distributed under [GPLv3](public/extension-LICENSE.txt). [The preparation script](scripts/extension.mjs) extracts the pinned Git tree from a sibling checkout at `../Youtube-Live-Chat-Fullscreen` when available. Otherwise it fetches the same commit into a temporary bare repository. The first build in that case needs network access to GitHub. The extracted source is cached in `.extension/`. Changing the pin requires reviewing the upstream components, dependency versions, language data and license together.
+
+## Check the production build
+
+```sh
+yarn typecheck
 yarn build
+yarn playwright install chromium firefox webkit
+yarn test
 ```
 
-This command bundles the application and outputs the static files to the `build/client` directory.
+Playwright starts or reuses the local preview on port 4331. Tests run against the built files, so rebuild after editing the site. The suite covers the real controls and settings, keyboard and touch interaction, rotation, playback, fullscreen, accessibility, language selection and the static fallback. [The chat tests](tests/chat.spec.ts) also sample rendered pixels for opacity and measure each animation frame when entering and leaving Chat-Only Mode.
 
-## Deployment
+To inspect the [published path locally](http://127.0.0.1:4331/Youtube-Live-Chat-Fullscreen-Docs/ja/), run `yarn preview --host 127.0.0.1 --port 4331`. With that preview running, `yarn share` captures the English and Japanese demo images for link previews. `yarn guide` captures the three guide controls from the same preview. Rebuild to include the new captures.
 
-This project is automatically deployed to GitHub Pages whenever changes are pushed to the `main` branch. The deployment workflow is defined in `.github/workflows/deploy.yml`.
+## Content and deployment
 
----
-
-Built with ❤️ using React Router and Vite.
+- Edit [the language list](src/i18n/languages.json) and [site copy](src/i18n/locales) together. Keep the `{browser}` placeholder in install labels. The native controls use the corresponding extension translations.
+- [Artwork and reproduction instructions](art/README.md) cover the two camera rigs, animations, guide clip, model sources and local fonts. The pre-rendered media are included, so regular builds require neither Blender nor FFmpeg.
+- [GitHub Actions](.github/workflows/deploy.yml) builds `dist/` and publishes it to GitHub Pages on pushes to `main`. [Astro config](astro.config.mjs) sets the production base to `/Youtube-Live-Chat-Fullscreen-Docs/`.

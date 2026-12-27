@@ -1,0 +1,52 @@
+{
+  "title": "YouTube Live Chat Fullscreen | Zvanični sajt",
+  "description": "Neophodno open-source proširenje za gledaoce koji žele veći doživljaj i interakciju – uživajte u ćaskanju bez napuštanja fullscreena.",
+  "headline": [
+    "Ceo ekran.",
+    "Ćaskanje se nastavlja."
+  ],
+  "heroDesc": "Neometano čitajte i pišite poruke u ćaskanju čak i u režimu celog ekrana, bez prekidanja gledanja.",
+  "install": "Dodaj u {browser}",
+  "guide": "Uputstvo",
+  "featuresTitle": "Glavne funkcije",
+  "features": [
+    {
+      "title": "Ćaskanje u celom ekranu",
+      "desc": "Gledajte i šaljite poruke u ćaskanju dok ste u fullscreen režimu."
+    },
+    {
+      "title": "Fleksibilan prozor",
+      "desc": "Prevucite i promenite veličinu prozora kako želite."
+    },
+    {
+      "title": "Prilagodljivo ćaskanje",
+      "desc": "Promenite boju pozadine, boju teksta, veličinu fonta i još mnogo toga."
+    }
+  ],
+  "free": "Besplatno i otvorenog koda",
+  "supportDesc": "Ovo proširenje će uvek biti potpuno besplatno i open-source! Ako vam se dopada, biću zahvalan za podršku u vidu kafe da nastavim razvoj",
+  "donate": "Подржи на Ko-fi",
+  "ui": {
+    "language": "Изабери језик",
+    "theme": "Тема",
+    "close": "Затвори",
+    "settings": "Отвори подешавања",
+    "demo": "Interaktivni primer",
+    "chat": "Ćaskanje uživo",
+    "placeholder": "Napišite poruku…",
+    "send": "Pošalji",
+    "fullscreen": "Ceo ekran",
+    "pause": "Pauza",
+    "play": "Reprodukuj",
+    "move": "Pređi preko ćaskanja",
+    "toggleChat": "Прикажи или сакриј ћаскање уживо",
+    "reset": "Ponovo pokreni demonstraciju",
+    "local": "Vaše poruke su vidljive samo u ovoj demonstraciji.",
+    "defaults": "Isprobaj podrazumevana podešavanja",
+    "watch": "Pogledaj video",
+    "latest": "Idi na najnoviju poruku",
+    "you": "Vi",
+    "emoji": "Emodžiji",
+    "chatOnlyHelp": "Ako vidite samo poruke, pređite mišem preko ćaskanja. Polje za unos će se ponovo prikazati i ostati otvoreno dok pišete."
+  }
+}

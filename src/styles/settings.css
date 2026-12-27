@@ -1,0 +1,8 @@
+@import "../../.extension/entrypoints/settings/main.css";
+
+/* The extension normally gives settings their own viewport. Here that
+   viewport is the player, including when it is embedded in the page. */
+.ylc-setting-panel {
+  width: min(460px, 100cqw - 24px) !important;
+  max-height: calc(min(100cqh, 100dvh) - 24px) !important;
+}

@@ -1,0 +1,52 @@
+{
+  "title": "YouTube Live Chat Vollbild | Offizielle Seite",
+  "description": "Eine unverzichtbare Open-Source-Erweiterung für Zuschauer, die noch mehr Immersion und Interaktion wollen: Genieße den Chat, ohne den Vollbildmodus zu verlassen.",
+  "headline": [
+    "Vollbild an.",
+    "Chat bleibt."
+  ],
+  "heroDesc": "Lese und schreibe Chat-Nachrichten nahtlos – auch im Vollbildmodus, ohne dein Seherlebnis zu unterbrechen.",
+  "install": "Für {browser} installieren",
+  "guide": "Anleitung",
+  "featuresTitle": "Hauptfunktionen",
+  "features": [
+    {
+      "title": "Chat im Vollbild",
+      "desc": "Sieh dir den Chat an und schreibe Nachrichten direkt im Vollbildmodus."
+    },
+    {
+      "title": "Flexibles Fenster",
+      "desc": "Ziehe und skaliere das Chatfenster beliebig."
+    },
+    {
+      "title": "Anpassbarer Chat",
+      "desc": "Passe Hintergrundfarbe, Textfarbe, Schriftgröße und mehr an."
+    }
+  ],
+  "free": "Kostenlos und quelloffen",
+  "supportDesc": "Diese Erweiterung bleibt immer komplett kostenlos und Open Source! Wenn sie dir gefällt, würde ich mich über einen Kaffee zur Unterstützung der Entwicklung sehr freuen",
+  "donate": "Auf Ko-fi unterstützen",
+  "ui": {
+    "language": "Sprache auswählen",
+    "theme": "Design",
+    "close": "Schließen",
+    "settings": "Einstellungen öffnen",
+    "demo": "Interaktive Demo",
+    "chat": "Livechat",
+    "placeholder": "Nachricht schreiben…",
+    "send": "Senden",
+    "fullscreen": "Vollbild",
+    "pause": "Pause",
+    "play": "Abspielen",
+    "move": "Maus über den Chat",
+    "toggleChat": "Livechat ein- oder ausblenden",
+    "reset": "Demo zurücksetzen",
+    "local": "Deine Nachrichten sind nur in dieser Demo sichtbar.",
+    "defaults": "Standardeinstellungen testen",
+    "watch": "Video ansehen",
+    "latest": "Zur neuesten Nachricht",
+    "you": "Du",
+    "emoji": "Emoji",
+    "chatOnlyHelp": "Wenn nur Nachrichten zu sehen sind, bewege die Maus über den Chat. Das Eingabefeld erscheint und bleibt beim Tippen offen."
+  }
+}

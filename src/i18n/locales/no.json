@@ -1,0 +1,52 @@
+{
+  "title": "YouTube Live Chat Fullscreen | Offisiell side",
+  "description": "En essensiell åpen kildekode-utvidelse for seere som ønsker fordypning og interaksjon – gjør det mulig å delta i chat uten å forlate fullskjerm.",
+  "headline": [
+    "Fullskjerm.",
+    "Fortsett å chatte."
+  ],
+  "heroDesc": "Les og skriv chatte-meldinger sømløst selv i fullskjerm, uten å forstyrre seeropplevelsen.",
+  "install": "Legg til i {browser}",
+  "guide": "Brukerveiledning",
+  "featuresTitle": "Viktige funksjoner",
+  "features": [
+    {
+      "title": "Chat i fullskjerm",
+      "desc": "Se og send meldinger i chatten mens du er i fullskjermmodus."
+    },
+    {
+      "title": "Fleksibelt vindu",
+      "desc": "Dra og endre størrelse på vinduet slik du ønsker."
+    },
+    {
+      "title": "Justerbar chat",
+      "desc": "Endre bakgrunnsfarge, tekstfarge, skriftstørrelse og mer."
+    }
+  ],
+  "free": "Gratis og åpen kildekode",
+  "supportDesc": "Denne utvidelsen vil for alltid være helt gratis og åpen kildekode! Hvis du liker den, setter jeg pris på om du vil støtte utviklingen med en kopp kaffe",
+  "donate": "Støtt på Ko-fi",
+  "ui": {
+    "language": "Velg språk",
+    "theme": "Tema",
+    "close": "Lukk",
+    "settings": "Åpne innstillinger",
+    "demo": "Interaktiv demo",
+    "chat": "Direktechat",
+    "placeholder": "Skriv noe…",
+    "send": "Send",
+    "fullscreen": "Fullskjerm",
+    "pause": "Pause",
+    "play": "Spill av",
+    "move": "Pek på chatten",
+    "toggleChat": "Vis eller skjul livechat",
+    "reset": "Tilbakestill demoen",
+    "local": "Meldingene dine vises bare i denne demoen.",
+    "defaults": "Prøv standardinnstillingene",
+    "watch": "Se video",
+    "latest": "Gå til nyeste melding",
+    "you": "Du",
+    "emoji": "Emojier",
+    "chatOnlyHelp": "Hvis du bare ser meldinger, holder du pekeren over chatten. Tekstfeltet vises igjen og forblir åpent mens du skriver."
+  }
+}

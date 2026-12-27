@@ -1,0 +1,52 @@
+{
+  "title": "YouTube Live Chat Fullscreen | Tovuti Rasmi",
+  "description": "Kiendelezi muhimu na wazi kwa watazamaji wanaotaka kujihusisha zaidi na mazungumzo, kinakuruhusu kufurahia gumzo bila kutoka kwenye skrini nzima.",
+  "headline": [
+    "Skrini nzima.",
+    "Endelea kupiga gumzo."
+  ],
+  "heroDesc": "Soma na andika ujumbe wa gumzo kwa urahisi hata ukiwa kwenye skrini nzima bila kuathiri uangalizi wako wa video.",
+  "install": "Ongeza kwenye {browser}",
+  "guide": "Mwongozo",
+  "featuresTitle": "Vipengele Muhimu",
+  "features": [
+    {
+      "title": "Gumzo Katika Skrini Nzima",
+      "desc": "Tazama na tuma ujumbe wa gumzo ukiwa kwenye skrini nzima."
+    },
+    {
+      "title": "Dirisha Linalonyumbulika",
+      "desc": "Vuta na badilisha ukubwa wa dirisha utakavyo."
+    },
+    {
+      "title": "Gumzo Linaloweza Kubadilishwa",
+      "desc": "Badilisha rangi ya nyuma, rangi ya maandishi, ukubwa wa herufi na zaidi."
+    }
+  ],
+  "free": "Bila malipo na chanzo huria",
+  "supportDesc": "Kiendelezi hiki kitaendelea kuwa bure kabisa na wazi kwa kila mtu! Ikiwa umekipenda, ningeithamini sana sapoti yako kwa kahawa ili kusaidia maendeleo",
+  "donate": "Changia kupitia Ko-fi",
+  "ui": {
+    "language": "Chagua lugha",
+    "theme": "Mandhari",
+    "close": "Funga",
+    "settings": "Fungua mipangilio",
+    "demo": "Onyesho shirikishi",
+    "chat": "Gumzo la moja kwa moja",
+    "placeholder": "Andika ujumbe…",
+    "send": "Tuma",
+    "fullscreen": "Skrini nzima",
+    "pause": "Sitisha",
+    "play": "Cheza",
+    "move": "Elekeza hapa",
+    "toggleChat": "Onyesha au ficha gumzo la moja kwa moja",
+    "reset": "Anzisha onyesho upya",
+    "local": "Ujumbe wako unaonekana katika onyesho hili pekee.",
+    "defaults": "Jaribu mipangilio chaguomsingi",
+    "watch": "Tazama video",
+    "latest": "Nenda kwenye ujumbe wa hivi punde",
+    "you": "Wewe",
+    "emoji": "Emoji",
+    "chatOnlyHelp": "Ukiona ujumbe pekee, weka kishale juu ya gumzo. Kisanduku cha kuandikia kitaonekana tena na kubaki wazi unapoandika."
+  }
+}

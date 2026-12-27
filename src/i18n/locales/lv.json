@@ -1,0 +1,52 @@
+{
+  "title": "YouTube Tiešraides Čats Pilnekrānā | Oficiālā Lapa",
+  "description": "Neaizvietojams atvērtā koda paplašinājums skatītājiem, kuri vēlas pilnīgu iedziļināšanos un mijiedarbību, ļaujot baudīt čatu, neatstājot pilnekrāna režīmu.",
+  "headline": [
+    "Pilnekrāns.",
+    "Tērzēšana turpinās."
+  ],
+  "heroDesc": "Ērti lasi un raksti čata ziņas pat pilnekrāna režīmā, nepārtraukt skatīšanos.",
+  "install": "Pievienot pārlūkam {browser}",
+  "guide": "Pamācība",
+  "featuresTitle": "Galvenās Iespējas",
+  "features": [
+    {
+      "title": "Pilnekrāna Čats",
+      "desc": "Skaties un raksti čata ziņas pilnekrāna režīmā."
+    },
+    {
+      "title": "Elastīgs Logs",
+      "desc": "Velc un maini loga izmēru pēc vēlēšanās."
+    },
+    {
+      "title": "Pielāgojams Čats",
+      "desc": "Maini fona krāsu, teksta krāsu, fonta izmēru un citus iestatījumus."
+    }
+  ],
+  "free": "Bez maksas un ar atvērtu pirmkodu",
+  "supportDesc": "Šis paplašinājums vienmēr būs pilnībā bezmaksas un ar atvērtu kodu! Ja tev tas patīk, būšu priecīgs par tavu atbalstu ar kafiju, lai varu turpināt attīstību",
+  "donate": "Atbalstīt vietnē Ko-fi",
+  "ui": {
+    "language": "Izvēlēties valodu",
+    "theme": "Motīvs",
+    "close": "Aizvērt",
+    "settings": "Atvērt iestatījumus",
+    "demo": "Interaktīva demonstrācija",
+    "chat": "Tiešraides tērzēšana",
+    "placeholder": "Rakstiet ziņu…",
+    "send": "Sūtīt",
+    "fullscreen": "Pilnekrāns",
+    "pause": "Pauze",
+    "play": "Atskaņot",
+    "move": "Norādi uz tērzētavu",
+    "toggleChat": "Rādīt vai paslēpt tiešraides čatu",
+    "reset": "Atiestatīt demonstrāciju",
+    "local": "Jūsu ziņojumi ir redzami tikai šajā demonstrācijā.",
+    "defaults": "Izmēģināt noklusējuma iestatījumus",
+    "watch": "Skatīties video",
+    "latest": "Pāriet uz jaunāko ziņojumu",
+    "you": "Jūs",
+    "emoji": "Emocijzīmes",
+    "chatOnlyHelp": "Ja ir redzami tikai ziņojumi, novietojiet kursoru virs tērzēšanas loga. Ievades lauks atkal parādīsies un paliks atvērts, kamēr rakstīsiet."
+  }
+}

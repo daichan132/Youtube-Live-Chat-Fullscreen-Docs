@@ -1,0 +1,230 @@
+---
+import { Image } from 'astro:assets';
+import { ArrowUpRight, Play, X } from '@lucide/astro';
+import { base, type Locale, type Copy } from '../i18n';
+import harbour from '../assets/harbour.png';
+import chatSwitch from '../assets/switch.png';
+import move from '../assets/move.png';
+import colour from '../assets/colour.png';
+
+interface Props { locale: Locale; t: Copy }
+const { locale, t } = Astro.props;
+const shots = [chatSwitch, move, colour];
+const filmLanguage = locale.code === 'ja' ? 'ja' : 'en';
+const movie = base + 'guide-' + filmLanguage + '.mp4';
+const subtitles = base + 'guide-' + filmLanguage + '.vtt';
+const duration = '0:25';
+---
+<section id="features" class="guide wrap" aria-labelledby="guide-heading">
+  <div class="heading">
+    <h2 id="guide-heading">{t.featuresTitle}</h2>
+    <div class="links">
+      <a class="watch" href={movie} aria-haspopup="dialog">
+        <Play size={15} fill="currentColor" />{t.ui.watch} <span dir="ltr">{duration}</span>
+      </a>
+      <a class="more" href={locale.guide} target="_blank" rel="noopener noreferrer">
+        {t.guide}<ArrowUpRight size={17} />
+      </a>
+    </div>
+  </div>
+  <ol role="list">
+    {t.features.map(({ title, desc }, index) => (
+      <li>
+        <div class="scene" aria-hidden="true">
+          <Image class="bay" src={harbour} widths={[1080, 1728, 2592]}
+            sizes="(max-width: 550px) 280vw, (max-width: 790px) 125vw, (max-width: 1340px) 90vw, 1440px"
+            alt="" quality={88} loading="lazy" />
+          <Image class="control" src={shots[index]} alt="" quality={96} loading="lazy" />
+          <svg class="pointer" viewBox="0 0 26 32" fill="white" stroke="#13151e" stroke-width="2.2" stroke-linejoin="round">
+            <path d="M3 2 22 18H13.8L19 28L13.1 30.8L8.1 20.5L2 26Z" />
+          </svg>
+        </div>
+        <div class="caption">
+          <h3><span aria-hidden="true" dir="ltr">0{index + 1}</span>{title}</h3>
+          <p>{desc}</p>
+        </div>
+      </li>
+    ))}
+  </ol>
+  <dialog aria-labelledby="film-heading">
+    <div class="film-title">
+      <strong id="film-heading">{t.featuresTitle}</strong>
+      <div class="film-caption">
+        <span class="instruction" lang={filmLanguage} dir="ltr" role="status"></span>
+        <p id="film-description" hidden>{t.ui.chatOnlyHelp}</p>
+      </div>
+      <form method="dialog"><button aria-label={t.ui.close}><X size={22} /></button></form>
+    </div>
+    <video controls playsinline muted preload="none" width="1536" height="864" dir="ltr"
+      aria-label={t.featuresTitle} aria-describedby="film-description">
+      <track kind="captions" src={subtitles} srclang={filmLanguage} label={filmLanguage === 'ja' ? '日本語' : 'English'} />
+    </video>
+  </dialog>
+</section>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('.guide dialog')!;
+  const watch = document.querySelector<HTMLAnchorElement>('.guide .watch')!;
+  const video = dialog.querySelector('video')!;
+  const captions = video.querySelector('track')!;
+  const { track } = captions;
+  const instruction = dialog.querySelector<HTMLElement>('.instruction')!;
+  const description = dialog.querySelector<HTMLElement>('#film-description')!;
+
+  // Show the cues above the picture so they never cover a recorded control.
+  // Native fullscreen and picture-in-picture only include the video itself.
+  function updateInstruction() {
+    const inline = track.mode === 'hidden' && captions.readyState !== captions.ERROR;
+    // Keep the last instruction in place when the video stops on the final frame.
+    const cues = track.cues;
+    const cue = video.ended && cues ? cues[cues.length - 1] : track.activeCues?.[0];
+    const text = inline && cue instanceof VTTCue ? cue.text : '';
+    if (instruction.textContent !== text) instruction.textContent = text;
+    description.hidden = inline;
+  }
+  track.addEventListener('cuechange', updateInstruction);
+  captions.addEventListener('error', updateInstruction);
+  video.textTracks.addEventListener('change', updateInstruction);
+  video.addEventListener('ended', updateInstruction);
+  video.addEventListener('playing', updateInstruction);
+  function useNativeCaptions(native: boolean) {
+    if (track.mode !== 'disabled') track.mode = native ? 'showing' : 'hidden';
+  }
+  video.addEventListener('fullscreenchange', () => useNativeCaptions(document.fullscreenElement === video));
+  video.addEventListener('webkitbeginfullscreen', () => useNativeCaptions(true));
+  video.addEventListener('webkitendfullscreen', () => useNativeCaptions(false));
+  video.addEventListener('enterpictureinpicture', () => useNativeCaptions(true));
+  video.addEventListener('leavepictureinpicture', () => useNativeCaptions(false));
+
+  watch.addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !dialog.showModal) return;
+    event.preventDefault();
+    dialog.showModal();
+    if (!video.hasAttribute('src')) {
+      video.src = watch.href;
+      track.mode = 'hidden';
+    }
+    video.focus({ preventScroll: true });
+    video.play().catch(() => { /* Native controls remain available. */ });
+  });
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) dialog.close();
+  });
+  dialog.addEventListener('close', () => {
+    video.pause();
+    video.currentTime = 0;
+    watch.focus({ preventScroll: true });
+  });
+</script>
+
+<style>
+  .guide { padding-block: clamp(54px, 6vw, 96px) clamp(70px, 7vw, 112px); }
+  .heading, .links, a, h3, button { display: flex; align-items: center; }
+  .heading { flex-wrap: wrap; justify-content: space-between; gap: 10px 16px; margin-bottom: clamp(23px, 2.6vw, 38px); }
+  h2 { font-size: clamp(32px, 3.1vw, 46px); line-height: 1.2; letter-spacing: -.05em; font-weight: 750; }
+  .links { gap: clamp(18px, 2.2vw, 36px); font-size: 15px; flex-wrap: wrap; }
+  a { gap: 7px; min-height: 44px; font-weight: 620; }
+  a:hover { color: var(--accent-link); }
+  .watch span { color: var(--copy); font-size: .87em; font-variant-numeric: tabular-nums; font-weight: 500; }
+  .more { gap: 4px; }
+  .links :global(svg) { flex-shrink: 0; }
+  ol { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .scene { position: relative; isolation: isolate; aspect-ratio: 2; overflow: hidden; background: var(--surface-tint); }
+  li:first-child .scene { border-start-start-radius: 16px; border-end-start-radius: 16px; }
+  li:last-child .scene { border-start-end-radius: 16px; border-end-end-radius: 16px; }
+  .scene > * { position: absolute; }
+  .bay { inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  li:first-child .bay { object-position: left; }
+  li:last-child .bay { object-position: right; }
+  .guide:dir(rtl) .bay { transform: scaleX(-1); }
+  .control { height: auto; }
+  .pointer { width: 9.2%; height: auto; filter: drop-shadow(0 2px 2px #0005); }
+  li:first-child .scene::after {
+    content: '';
+    position: absolute;
+    inset: 28% 0 0;
+    background: linear-gradient(transparent, #09192bc9);
+  }
+  li:first-child .control { bottom: -2%; width: 103%; left: 0; z-index: 1; }
+  li:first-child .pointer { top: 69%; left: 64.5%; z-index: 1; }
+  li:nth-child(2) .control { width: 58%; inset-inline-start: 16%; top: 30%; filter: drop-shadow(0 5px 8px #17122642); }
+  li:nth-child(2) .pointer { top: 51%; inset-inline-start: 46.8%; }
+  li:last-child .control { width: 42%; inset-inline-start: 22%; bottom: 16%; border-radius: 6.3% / 7%; box-shadow: 0 5px 14px #17122642; }
+  li:last-child .pointer { top: 76%; left: 55%; }
+  .guide:dir(rtl) li:last-child .pointer { left: 69%; }
+  .guide:dir(rtl) li:nth-child(2) .pointer { right: 34%; }
+  .caption { padding-inline-end: clamp(10px, 1.8vw, 30px); margin-top: clamp(16px, 1.65vw, 26px); }
+  h3 { gap: 12px; line-height: 1.45; font-size: clamp(18px, 1.55vw, 24px); font-weight: 710; letter-spacing: -.03em; text-wrap: balance; }
+  h3 span { font-size: .84em; color: var(--accent-link); letter-spacing: -.015em; font-weight: 720; }
+  p { margin-top: 9px; font-size: clamp(15px, 1.16vw, 17px); line-height: 1.7; color: var(--copy); text-wrap: pretty; }
+  dialog {
+    container-type: inline-size;
+    width: min(93vw, (100dvh - 184px) * 16 / 9, 1120px);
+    max-width: 100vw;
+    max-height: calc(100dvh - 12px);
+    border: none;
+    border-radius: 16px;
+    padding: 0;
+    background: #101114;
+    color: #fff;
+  }
+  dialog::backdrop { background: #020514bf; }
+  .film-title {
+    display: grid;
+    grid-template-columns: 1fr 66% 1fr;
+    align-items: center;
+    min-height: clamp(72px, 8cqw, 90px);
+    gap: 12px;
+    padding: 6px 10px;
+  }
+  .film-title strong { font-size: 15px; color: #c9cad0; margin-inline-start: 10px; }
+  .film-title form { justify-self: end; }
+  .film-caption { text-align: center; text-wrap: balance; }
+  .film-caption p { margin: 0; font-weight: 600; line-height: 1.5; }
+  .instruction {
+    font-size: clamp(18px, 3cqw, 34px);
+    font-weight: 700;
+    line-height: 1.4;
+    line-break: strict;
+  }
+  .instruction:lang(ja) { letter-spacing: .01em; word-break: auto-phrase; }
+  @container (max-width: 760px) {
+    .film-title { grid-template-columns: 1fr auto; padding-inline: 18px 8px; }
+    .film-title strong { display: none; }
+    .film-caption { text-align: start; }
+  }
+  button { justify-content: center; width: 44px; height: 44px; border-radius: 50%; }
+  button:hover { background: #ffffff24; }
+  video { width: 100%; height: auto; aspect-ratio: 16 / 9; display: block; }
+  /* Leave room below the 16:9 picture for the browser's playback controls. */
+  video:not(:fullscreen) { height: calc(56.25cqw + 64px); object-fit: contain; object-position: top; }
+  video::cue {
+    font-family: 'DM Sans Variable', 'Hiragino Sans', 'Yu Gothic', Meiryo, 'Noto Sans JP', sans-serif;
+    font-weight: 700;
+    font-size: clamp(18px, min(3.2vw, 5.7vh), 64px);
+    color: #fff;
+    background-color: #101114f2;
+  }
+  @media (max-height: 640px) {
+    dialog { width: min(95vw, (100dvh - 140px) * 16 / 9); }
+    .film-title { min-height: 62px; padding-block: 4px; }
+  }
+  @media (max-width: 790px) {
+    .guide { padding-block: 42px 55px; }
+    .heading { margin-bottom: 20px; }
+    .links { gap: 16px; font-size: 14px; }
+    ol { grid-template-columns: 1fr; gap: 25px; }
+    li { display: grid; grid-template-columns: minmax(0, 42fr) minmax(0, 58fr); align-items: center; gap: 22px; }
+    li:nth-child(n) .scene { border-radius: 12px; }
+    .caption { padding: 0; margin: 0; }
+    h3 { font-size: 19px; gap: 10px; }
+    p { margin-top: 6px; }
+  }
+  @media (max-width: 550px) {
+    .heading { gap: 5px 12px; }
+    h2 { font-size: 28px; }
+    li { display: block; }
+    .caption { margin-top: 12px; }
+    ol { gap: 32px; }
+  }
+</style>

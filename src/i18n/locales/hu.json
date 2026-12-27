@@ -1,0 +1,52 @@
+{
+  "title": "YouTube Live Chat Fullscreen | Hivatalos oldal",
+  "description": "Egy elengedhetetlen, nyílt forráskódú bővítmény azoknak a nézőknek, akik belemerülnének a nézésbe és aktívan részt vennének a csevegésben – segítségével még teljes képernyős módban is élvezheted a chatet anélkül, hogy kilépnél az élményből.",
+  "headline": [
+    "Teljes képernyő.",
+    "A csevegés marad."
+  ],
+  "heroDesc": "Olvashatsz és írhatsz chatüzeneteket zökkenőmentesen, még teljes képernyős módban is, anélkül hogy zavarnád a nézést.",
+  "install": "Hozzáadás – {browser}",
+  "guide": "Útmutató",
+  "featuresTitle": "Főbb funkciók",
+  "features": [
+    {
+      "title": "Teljes képernyős chat",
+      "desc": "Csevegőüzenetek megtekintése és küldése teljes képernyős módban."
+    },
+    {
+      "title": "Rugalmas ablak",
+      "desc": "Tetszés szerint húzhatod, méretezheted az ablakot."
+    },
+    {
+      "title": "Testreszabható chat",
+      "desc": "Módosíthatod a háttérszínt, a szövegszínt, a betűméretet és egyebeket."
+    }
+  ],
+  "free": "Ingyenes és nyílt forráskódú",
+  "supportDesc": "Ez a bővítmény mindig teljesen ingyenes és nyílt forráskódú marad! Ha tetszik, egy kávéval nagyon támogatnád a fejlesztést",
+  "donate": "Támogatás a Ko-fi oldalon",
+  "ui": {
+    "language": "Nyelv kiválasztása",
+    "theme": "Téma",
+    "close": "Bezárás",
+    "settings": "Beállítások megnyitása",
+    "demo": "Interaktív bemutató",
+    "chat": "Élő csevegés",
+    "placeholder": "Írj valamit…",
+    "send": "Küldés",
+    "fullscreen": "Teljes képernyő",
+    "pause": "Szünet",
+    "play": "Lejátszás",
+    "move": "Mutass a csevegésre",
+    "toggleChat": "Élő csevegés megjelenítése vagy elrejtése",
+    "reset": "Bemutató visszaállítása",
+    "local": "Az üzeneteid csak ebben a bemutatóban jelennek meg.",
+    "defaults": "Alapbeállítások kipróbálása",
+    "watch": "Videó megtekintése",
+    "latest": "Ugrás a legújabb üzenethez",
+    "you": "Ön",
+    "emoji": "Hangulatjelek",
+    "chatOnlyHelp": "Ha csak az üzenetek látszanak, vigye az egérmutatót a csevegés fölé. A beviteli mező újra megjelenik, és gépelés közben nyitva marad."
+  }
+}

@@ -1,0 +1,208 @@
+/* Base layout for both the static poster and the local YouTube chat fixture.
+   In the live frame the extension supplies the appearance and chrome. */
+.local-chat, .local-chat body { height: 100%; overflow: hidden; }
+/* A translucent html/body background can be painted twice in Chromium
+   iframes. Tint the app once and let its content fade independently. */
+.local-chat yt-live-chat-app {
+  display: block;
+  height: 100%;
+  background-color: var(--chat-tint);
+  transition: background-color .2s ease-out;
+}
+.chat-content { height: 100%; transition: opacity .32s cubic-bezier(.22, 1, .36, 1); }
+.local-chat.idle yt-live-chat-app { background-color: transparent; }
+.local-chat.idle .chat-content { opacity: 0; }
+yt-live-chat-renderer, yt-live-chat-renderer * { box-sizing: border-box; }
+yt-live-chat-renderer [hidden] { display: none !important; }
+yt-live-chat-renderer :is(input,button) { color: inherit; font-family: inherit; }
+yt-live-chat-renderer button { padding: 0; border: 0; cursor: pointer; background: transparent; font-size: inherit; }
+yt-live-chat-renderer :focus-visible { outline: 3px solid #1171d9; outline-offset: -3px; }
+yt-live-chat-renderer svg { display: block; }
+.sample-layout #chat {
+  --extension-yt-live-chat-font-size: 15px;
+  --extension-yt-live-chat-spacing: 2px;
+  --extension-yt-live-font-color: white;
+  --extension-yt-live-secondary-font-color: #fff9;
+  --extension-yt-live-control-background-color: #ffffff1f;
+  --yt-live-chat-sponsor-color: #87ddb6;
+  width: 100%;
+  height: 100%;
+  pointer-events: auto;
+  border-radius: 10px;
+  background: rgba(18, 25, 35, .8);
+  backdrop-filter: blur(14px);
+  overflow: hidden;
+  font-family: Roboto, Arial, sans-serif;
+}
+yt-live-chat-renderer {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color: var(--extension-yt-live-font-color);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+.chat-head, .chat-head button, .chat-input, .chat-input button {
+  display: flex;
+  align-items: center;
+}
+.chat-head {
+  flex: none;
+  position: relative;
+  height: 56px;
+  justify-content: space-between;
+  padding-inline: 16px 4px;
+}
+.chat-head strong {
+  overflow: hidden;
+  font-size: 16px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+}
+.chat-head button, .chat-input button {
+  flex: none;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  transition: background .18s;
+}
+yt-live-chat-renderer button:hover { background-color: var(--extension-yt-live-control-background-color); }
+.highlights, yt-live-chat-banner-renderer {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 16px;
+  flex: none;
+}
+.highlights { position: relative; padding-bottom: 8px; }
+.highlights > div { --highlight: #00bfa5; --on-highlight: #051f1b; }
+.highlights > div + div { --highlight: #1565c0; --on-highlight: white; }
+.highlights button, .highlight-text { background: var(--highlight); color: var(--on-highlight); }
+.highlights button { min-height: 30px; padding: 0 13px; font-size: 13px; font-weight: 600; border-radius: 20px; }
+.highlights button:hover, .highlights button[aria-expanded=true] { filter: brightness(1.08); }
+.highlight-text {
+  position: absolute;
+  z-index: 1;
+  inset: 100% 12px auto;
+  padding: 12px 14px;
+  box-shadow: 0 3px 14px #0003;
+  border-radius: 10px;
+}
+.highlight-text span { display: block; margin-top: 4px; line-height: 1.4; }
+yt-live-chat-banner-renderer { margin: 0 12px 8px; padding-inline: 9px 0; border-radius: 8px; }
+yt-live-chat-banner-renderer > svg { flex: none; }
+yt-live-chat-banner-renderer > yt-live-chat-text-message-renderer {
+  overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+}
+yt-live-chat-banner-renderer button {
+  width: 36px; height: 36px; flex: none; margin-inline-start: auto; display: grid; place-items: center; border-radius: 50%;
+}
+yt-live-chat-item-list-renderer { position: relative; flex: 1; min-height: 0; }
+.scrollback {
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  overflow-anchor: none;
+}
+/* Until the local iframe is ready, show the latest rows even without JS. */
+.sample-layout .scrollback { display: flex; flex-direction: column-reverse; }
+#show-more {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  color: white;
+  background: #065fd4;
+  border-radius: 50%;
+  box-shadow: 0 2px 4px #0004;
+}
+#show-more:hover { background: #0049a7; }
+#show-more:focus-visible { outline-color: white; }
+#items {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 100%;
+  flex: none;
+}
+#items > yt-live-chat-text-message-renderer {
+  flex: none;
+  display: flex;
+  align-items: center;
+  padding: 4px 16px;
+  font-size: var(--extension-yt-live-chat-font-size);
+  margin: var(--extension-yt-live-chat-spacing) 0;
+  line-height: normal;
+  overflow-wrap: anywhere;
+  transition: opacity .12s;
+}
+#items > [data-partial] { opacity: 0; }
+#items > yt-live-chat-text-message-renderer > div {
+  text-shadow: var(--extension-yt-live-text-shadow, none);
+}
+#items .new { animation: enter .24s ease-out; }
+@keyframes enter { from { opacity: 0; transform: translateY(5px); } }
+#items .avatar {
+  display: var(--extension-user-icon-display, inline);
+  border-radius: 50%;
+  flex: none;
+  width: calc(1em + 11px);
+  line-height: calc(1em + 11px);
+  text-align: center;
+  color: white;
+  background: #324269;
+  font-weight: 600;
+  margin-inline-end: 10px;
+}
+#items yt-live-chat-author-chip {
+  color: var(--extension-yt-live-secondary-font-color);
+  margin-inline-end: .55em;
+  font-weight: 500;
+}
+#items [author-type=member] yt-live-chat-author-chip {
+  color: var(--extension-yt-live-membership-name-color, var(--yt-live-chat-sponsor-color));
+}
+#input-panel { flex: none; }
+.chat-input { margin: 0; padding: 2px 4px 4px 16px; }
+.chat-input input {
+  min-width: 0;
+  flex: 1;
+  padding: 0 14px;
+  min-height: 30px;
+  height: calc(var(--extension-yt-live-chat-font-size) + 17px);
+  border-radius: 30px;
+  background: var(--extension-yt-live-control-background-color);
+  border: none;
+  font-size: calc(var(--extension-yt-live-chat-font-size) + 1px);
+  line-height: normal;
+}
+.chat-input input::placeholder { color: inherit; opacity: .75; }
+.chat-input:has(input:placeholder-shown) [type=submit], .chat-input:has(input:not(:placeholder-shown)) #smiles { display: none; }
+.chat-menu {
+  position: absolute;
+  inset-inline-end: 10px;
+  width: max-content;
+  max-width: calc(100% - 20px);
+  padding: 5px;
+  border-radius: 10px;
+  color: var(--extension-yt-live-font-color);
+  background: var(--extension-yt-live-floating-panel-background-color, #242529);
+  box-shadow: 0 3px 14px #0003;
+  z-index: 1;
+}
+#chat-menu { top: 46px; }
+#chat-menu button { width: 100%; height: auto; min-height: 39px; font-size: 14px; padding: 6px 12px; justify-content: start; border-radius: 8px; }
+#emoji-menu { bottom: 52px; display: grid; grid-template-columns: repeat(4, 1fr); font-size: 20px; }
+@media (prefers-reduced-motion: reduce) {
+  .local-chat yt-live-chat-app, .chat-content, yt-live-chat-renderer * { animation: none !important; transition: none !important; }
+}

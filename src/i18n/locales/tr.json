@@ -1,0 +1,52 @@
+{
+  "title": "YouTube Canlı Sohbet Tam Ekran | Resmi Site",
+  "description": "Tam ekrandan çıkmadan sohbeti keyifle sürdürebileceğiniz, etkileşimi ve sürükleyiciliği önceleyen izleyiciler için vazgeçilmez, açık kaynaklı bir eklenti.",
+  "headline": [
+    "Tam ekran.",
+    "Sohbet devam."
+  ],
+  "heroDesc": "Tam ekran modundayken bile sohbet mesajlarını kesintisiz okuma ve yazma imkânı, izleme deneyiminizi bölmeden sohbet edin.",
+  "install": "{browser} için yükle",
+  "guide": "Kılavuz",
+  "featuresTitle": "Başlıca Özellikler",
+  "features": [
+    {
+      "title": "Tam Ekran Sohbet",
+      "desc": "Sohbet mesajlarını tam ekranda görüntüleyin ve mesaj gönderin."
+    },
+    {
+      "title": "Esnek Pencere",
+      "desc": "Pencereyi sürükleyip istediğiniz boyuta getirin."
+    },
+    {
+      "title": "Kişiselleştirilebilir Sohbet",
+      "desc": "Arka plan rengi, yazı rengi, yazı tipi boyutu ve daha fazlasını değiştirin."
+    }
+  ],
+  "free": "Ücretsiz ve açık kaynaklı",
+  "supportDesc": "Bu eklenti her zaman tamamen ücretsiz ve açık kaynaklı kalacak! Beğendiyseniz, bir kahve ile geliştirmeye destek olursanız çok sevinirim",
+  "donate": "Ko-fi'de destek ol",
+  "ui": {
+    "language": "Dil seçin",
+    "theme": "Tema",
+    "close": "Kapat",
+    "settings": "Ayarları aç",
+    "demo": "Etkileşimli demo",
+    "chat": "Canlı sohbet",
+    "placeholder": "Bir şeyler yaz…",
+    "send": "Gönder",
+    "fullscreen": "Tam ekran",
+    "pause": "Duraklat",
+    "play": "Oynat",
+    "move": "Sohbetin üzerine gel",
+    "toggleChat": "Canlı sohbeti göster veya gizle",
+    "reset": "Demoyu sıfırla",
+    "local": "Mesajlarınız yalnızca bu demoda görünür.",
+    "defaults": "Varsayılan ayarları dene",
+    "watch": "Videoyu izle",
+    "latest": "Son mesaja git",
+    "you": "Siz",
+    "emoji": "Emoji",
+    "chatOnlyHelp": "Yalnızca mesajları görüyorsanız imleci sohbetin üzerine getirin. Mesaj kutusu yeniden görünür ve siz yazarken açık kalır."
+  }
+}
