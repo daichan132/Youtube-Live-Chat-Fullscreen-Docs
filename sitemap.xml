@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url><loc>https://daichan132.github.io/Youtube-Live-Chat-Fullscreen-Docs/ar/</loc></url>
   <url><loc>https://daichan132.github.io/Youtube-Live-Chat-Fullscreen-Docs/am/</loc></url>
   <url><loc>https://daichan132.github.io/Youtube-Live-Chat-Fullscreen-Docs/bg/</loc></url>
@@ -10,9 +10,6 @@
   <url><loc>https://daichan132.github.io/Youtube-Live-Chat-Fullscreen-Docs/de/</loc></url>
   <url><loc>https://daichan132.github.io/Youtube-Live-Chat-Fullscreen-Docs/el/</loc></url>
   <url><loc>https://daichan132.github.io/Youtube-Live-Chat-Fullscreen-Docs/</loc></url>
-  <url><loc>https://daichan132.github.io/Youtube-Live-Chat-Fullscreen-Docs/en-au/</loc></url>
-  <url><loc>https://daichan132.github.io/Youtube-Live-Chat-Fullscreen-Docs/en-gb/</loc></url>
-  <url><loc>https://daichan132.github.io/Youtube-Live-Chat-Fullscreen-Docs/en-us/</loc></url>
   <url><loc>https://daichan132.github.io/Youtube-Live-Chat-Fullscreen-Docs/es/</loc></url>
   <url><loc>https://daichan132.github.io/Youtube-Live-Chat-Fullscreen-Docs/es-419/</loc></url>
   <url><loc>https://daichan132.github.io/Youtube-Live-Chat-Fullscreen-Docs/et/</loc></url>
@@ -55,4 +52,37 @@
   <url><loc>https://daichan132.github.io/Youtube-Live-Chat-Fullscreen-Docs/vi/</loc></url>
   <url><loc>https://daichan132.github.io/Youtube-Live-Chat-Fullscreen-Docs/zh-cn/</loc></url>
   <url><loc>https://daichan132.github.io/Youtube-Live-Chat-Fullscreen-Docs/zh-tw/</loc></url>
+  <url>
+    <loc>https://daichan132.github.io/Youtube-Live-Chat-Fullscreen-Docs/guide/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://daichan132.github.io/Youtube-Live-Chat-Fullscreen-Docs/guide-en.jpg</video:thumbnail_loc>
+      <video:title>How to see YouTube live chat in fullscreen</video:title>
+      <video:description>Watch this 25-second guide to YouTube Live Chat Fullscreen. Find the chat button, move and resize the overlay, adjust opacity and hide the message box.</video:description>
+      <video:content_loc>https://daichan132.github.io/Youtube-Live-Chat-Fullscreen-Docs/guide-en.mp4</video:content_loc>
+      <video:duration>25</video:duration>
+      <video:publication_date>2026-12-27T09:05:53Z</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://daichan132.github.io/Youtube-Live-Chat-Fullscreen-Docs/ja/guide/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://daichan132.github.io/Youtube-Live-Chat-Fullscreen-Docs/guide-ja.jpg</video:thumbnail_loc>
+      <video:title>YouTubeの全画面でチャットを見る方法</video:title>
+      <video:description>YouTube Live Chat Fullscreenの使い方を25秒の動画で紹介します。チャットを表示するボタンの場所、枠の移動、背景の透明度、入力欄を隠す設定を確認できます。</video:description>
+      <video:content_loc>https://daichan132.github.io/Youtube-Live-Chat-Fullscreen-Docs/guide-ja.mp4</video:content_loc>
+      <video:duration>25</video:duration>
+      <video:publication_date>2026-12-27T09:05:53Z</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://daichan132.github.io/Youtube-Live-Chat-Fullscreen-Docs/zh-tw/guide/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://daichan132.github.io/Youtube-Live-Chat-Fullscreen-Docs/guide-en.jpg</video:thumbnail_loc>
+      <video:title>如何在 YouTube 全螢幕模式下查看聊天室</video:title>
+      <video:description>透過 25 秒的示範影片學會使用 YouTube Live Chat Fullscreen。找到聊天開關、移動視窗、調整大小和背景透明度，並在閱讀留言時收起輸入欄。</video:description>
+      <video:content_loc>https://daichan132.github.io/Youtube-Live-Chat-Fullscreen-Docs/guide-en.mp4</video:content_loc>
+      <video:duration>25</video:duration>
+      <video:publication_date>2026-12-27T09:05:53Z</video:publication_date>
+    </video:video>
+  </url>
 </urlset>
