@@ -1,11 +1,11 @@
 {
-  "title": "YouTube Live Chat Fullscreen — 全画面でライブチャット",
-  "description": "YouTubeのライブ配信にチャットを重ねて、全画面のままコメントを読んだり投稿したりできます。PC版のChromeとFirefoxで使える無料の拡張機能です。",
+  "title": "YouTubeの全画面にライブチャットを表示｜YouTube Live Chat Fullscreen",
+  "description": "YouTubeのライブ配信を全画面で見ながら、チャットを読んだり投稿したりできる無料の拡張機能です。PC版Chrome・Firefoxに対応。チャットの位置や文字サイズ、背景の透明度をデモで試せます。",
   "headline": [
     "全画面のまま、",
     "チャットしよう。"
   ],
-  "heroDesc": "YouTubeの配信にチャットを重ねる、\nPC向けの無料拡張機能です。",
+  "heroDesc": "YouTubeのライブ配信にチャットを重ねる、\nPC向けの無料拡張機能です。",
   "install": "{browser} に追加",
   "guide": "利用ガイド",
   "featuresTitle": "使い方",

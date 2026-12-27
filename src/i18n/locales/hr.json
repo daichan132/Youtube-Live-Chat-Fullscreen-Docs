@@ -1,11 +1,11 @@
 {
-  "title": "YouTube Live Chat Fullscreen | Službena stranica",
-  "description": "Nezaobilazan open-source dodatak za gledatelje koji žele potpun doživljaj i interakciju – omogućuje chat bez napuštanja cijelog zaslona.",
+  "title": "Chat uživo preko cijelog zaslona | YouTube Live Chat Fullscreen",
+  "description": "Čitajte i šaljite poruke dok gledate prijenos uživo na YouTubeu preko cijelog zaslona. Pomaknite chat i promijenite mu veličinu. Besplatno za Chrome i Firefox na računalu.",
   "headline": [
     "Cijeli zaslon.",
     "Chat ostaje."
   ],
-  "heroDesc": "Bez prekidanja gledanja, čitajte i pišite poruke u chatu čak i dok ste na cijelom zaslonu.",
+  "heroDesc": "Čitajte i šaljite poruke dok gledate prijenos uživo na YouTubeu preko cijelog zaslona.",
   "install": "Dodaj u {browser}",
   "guide": "Vodič",
   "featuresTitle": "Glavne značajke",

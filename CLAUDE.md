@@ -18,7 +18,8 @@ yarn preview --host 127.0.0.1 --port 4331
 
 ## サイトの構成
 
-- `src/pages/[...lang].astro` が各言語の本文、メタデータ、言語の自動選択を担当する。英語はルートに置き、日本語などは言語別パスを使う。サイトマップの生成元は `src/pages/sitemap.xml.ts`。
+- `src/pages/[...lang].astro` が各言語の本文と言語の自動選択を担当する。英語はルートに置き、日本語などは言語別パスを使う。共通のメタデータと構造化データは `src/layouts/Site.astro`、サイトマップは `src/pages/sitemap.xml.ts` で生成する。英語の地域別3ページの正規URLは英語のルートに統一する。
+- `src/pages/[...lang]/guide.astro` が英語、日本語、繁体字の動画ガイドを生成する。本文は `src/i18n/guides/`、字幕は `public/guide-*.vtt` にある。`src/lib/guides.ts` は字幕から動画の目次と書き起こしを生成する。ビルド後に `yarn test tests/seo.spec.ts` で各言語のリンク、動画、サイトマップの整合性を確認できる。
 - `src/i18n/languages.json` と `src/i18n/locales/*.json` がサイトの言語一覧と文言。見出しは 2 要素で構成し、インストールラベルでは `{browser}` を置換する。
 - `src/components/` にナビゲーション、配布先、デモ、ガイドを配置。サイトの配色は `src/styles/global.css` と `html[data-theme=dark]` で切り替える。
 - `src/scripts/demo.ts` が動画、全画面表示、架空のチャットを担当する。入力内容はページ内に留める。

@@ -1,11 +1,11 @@
 {
-  "title": "YouTube Live Chat Fullscreen | Officiell webbplats",
-  "description": "En oumbärlig öppen källkod-tillägg för tittare som vill ha mer inlevelse och interaktion – njut av chatten utan att lämna helskärm.",
+  "title": "Livechatt i helskärmsläge | YouTube Live Chat Fullscreen",
+  "description": "Läs och skicka meddelanden när du ser en livesändning på YouTube i helskärmsläge. Flytta chatten och ändra bakgrundens genomskinlighet. Gratis tillägg för Chrome och Firefox på datorn.",
   "headline": [
     "Helskärm.",
     "Fortsätt chatta."
   ],
-  "heroDesc": "Läs och skriv i chatten smidigt även i helskärmsläge, utan att störa tittarupplevelsen.",
+  "heroDesc": "Läs och skicka meddelanden när du ser en livesändning på YouTube i helskärmsläge.",
   "install": "Lägg till i {browser}",
   "guide": "Guide",
   "featuresTitle": "Nyckelfunktioner",

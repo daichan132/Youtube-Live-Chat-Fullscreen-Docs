@@ -1,11 +1,11 @@
 {
-  "title": "YouTube Tiešraides Čats Pilnekrānā | Oficiālā Lapa",
-  "description": "Neaizvietojams atvērtā koda paplašinājums skatītājiem, kuri vēlas pilnīgu iedziļināšanos un mijiedarbību, ļaujot baudīt čatu, neatstājot pilnekrāna režīmu.",
+  "title": "Tiešraides tērzēšana pilnekrānā | YouTube Live Chat Fullscreen",
+  "description": "Lasiet un sūtiet ziņas, skatoties YouTube tiešraidi pilnekrānā. Mainiet tērzēšanas loga vietu un izmēru. Bezmaksas paplašinājums pārlūkiem Chrome un Firefox datorā.",
   "headline": [
     "Pilnekrāns.",
     "Tērzēšana turpinās."
   ],
-  "heroDesc": "Ērti lasi un raksti čata ziņas pat pilnekrāna režīmā, nepārtraukt skatīšanos.",
+  "heroDesc": "Lasiet un sūtiet ziņas, skatoties YouTube tiešraidi pilnekrānā.",
   "install": "Pievienot pārlūkam {browser}",
   "guide": "Pamācība",
   "featuresTitle": "Galvenās Iespējas",

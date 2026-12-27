@@ -1,11 +1,11 @@
 {
-  "title": "YouTube Live Chat Fullscreen | Sitio Oficial",
-  "description": "Una extensión imprescindible y de código abierto para quienes buscan una experiencia inmersiva e interactiva, permitiéndote disfrutar del chat sin salir nunca del modo pantalla completa.",
+  "title": "Chat en directo a pantalla completa | YouTube Live Chat Fullscreen",
+  "description": "Lee y envía mensajes en los directos de YouTube sin salir de la pantalla completa. Mueve el chat y ajusta su opacidad. Extensión gratuita para Chrome y Firefox en tu ordenador.",
   "headline": [
     "Pantalla completa.",
     "Chat a la vista."
   ],
-  "heroDesc": "Lee y escribe mensajes de chat cómodamente incluso en modo pantalla completa, sin interrumpir tu experiencia de visualización.",
+  "heroDesc": "Lee y envía mensajes en los directos de YouTube sin salir de la pantalla completa.",
   "install": "Añadir a {browser}",
   "guide": "Guía de uso",
   "featuresTitle": "Funciones principales",

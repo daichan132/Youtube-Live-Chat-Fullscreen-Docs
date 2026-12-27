@@ -1,11 +1,11 @@
 {
-  "title": "YouTube Live Chat Fullscreen | Oficiali svetainė",
-  "description": "Esminis atvirojo kodo plėtinys žiūrovams, ieškantiems įsitraukimo ir bendravimo – mėgaukitės pokalbiais neišeidami iš viso ekrano režimo.",
+  "title": "Tiesioginis pokalbis visame ekrane | YouTube Live Chat Fullscreen",
+  "description": "Skaitykite ir siųskite žinutes žiūrėdami „YouTube“ transliaciją visame ekrane. Keiskite pokalbio lango vietą ir dydį. Nemokamas „Chrome“ ir „Firefox“ plėtinys kompiuteriui.",
   "headline": [
     "Visas ekranas.",
     "Pokalbis lieka."
   ],
-  "heroDesc": "Skaitykite ir rašykite pokalbį net ir viso ekrano režime – jūsų žiūrėjimo patirtis nenutrūks.",
+  "heroDesc": "Skaitykite ir siųskite žinutes žiūrėdami „YouTube“ transliaciją visame ekrane.",
   "install": "Pridėti prie „{browser}“",
   "guide": "Vadovas",
   "featuresTitle": "Pagrindinės funkcijos",

@@ -1,0 +1,156 @@
+---
+import { ArrowRight, ArrowUpRight, ChevronDown, Play } from '@lucide/astro';
+import Site from '../../layouts/Site.astro';
+import GuideVideo from '../../components/GuideVideo.astro';
+import Install from '../../components/Install.astro';
+import { copy } from '../../i18n';
+import { guides, type Guide } from '../../lib/guides';
+
+export function getStaticPaths() {
+  return guides.map(guide => ({ params: { lang: guide.locale.slug }, props: { guide } }));
+}
+
+interface Props { guide: Guide }
+const { guide } = Astro.props;
+const { locale, text, chapters } = guide;
+const t = copy(locale.code);
+const clock = (seconds: number) => '0:' + String(Math.round(seconds)).padStart(2, '0');
+---
+<Site locale={locale} t={t} guide={guide}>
+  <article class="wrap">
+    <h1 id="topic">{text.heading}</h1>
+    <div class="watch">
+      <div class="recording" id="video">
+        <GuideVideo locale={locale} t={t} />
+      </div>
+      <section class="chapters" aria-labelledby="chapters-heading">
+        <div class="heading">
+          <h2 id="chapters-heading">{text.chapters}</h2>
+          <time datetime={`PT${guide.duration}S`}>{clock(guide.duration)}</time>
+        </div>
+        <ol role="list">
+          {chapters.map(chapter => (
+            <li>
+              <button type="button" data-start={chapter.start} aria-controls="guide-video" disabled>
+                <span>{clock(chapter.start)}</span>{chapter.text}<Play size={14} fill="currentColor" />
+              </button>
+            </li>
+          ))}
+        </ol>
+      </section>
+    </div>
+    <div class="read">
+      <section class="setup">
+        <h2>{text.start}</h2>
+        <p>{text.setup}</p>
+        <Install label={t.install} />
+        <a href={locale.href + '#demo'}>{text.tryDemo}<ArrowRight size={17} /></a>
+      </section>
+      <section class="help">
+        <h2>{text.help}</h2>
+        {text.questions.map(([question, answer]) => (
+          <details>
+            <summary>{question}<ChevronDown size={18} /></summary>
+            <p>{answer}</p>
+          </details>
+        ))}
+        <div class="references">
+          <a href={guide.manual}>{text.manual}<ArrowUpRight size={16} /></a>
+          <a href={guide.troubleshooting}>{text.troubleshooting}<ArrowUpRight size={16} /></a>
+        </div>
+      </section>
+    </div>
+  </article>
+</Site>
+
+<script>
+  const movie = document.querySelector<HTMLVideoElement>('#guide-video')!;
+  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('button[data-start]'));
+  const track = movie.textTracks[0];
+  function updateChapter() {
+    if (movie.seeking || movie.readyState < movie.HAVE_CURRENT_DATA) return;
+    const cue = track.activeCues?.[0];
+    for (const button of buttons) {
+      if (cue && Number(button.dataset.start) === cue.startTime) button.setAttribute('aria-current', 'step');
+      else button.removeAttribute('aria-current');
+    }
+  }
+  track.addEventListener('cuechange', updateChapter);
+  movie.addEventListener('playing', updateChapter);
+  movie.addEventListener('seeked', updateChapter);
+  for (const button of buttons) {
+    button.disabled = false;
+    button.addEventListener('click', () => {
+      const start = Number(button.dataset.start);
+      movie.currentTime = start;
+      movie.play().catch(() => { /* Native controls remain available. */ });
+      const frame = document.getElementById('video')!;
+      const bounds = frame.getBoundingClientRect();
+      if (bounds.top < 0 || bounds.bottom > window.innerHeight) {
+        frame.scrollIntoView({ block: 'nearest' });
+      }
+    });
+  }
+</script>
+
+<style>
+  article { padding-block: clamp(30px, 4.3vw, 60px) clamp(55px, 7vw, 110px); }
+  h1, h2 { text-wrap: balance; line-height: 1.28; letter-spacing: -.047em; }
+  h1 { font-size: clamp(32px, 4.25vw, 64px); margin-bottom: clamp(24px, 3vw, 44px); font-weight: 760; }
+  h1:is(:lang(ja), :lang(zh)) { font-size: clamp(30px, 3.65vw, 52px); line-height: 1.4; word-break: auto-phrase; }
+  h2 { font-size: clamp(24px, 2.4vw, 32px); font-weight: 730; }
+  .watch, .read { display: grid; gap: clamp(26px, 4.2vw, 68px); }
+  .watch { grid-template-columns: minmax(0, 2.1fr) minmax(315px, 1fr); align-items: center; }
+  .recording { background: #101114; color: #fff; container-type: inline-size; border-radius: 17px; overflow: hidden; }
+  .chapters { display: flex; flex-direction: column; }
+  .heading { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; }
+  .heading h2 { font-size: clamp(21px, 1.85vw, 27px); }
+  ol { display: grid; list-style: none; margin: 0; padding: 0; }
+  li { border-top: 1px solid var(--line); }
+  button { display: grid; width: 100%; grid-template-columns: 3.1em 1fr auto; align-items: center;
+    min-height: clamp(45px, 4vw, 61px); text-align: start; padding: 9px 0; font-weight: 580; line-height: 1.5;
+    font-size: clamp(15px, 1.17vw, 18px); letter-spacing: -.012em; }
+  button span, time { font-size: 14px; font-variant-numeric: tabular-nums; font-weight: 600; color: var(--copy); }
+  button :global(svg) { margin-inline: 8px 3px; visibility: hidden; }
+  button:disabled { cursor: default; opacity: 1; }
+  button[aria-current] { color: var(--accent-link); }
+  button:is(:enabled:hover, :focus-visible, [aria-current]) :global(svg) { visibility: visible; }
+  button[aria-current] span { color: inherit; }
+  .read { grid-template-columns: 41fr 59fr; padding-top: clamp(36px, 4.4vw, 72px); margin-top: clamp(42px, 5vw, 80px); border-top: 1px solid var(--line); }
+  p { color: var(--copy); max-width: 65ch; font-size: 16px; line-height: 1.8; text-wrap: pretty; }
+  p:lang(ja) { word-break: auto-phrase; }
+  a { display: inline-flex; align-items: center; gap: 5px; font-size: 15px; font-weight: 630; min-height: 44px; }
+  a:hover { color: var(--accent-link); }
+  .setup p { max-width: 42ch; margin-top: 16px; }
+  .setup :global(.install) { justify-content: start; }
+  .setup :global(.store) { padding-inline: 17px; min-height: 48px; font-size: 15px; }
+  .setup > a { margin-top: 12px; }
+  .help h2 { margin-bottom: 10px; }
+  details { border-bottom: 1px solid var(--line); }
+  summary { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding-block: 19px; text-wrap: balance;
+    font-weight: 660; font-size: clamp(16px, 1.3vw, 19px); line-height: 1.55; list-style: none; cursor: pointer; }
+  summary::-webkit-details-marker { display: none; }
+  summary:hover { color: var(--accent-link); }
+  summary :global(svg) { flex-shrink: 0; }
+  details[open] summary :global(svg) { transform: rotate(180deg); }
+  details p { margin: -5px 22px 22px 0; }
+  .references { display: flex; flex-wrap: wrap; gap: 0 24px; margin-top: 16px; }
+  @media (max-width: 990px) {
+    .watch, .read { grid-template-columns: 1fr; gap: 32px; }
+    ol { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; }
+    li { display: flex; }
+    .setup p { max-width: 64ch; }
+  }
+  @media (max-width: 670px) {
+    h1 { font-size: clamp(27px, 7.4vw, 36px); }
+    h1:is(:lang(ja), :lang(zh)) { font-size: clamp(25px, 6.8vw, 33px); }
+    .watch { gap: 24px; }
+    .recording { border-radius: 12px; }
+    ol { grid-template-columns: 1fr; }
+    .setup :global(.store) { font-size: 14px; padding-inline: 12px; }
+    button { min-height: 48px; }
+  }
+  @media (max-width: 370px) {
+    .setup :global(.store) { font-size: 13px; padding-inline: 7px; }
+  }
+</style>

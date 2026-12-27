@@ -1,11 +1,11 @@
 {
-  "title": "YouTube Live Chat Fullscreen | Opisyal na Site",
-  "description": "Isang mahalagang open-source na extension para sa mga manonood na gustong mas maging malapit at makipag-ugnayan—magagawa mong mag-chat nang hindi umaalis sa fullscreen.",
+  "title": "Live chat habang naka-fullscreen | YouTube Live Chat Fullscreen",
+  "description": "Magbasa at magpadala ng mga mensahe habang nanonood ng YouTube Live sa fullscreen. Ilipat o baguhin ang laki ng chat. Libreng extension para sa Chrome at Firefox sa computer.",
   "headline": [
     "Mag-fullscreen.",
     "Tuloy ang chat."
   ],
-  "heroDesc": "Madaling mabasa at makapagsulat ng mga mensahe sa chat kahit nasa fullscreen mode, nang hindi naaabala ang panonood mo.",
+  "heroDesc": "Magbasa at magpadala ng mga mensahe habang nanonood ng YouTube Live sa fullscreen.",
   "install": "Idagdag sa {browser}",
   "guide": "Gabay",
   "featuresTitle": "Pangunahing Mga Tampok",

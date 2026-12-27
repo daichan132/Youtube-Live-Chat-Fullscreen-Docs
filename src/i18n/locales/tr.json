@@ -1,11 +1,11 @@
 {
-  "title": "YouTube Canlı Sohbet Tam Ekran | Resmi Site",
-  "description": "Tam ekrandan çıkmadan sohbeti keyifle sürdürebileceğiniz, etkileşimi ve sürükleyiciliği önceleyen izleyiciler için vazgeçilmez, açık kaynaklı bir eklenti.",
+  "title": "Tam ekranda canlı sohbet | YouTube Live Chat Fullscreen",
+  "description": "YouTube canlı yayınlarını tam ekranda izlerken mesajları okuyup gönderin. Sohbeti taşıyın ve arka plan saydamlığını ayarlayın. Masaüstünde Chrome ve Firefox için ücretsiz eklenti.",
   "headline": [
     "Tam ekran.",
     "Sohbet devam."
   ],
-  "heroDesc": "Tam ekran modundayken bile sohbet mesajlarını kesintisiz okuma ve yazma imkânı, izleme deneyiminizi bölmeden sohbet edin.",
+  "heroDesc": "YouTube canlı yayınlarını tam ekranda izlerken mesajları okuyup gönderin.",
   "install": "{browser} için yükle",
   "guide": "Kılavuz",
   "featuresTitle": "Başlıca Özellikler",

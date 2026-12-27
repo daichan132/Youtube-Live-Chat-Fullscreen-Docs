@@ -1,11 +1,11 @@
 {
-  "title": "YouTube Live Chat Fullscreen | Hivatalos oldal",
-  "description": "Egy elengedhetetlen, nyílt forráskódú bővítmény azoknak a nézőknek, akik belemerülnének a nézésbe és aktívan részt vennének a csevegésben – segítségével még teljes képernyős módban is élvezheted a chatet anélkül, hogy kilépnél az élményből.",
+  "title": "Élő csevegés teljes képernyőn | YouTube Live Chat Fullscreen",
+  "description": "Olvass és küldj üzeneteket teljes képernyős YouTube-közvetítés közben. A csevegés helye és mérete állítható. Ingyenes bővítmény az asztali Chrome és Firefox böngészőhöz.",
   "headline": [
     "Teljes képernyő.",
     "A csevegés marad."
   ],
-  "heroDesc": "Olvashatsz és írhatsz chatüzeneteket zökkenőmentesen, még teljes képernyős módban is, anélkül hogy zavarnád a nézést.",
+  "heroDesc": "Olvass és küldj üzeneteket teljes képernyős YouTube-közvetítés közben.",
   "install": "Hozzáadás – {browser}",
   "guide": "Útmutató",
   "featuresTitle": "Főbb funkciók",

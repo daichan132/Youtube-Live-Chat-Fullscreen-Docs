@@ -1,11 +1,11 @@
 {
-  "title": "YouTube Live Chat Fullscreen | Ametlik leht",
-  "description": "Oluline avatud lähtekoodiga laiendus kõigile, kes soovivad süveneda ja suhelda – naudi vestlust lahkumata täisekraanirežiimist.",
+  "title": "Otsevestlus täisekraanil | YouTube Live Chat Fullscreen",
+  "description": "Loe ja saada sõnumeid YouTube’i otseülekannet täisekraanil vaadates. Muuda vestluse asukohta ja suurust. Tasuta laiendus arvuti Chrome’ile ja Firefoxile.",
   "headline": [
     "Täisekraan.",
     "Vestlus jätkub."
   ],
-  "heroDesc": "Loe ja kirjuta vestlusse täisekraanil sujuvalt ilma vaatamiskogemust katkestamata.",
+  "heroDesc": "Loe ja saada sõnumeid YouTube’i otseülekannet täisekraanil vaadates.",
   "install": "Lisa brauserisse {browser}",
   "guide": "Kasutusjuhend",
   "featuresTitle": "Põhifunktsioonid",

@@ -1,0 +1,18 @@
+{
+  "heading": "How to see YouTube live chat in fullscreen",
+  "description": "Watch this 25-second guide to YouTube Live Chat Fullscreen. Find the chat button, move and resize the overlay, adjust opacity and hide the message box.",
+  "chapters": "Video chapters",
+  "start": "Try it on a stream",
+  "setup": "Add the extension to your desktop browser and open a YouTube live stream with chat. Select Fullscreen in the bottom right of the YouTube player. Chat appears over the video.",
+  "tryDemo": "Try the demo before installing",
+  "help": "Common questions",
+  "questions": [
+    ["Why is chat missing in fullscreen?", "Use the Fullscreen button in the YouTube player. Browser fullscreen and theater mode leave chat outside the video. If the speech bubble has no underline, click it to turn chat on. If the button is missing, exit fullscreen, reload the page and check that the stream has a working chat."],
+    ["How do I make the chat background transparent?", "Hover over chat and click the sliders icon. Under Colors, open Background Color and drag the bottom slider all the way left to 0%. Close the color picker and set Blur to 0 to see a clear picture behind the messages."],
+    ["Can I hide the message box until I type?", "Open chat settings and turn on Chat-Only Mode under Display. If you don't see it, turn on Show When Idle first. Hover over live chat to bring back the message box. It stays open while you type, even if you move the pointer away."],
+    ["How do I move chat away from subtitles?", "Hover over chat and drag the six dots to move the panel. Drag an edge or corner to resize it. For smaller adjustments, click the four arrows to move or resize in 10-pixel steps."],
+    ["Does the extension work with chat replay?", "If a recording has chat replay, the original messages follow the video as you skip ahead or rewind. Replays are read-only. On a live stream, sign in with your YouTube account to post if the channel allows it."]
+  ],
+  "manual": "Presets and backups",
+  "troubleshooting": "Troubleshooting"
+}

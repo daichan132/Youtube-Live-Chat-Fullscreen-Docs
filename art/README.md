@@ -59,6 +59,16 @@ The two silent `public/guide-*.mp4` videos show the local player in Japanese and
 
 Edit each language's `public/guide-*.vtt` alongside the video. Keep the cues in plain text and match adjacent start and end times so the instructions stay visible. The dialog displays the active cue above the picture. Native fullscreen uses the same track with `line:4%` to keep the text clear of the playback bar. Check the longest cue at a width of 320 px and update the displayed duration if the edit changes length.
 
+The Traditional Chinese track follows the English recording. The guide pages and video sitemap use posters taken from the recording just after resizing the chat. Regenerate both posters with FFmpeg from the repository root.
+
+```sh
+for lang in en ja; do
+  ffmpeg -ss 8.5 -i "public/guide-$lang.mp4" -frames:v 1 -vf scale=1280:-2 -q:v 3 -update 1 "public/guide-$lang.jpg"
+done
+```
+
+When publishing a new recording, update its publication date in [guides.ts](../src/lib/guides.ts). Keep the original date for routine rebuilds.
+
 ## Icons and previews
 
 The speech bubble icon is from [extension v2.3.27](https://github.com/daichan132/Youtube-Live-Chat-Fullscreen/tree/385de6365572dbb9c2c2b64c116cbb168fb9a3bc).

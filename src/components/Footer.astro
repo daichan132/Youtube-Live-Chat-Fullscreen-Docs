@@ -3,10 +3,10 @@ import { Image } from 'astro:assets';
 import { ArrowUpRight } from '@lucide/astro';
 import { base, links, product, type Locale, type Copy } from '../i18n';
 import coffee from '../assets/coffee.png';
-interface Props { locale: Locale; t: Copy }
-const { locale, t } = Astro.props;
+interface Props { locale: Locale; t: Copy; guidePage: boolean }
+const { locale, t, guidePage } = Astro.props;
 ---
-<section id="donate" class="wrap" aria-labelledby="support-heading">
+{!guidePage && <section id="donate" class="wrap" aria-labelledby="support-heading" data-nosnippet>
   <Image src={coffee} alt="" width={160} densities={[1, 2]} quality={86} loading="lazy" />
   <div>
     <h2 id="support-heading">{t.free}</h2>
@@ -15,14 +15,15 @@ const { locale, t } = Astro.props;
   <a href={links.donate} target="_blank" rel="noopener noreferrer">
     {t.donate}<ArrowUpRight size={17} />
   </a>
-</section>
+</section>}
 <footer class="wrap">
-  <a class="home" href="#hero" dir="ltr">
+  <a class="home" href={guidePage ? locale.href : '#hero'} dir="ltr">
     <img width="25" height="25" src={base + 'icon.png'} alt="" />
     <span>{product}</span>
   </a>
   <div>
-    <a href={locale.guide} target="_blank" rel="noopener noreferrer">{t.guide}</a>
+    <a href={guidePage ? locale.href + '#demo' : locale.guide}
+       hreflang={guidePage ? locale.lang : locale.guideCode.replace('_', '-')}>{guidePage ? t.ui.demo : t.guide}</a>
     <a href={links.github} target="_blank" rel="noopener noreferrer">GitHub</a>
     <a href="https://github.com/daichan132" target="_blank" rel="noopener noreferrer">© daichan132</a>
   </div>

@@ -1,0 +1,105 @@
+---
+import '@fontsource-variable/dm-sans';
+import sans from '@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2?url';
+import '../styles/global.css';
+import { alternates, base, links, product, type Copy, type Locale } from '../i18n';
+import { published, type Guide } from '../lib/guides';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  locale: Locale;
+  t: Copy;
+  guide?: Guide;
+}
+
+const { locale, t, guide } = Astro.props;
+const url = (path: string) => new URL(path, Astro.site).href;
+const home = url(locale.canonical);
+const canonical = guide ? url(locale.guide) : home;
+const title = guide ? guide.text.heading + ' | ' + product : t.title;
+const description = guide?.text.description ?? t.description;
+const preview = url(guide?.media.poster ?? base + (locale.code === 'ja' ? 'share-ja.jpg' : 'share-en.jpg'));
+const imageAlt = guide?.text.heading ?? product + ' · ' + t.ui.demo;
+const region = new Intl.Locale(locale.lang).maximize().region;
+const ogLocale = region?.length === 2 ? locale.lang.split('-')[0] + '_' + region : undefined;
+const site = url(base);
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  '@id': canonical + '#page',
+  url: canonical, name: title, description, inLanguage: locale.lang,
+  isPartOf: { '@type': 'WebSite', '@id': site + '#site', url: site, name: product },
+  about: {
+    '@type': 'Thing', '@id': site + '#extension', name: product,
+    sameAs: [links.chrome, links.firefox, links.github],
+  },
+  primaryImageOfPage: { '@type': 'ImageObject', url: preview, width: 1280, height: 720 },
+  isAccessibleForFree: true,
+  ...(guide ? {
+    breadcrumb: {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: product, item: home },
+        { '@type': 'ListItem', position: 2, name: t.guide, item: canonical },
+      ],
+    },
+    mainEntity: {
+      '@type': 'VideoObject', '@id': canonical + '#video',
+      name: guide.text.heading, description, thumbnailUrl: preview,
+      contentUrl: url(guide.media.movie), uploadDate: published,
+      duration: `PT${guide.duration}S`, inLanguage: guide.media.lang,
+      transcript: guide.chapters.map(chapter => chapter.text).join('\n'),
+    },
+  } : { relatedLink: url(locale.guide) }),
+};
+---
+
+<!doctype html>
+<html lang={locale.lang} dir={locale.dir}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="max-image-preview:large" />
+    <meta name="google-site-verification" content="mRcYAdfLj4mcbjffnFSUVW5_Zk9Nh5zjI0LTcj9SPT0" />
+    <link rel="canonical" href={canonical} />
+    <link rel="sitemap" type="application/xml" href={url(base + 'sitemap.xml')} />
+    <link rel="license" href={base + 'extension-LICENSE.txt'} title={product} />
+    <link rel="icon" href={base + 'icon.png'} type="image/png" />
+    <link rel="preload" href={sans} as="font" type="font/woff2" crossorigin />
+    {guide && <link rel="preload" href={guide.media.poster} as="image" fetchpriority="high" />}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content={guide ? 'video.other' : 'website'} />
+    <meta property="og:site_name" content={product} />
+    {ogLocale && <meta property="og:locale" content={ogLocale} />}
+    <meta property="og:image" content={preview} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="720" />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image:alt" content={imageAlt} />
+    <script is:inline>
+      try {
+        if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+      } catch {}
+    </script>
+    <slot name="head" />
+    {alternates(!!guide).map(item => (
+      <link rel="alternate" hreflang={item.lang} href={url(item.href)} />
+    ))}
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(structuredData).replaceAll('<', '\\u003c')}></script>
+    <noscript><style>.js-only { display: none !important; }</style></noscript>
+  </head>
+  <body id="hero">
+    <Header locale={locale} t={t} guidePage={!!guide} />
+    <main>
+      <slot />
+    </main>
+    <Footer locale={locale} t={t} guidePage={!!guide} />
+  </body>
+</html>

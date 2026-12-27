@@ -1,6 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import languages from '../src/i18n/languages.json' with { type: 'json' };
 
 test.beforeEach(({ page }) => {
   page.on('pageerror', error => { throw error; });
@@ -23,7 +22,8 @@ test('landing page works as static HTML with the published base path', async ({ 
   await expect(page.locator('h1')).toContainText('全画面');
   await expect(page.locator('.store').first()).toHaveAttribute('href', /chromewebstore.google.com.*cljhoepd$/);
   await expect(page.locator('.store').last()).toHaveAttribute('href', /addons.mozilla.org.*youtube-live-chat-fullscreen\/$/);
-  await expect(page.locator('link[hreflang]')).toHaveCount(Object.keys(languages).length + 1);
+  await expect(page.locator('link[hreflang="ja"]')).toHaveAttribute('href', /\/Youtube-Live-Chat-Fullscreen-Docs\/ja\/$/);
+  await expect(page.locator('link[hreflang="x-default"]')).toHaveAttribute('href', /\/Youtube-Live-Chat-Fullscreen-Docs\/$/);
   expect(await page.locator('.stage-art img').evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
   await expect(page.locator('.topbar a[href="#demo"], .topbar a[href="#features"]')).toHaveCount(0);
   await expect(page.locator('#features h3')).toHaveCount(3);

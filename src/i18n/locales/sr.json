@@ -1,11 +1,11 @@
 {
-  "title": "YouTube Live Chat Fullscreen | Zvanični sajt",
-  "description": "Neophodno open-source proširenje za gledaoce koji žele veći doživljaj i interakciju – uživajte u ćaskanju bez napuštanja fullscreena.",
+  "title": "Ćaskanje uživo preko celog ekrana | YouTube Live Chat Fullscreen",
+  "description": "Čitajte i šaljite poruke dok gledate YouTube prenos uživo preko celog ekrana. Pomerite prozor ćaskanja i promenite mu veličinu. Besplatan dodatak za Chrome i Firefox na računaru.",
   "headline": [
     "Ceo ekran.",
     "Ćaskanje se nastavlja."
   ],
-  "heroDesc": "Neometano čitajte i pišite poruke u ćaskanju čak i u režimu celog ekrana, bez prekidanja gledanja.",
+  "heroDesc": "Čitajte i šaljite poruke dok gledate YouTube prenos uživo preko celog ekrana.",
   "install": "Dodaj u {browser}",
   "guide": "Uputstvo",
   "featuresTitle": "Glavne funkcije",

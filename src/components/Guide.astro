@@ -1,7 +1,8 @@
 ---
 import { Image } from 'astro:assets';
-import { ArrowUpRight, Play, X } from '@lucide/astro';
-import { base, type Locale, type Copy } from '../i18n';
+import { ArrowRight, Play } from '@lucide/astro';
+import { guideMedia, type Locale, type Copy } from '../i18n';
+import GuideVideo from './GuideVideo.astro';
 import harbour from '../assets/harbour.png';
 import chatSwitch from '../assets/switch.png';
 import move from '../assets/move.png';
@@ -10,9 +11,7 @@ import colour from '../assets/colour.png';
 interface Props { locale: Locale; t: Copy }
 const { locale, t } = Astro.props;
 const shots = [chatSwitch, move, colour];
-const filmLanguage = locale.code === 'ja' ? 'ja' : 'en';
-const movie = base + 'guide-' + filmLanguage + '.mp4';
-const subtitles = base + 'guide-' + filmLanguage + '.vtt';
+const { movie } = guideMedia(locale.guideCode);
 const duration = '0:25';
 ---
 <section id="features" class="guide wrap" aria-labelledby="guide-heading">
@@ -22,8 +21,8 @@ const duration = '0:25';
       <a class="watch" href={movie} aria-haspopup="dialog">
         <Play size={15} fill="currentColor" />{t.ui.watch} <span dir="ltr">{duration}</span>
       </a>
-      <a class="more" href={locale.guide} target="_blank" rel="noopener noreferrer">
-        {t.guide}<ArrowUpRight size={17} />
+      <a class="more" href={locale.guide} hreflang={locale.guideCode.replace('_', '-')}>
+        {t.guide}<ArrowRight size={17} />
       </a>
     </div>
   </div>
@@ -47,18 +46,7 @@ const duration = '0:25';
     ))}
   </ol>
   <dialog aria-labelledby="film-heading">
-    <div class="film-title">
-      <strong id="film-heading">{t.featuresTitle}</strong>
-      <div class="film-caption">
-        <span class="instruction" lang={filmLanguage} dir="ltr" role="status"></span>
-        <p id="film-description" hidden>{t.ui.chatOnlyHelp}</p>
-      </div>
-      <form method="dialog"><button aria-label={t.ui.close}><X size={22} /></button></form>
-    </div>
-    <video controls playsinline muted preload="none" width="1536" height="864" dir="ltr"
-      aria-label={t.featuresTitle} aria-describedby="film-description">
-      <track kind="captions" src={subtitles} srclang={filmLanguage} label={filmLanguage === 'ja' ? '日本語' : 'English'} />
-    </video>
+    <GuideVideo locale={locale} t={t} modal />
   </dialog>
 </section>
 
@@ -66,35 +54,6 @@ const duration = '0:25';
   const dialog = document.querySelector<HTMLDialogElement>('.guide dialog')!;
   const watch = document.querySelector<HTMLAnchorElement>('.guide .watch')!;
   const video = dialog.querySelector('video')!;
-  const captions = video.querySelector('track')!;
-  const { track } = captions;
-  const instruction = dialog.querySelector<HTMLElement>('.instruction')!;
-  const description = dialog.querySelector<HTMLElement>('#film-description')!;
-
-  // Show the cues above the picture so they never cover a recorded control.
-  // Native fullscreen and picture-in-picture only include the video itself.
-  function updateInstruction() {
-    const inline = track.mode === 'hidden' && captions.readyState !== captions.ERROR;
-    // Keep the last instruction in place when the video stops on the final frame.
-    const cues = track.cues;
-    const cue = video.ended && cues ? cues[cues.length - 1] : track.activeCues?.[0];
-    const text = inline && cue instanceof VTTCue ? cue.text : '';
-    if (instruction.textContent !== text) instruction.textContent = text;
-    description.hidden = inline;
-  }
-  track.addEventListener('cuechange', updateInstruction);
-  captions.addEventListener('error', updateInstruction);
-  video.textTracks.addEventListener('change', updateInstruction);
-  video.addEventListener('ended', updateInstruction);
-  video.addEventListener('playing', updateInstruction);
-  function useNativeCaptions(native: boolean) {
-    if (track.mode !== 'disabled') track.mode = native ? 'showing' : 'hidden';
-  }
-  video.addEventListener('fullscreenchange', () => useNativeCaptions(document.fullscreenElement === video));
-  video.addEventListener('webkitbeginfullscreen', () => useNativeCaptions(true));
-  video.addEventListener('webkitendfullscreen', () => useNativeCaptions(false));
-  video.addEventListener('enterpictureinpicture', () => useNativeCaptions(true));
-  video.addEventListener('leavepictureinpicture', () => useNativeCaptions(false));
 
   watch.addEventListener('click', event => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !dialog.showModal) return;
@@ -102,7 +61,7 @@ const duration = '0:25';
     dialog.showModal();
     if (!video.hasAttribute('src')) {
       video.src = watch.href;
-      track.mode = 'hidden';
+      video.textTracks[0].mode = 'hidden';
     }
     video.focus({ preventScroll: true });
     video.play().catch(() => { /* Native controls remain available. */ });
@@ -119,7 +78,7 @@ const duration = '0:25';
 
 <style>
   .guide { padding-block: clamp(54px, 6vw, 96px) clamp(70px, 7vw, 112px); }
-  .heading, .links, a, h3, button { display: flex; align-items: center; }
+  .heading, .links, a, h3 { display: flex; align-items: center; }
   .heading { flex-wrap: wrap; justify-content: space-between; gap: 10px 16px; margin-bottom: clamp(23px, 2.6vw, 38px); }
   h2 { font-size: clamp(32px, 3.1vw, 46px); line-height: 1.2; letter-spacing: -.05em; font-weight: 750; }
   .links { gap: clamp(18px, 2.2vw, 36px); font-size: 15px; flex-wrap: wrap; }
@@ -127,6 +86,7 @@ const duration = '0:25';
   a:hover { color: var(--accent-link); }
   .watch span { color: var(--copy); font-size: .87em; font-variant-numeric: tabular-nums; font-weight: 500; }
   .more { gap: 4px; }
+  .more:dir(rtl) :global(svg) { transform: scaleX(-1); }
   .links :global(svg) { flex-shrink: 0; }
   ol { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
   .scene { position: relative; isolation: isolate; aspect-ratio: 2; overflow: hidden; background: var(--surface-tint); }
@@ -169,45 +129,8 @@ const duration = '0:25';
     color: #fff;
   }
   dialog::backdrop { background: #020514bf; }
-  .film-title {
-    display: grid;
-    grid-template-columns: 1fr 66% 1fr;
-    align-items: center;
-    min-height: clamp(72px, 8cqw, 90px);
-    gap: 12px;
-    padding: 6px 10px;
-  }
-  .film-title strong { font-size: 15px; color: #c9cad0; margin-inline-start: 10px; }
-  .film-title form { justify-self: end; }
-  .film-caption { text-align: center; text-wrap: balance; }
-  .film-caption p { margin: 0; font-weight: 600; line-height: 1.5; }
-  .instruction {
-    font-size: clamp(18px, 3cqw, 34px);
-    font-weight: 700;
-    line-height: 1.4;
-    line-break: strict;
-  }
-  .instruction:lang(ja) { letter-spacing: .01em; word-break: auto-phrase; }
-  @container (max-width: 760px) {
-    .film-title { grid-template-columns: 1fr auto; padding-inline: 18px 8px; }
-    .film-title strong { display: none; }
-    .film-caption { text-align: start; }
-  }
-  button { justify-content: center; width: 44px; height: 44px; border-radius: 50%; }
-  button:hover { background: #ffffff24; }
-  video { width: 100%; height: auto; aspect-ratio: 16 / 9; display: block; }
-  /* Leave room below the 16:9 picture for the browser's playback controls. */
-  video:not(:fullscreen) { height: calc(56.25cqw + 64px); object-fit: contain; object-position: top; }
-  video::cue {
-    font-family: 'DM Sans Variable', 'Hiragino Sans', 'Yu Gothic', Meiryo, 'Noto Sans JP', sans-serif;
-    font-weight: 700;
-    font-size: clamp(18px, min(3.2vw, 5.7vh), 64px);
-    color: #fff;
-    background-color: #101114f2;
-  }
   @media (max-height: 640px) {
     dialog { width: min(95vw, (100dvh - 140px) * 16 / 9); }
-    .film-title { min-height: 62px; padding-block: 4px; }
   }
   @media (max-width: 790px) {
     .guide { padding-block: 42px 55px; }

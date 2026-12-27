@@ -1,11 +1,11 @@
 {
-  "title": "YouTube Live Chat Fullscreen | Lloc oficial",
-  "description": "Una extensió essencial i de codi obert per als espectadors que volen immersió i interacció, permetent gaudir del xat sense sortir mai del mode de pantalla completa.",
+  "title": "Xat en directe a pantalla completa | YouTube Live Chat Fullscreen",
+  "description": "Llegeix i envia missatges als directes de YouTube a pantalla completa. Mou el xat i ajusta la transparència amb l’extensió gratuïta per a Chrome i Firefox d’escriptori.",
   "headline": [
     "Pantalla completa.",
     "Xat a la vista."
   ],
-  "heroDesc": "Llegeix i escriu missatges de xat sense interrupcions, fins i tot en mode de pantalla completa, sense afectar la teva experiència de visualització.",
+  "heroDesc": "Llegeix i envia missatges als directes de YouTube a pantalla completa.",
   "install": "Afegeix al {browser}",
   "guide": "Guia d’ús",
   "featuresTitle": "Funcions principals",

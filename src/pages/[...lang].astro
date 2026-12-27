@@ -1,61 +1,23 @@
 ---
-import '@fontsource-variable/dm-sans';
-import sans from '@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2?url';
-import '../styles/global.css';
-import { base, locales, product, type Copy, type Locale } from '../i18n';
-import Header from '../components/Header.astro';
+import { base, copy, locales, type Locale } from '../i18n';
+import Site from '../layouts/Site.astro';
 import Install from '../components/Install.astro';
 import Demo from '../components/Demo.astro';
 import Guide from '../components/Guide.astro';
-import Footer from '../components/Footer.astro';
 
 export function getStaticPaths() {
-  const all = import.meta.glob<Copy>('../i18n/locales/*.json', { eager: true, import: 'default' });
-  return locales.map(locale => ({
-    params: { lang: locale.slug },
-    props: { locale, t: all[`../i18n/locales/${locale.code}.json`] },
-  }));
+  return locales.map(locale => ({ params: { lang: locale.slug }, props: { locale } }));
 }
 
-interface Props {
-  locale: Locale;
-  t: Copy;
-}
-const { locale, t } = Astro.props;
-const canonical = new URL(locale.href, Astro.site);
-const preview = new URL(base + (locale.code === 'ja' ? 'share-ja.jpg' : 'share-en.jpg'), Astro.site);
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = copy(locale.code);
 const root = locale.code === 'en';
-const supported = locales.map(({lang}) => lang.toLowerCase());
+const supported = locales.map(({ lang }) => lang.toLowerCase());
 ---
 
-<!doctype html>
-<html lang={locale.lang} dir={locale.dir}>
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{t.title}</title>
-    <meta name="description" content={t.description} />
-    <meta name="google-site-verification" content="mRcYAdfLj4mcbjffnFSUVW5_Zk9Nh5zjI0LTcj9SPT0" />
-    <link rel="canonical" href={canonical} />
-    <link rel="sitemap" type="application/xml" href={base + 'sitemap.xml'} />
-    <link rel="license" href={base + 'extension-LICENSE.txt'} title="YouTube Live Chat Fullscreen" />
-    <link rel="icon" href={base + 'icon.png'} type="image/png" />
-    <link rel="preload" href={sans} as="font" type="font/woff2" crossorigin />
-    <meta property="og:title" content={t.title} />
-    <meta property="og:description" content={t.description} />
-    <meta property="og:url" content={canonical} />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content={product} />
-    <meta property="og:image" content={preview} />
-    <meta property="og:image:width" content="1280" />
-    <meta property="og:image:height" content="720" />
-    <meta property="og:image:alt" content={product + ' · ' + t.ui.demo} />
-    <meta name="twitter:card" content="summary_large_image" />
-    <script is:inline>
-      try {
-        if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
-      } catch {}
-    </script>
+<Site locale={locale} t={t}>
+  <Fragment slot="head">
     {root && (
       <script is:inline define:vars={{ supported, base }}>
         // Direct links are authoritative. Only the default page negotiates language.
@@ -78,31 +40,20 @@ const supported = locales.map(({lang}) => lang.toLowerCase());
         }
       </script>
     )}
-    <link rel="alternate" hreflang="x-default" href={new URL(base, Astro.site)} />
-    {locales.map(item => (
-      <link rel="alternate" hreflang={item.lang} href={new URL(item.href, Astro.site)} />
-    ))}
-    <noscript><style>.js-only { display: none !important; }</style></noscript>
-  </head>
-  <body id="hero">
-    <Header locale={locale} t={t} />
-    <main>
-      <section class="intro wrap" aria-labelledby="headline">
-        <h1 id="headline">
-          <span>{t.headline[0]}</span>{' '}
-          <span class="accent">
-            {t.headline[1]}
-            <svg viewBox="0 0 320 18" preserveAspectRatio="none" aria-hidden="true">
-              <path fill="currentColor" d="M2 15.9C36 4.7 114 .3 185 .5 242 .4 285 3.1 312 8.4c3.5.6 8.5 4.4 7.4 6.5-.6 1.2-4 .6-9-.1C251.8 7 146.3 6.4 69.8 11.1c-25.6 1.6-49.1 4-64.9 6.5-4.2.7-6.6-.5-2.9-1.7Z"/>
-            </svg>
-          </span>
-        </h1>
-        <p>{t.heroDesc.split('\n').map(line => <span>{line}</span>)}</p>
-        <Install label={t.install} />
-      </section>
-      <Demo ui={t.ui} locale={locale} />
-      <Guide locale={locale} t={t} />
-    </main>
-    <Footer locale={locale} t={t} />
-  </body>
-</html>
+  </Fragment>
+  <section class="intro wrap" aria-labelledby="headline">
+    <h1 id="headline">
+      <span>{t.headline[0]}</span>{' '}
+      <span class="accent">
+        {t.headline[1]}
+        <svg viewBox="0 0 320 18" preserveAspectRatio="none" aria-hidden="true">
+          <path fill="currentColor" d="M2 15.9C36 4.7 114 .3 185 .5 242 .4 285 3.1 312 8.4c3.5.6 8.5 4.4 7.4 6.5-.6 1.2-4 .6-9-.1C251.8 7 146.3 6.4 69.8 11.1c-25.6 1.6-49.1 4-64.9 6.5-4.2.7-6.6-.5-2.9-1.7Z"/>
+        </svg>
+      </span>
+    </h1>
+    <p>{t.heroDesc.split('\n').map(line => <span>{line}</span>)}</p>
+    <Install label={t.install} />
+  </section>
+  <Demo ui={t.ui} locale={locale} />
+  <Guide locale={locale} t={t} />
+</Site>

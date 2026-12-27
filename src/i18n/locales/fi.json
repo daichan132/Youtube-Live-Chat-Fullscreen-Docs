@@ -1,11 +1,11 @@
 {
-  "title": "YouTube Live Chat Fullscreen | Virallinen sivu",
-  "description": "Välttämätön avoimen lähdekoodin laajennus katsojille, jotka haluavat syventyä katseluun ja osallistua keskusteluun – voit nauttia chatista poistumatta koko ruudun tilasta.",
+  "title": "Livechat koko näytöllä | YouTube Live Chat Fullscreen",
+  "description": "Lue ja lähetä viestejä, kun katsot YouTuben suoraa lähetystä koko näytöllä. Siirrä keskustelua ja säädä sen kokoa. Maksuton lisäosa tietokoneen Chromeen ja Firefoxiin.",
   "headline": [
     "Koko näyttö.",
     "Chat mukana."
   ],
-  "heroDesc": "Lue ja kirjoita chat-viestejä saumattomasti myös koko ruudun tilassa – ilman että katselukokemus keskeytyy.",
+  "heroDesc": "Lue ja lähetä viestejä, kun katsot YouTuben suoraa lähetystä koko näytöllä.",
   "install": "Lisää selaimeen {browser}",
   "guide": "Käyttöohje",
   "featuresTitle": "Tärkeimmät ominaisuudet",

@@ -2,7 +2,7 @@
 
 [Visit the site](https://daichan132.github.io/Youtube-Live-Chat-Fullscreen-Docs/) · [Chrome Web Store](https://chromewebstore.google.com/detail/youtube-live-chat-fullscr/dlnjcbkmomenmieechnmgglgcljhoepd) · [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/youtube-live-chat-fullscreen/) · [Extension source](https://github.com/daichan132/Youtube-Live-Chat-Fullscreen)
 
-This is the Astro site for a desktop browser extension that displays YouTube live chat over fullscreen video. Astro generates static HTML for all 55 languages, including the installation links, illustrated guide, localized metadata and demo poster.
+This is the Astro site for a desktop browser extension that displays YouTube live chat over fullscreen video. Astro generates static landing pages for 55 locales, each with installation links, an illustrated guide and an interactive demo.
 
 ![A red train heading for Shiomi with a live chat panel and controls over the water](public/share-en.jpg)
 
@@ -17,6 +17,12 @@ yarn dev
 ```
 
 Open [the development site](http://localhost:4321/ja/). The English page lives at the root. Locale paths use lowercase BCP 47 tags, for example `/ja/` and `/zh-tw/`. Direct links take precedence over the saved language. The root checks the visitor's language preferences.
+
+## Video guides and search
+
+The [English](https://daichan132.github.io/Youtube-Live-Chat-Fullscreen-Docs/guide/), [Japanese](https://daichan132.github.io/Youtube-Live-Chat-Fullscreen-Docs/ja/guide/) and [Traditional Chinese](https://daichan132.github.io/Youtube-Live-Chat-Fullscreen-Docs/zh-tw/guide/) guides include a short recording, chapter links and answers to common questions. Edit [the guide copy](src/i18n/guides) and the corresponding WebVTT file in `public/`. The [guide builder](src/lib/guides.ts) uses the cues for the chapter times, visible instructions and structured transcript. Traditional Chinese subtitles accompany the English recording.
+
+[Site.astro](src/layouts/Site.astro) emits the canonical URL, language alternatives, social previews and JSON-LD in the initial HTML. [Locale definitions](src/i18n/index.ts) keep the three regional English URLs selectable while consolidating their identical text under the English root. The [sitemap](https://daichan132.github.io/Youtube-Live-Chat-Fullscreen-Docs/sitemap.xml) contains 52 canonical landing pages and three video guides. Submit this URL in Search Console using the project's URL-prefix property. Only the host root can serve an effective `/robots.txt` for GitHub Pages.
 
 ## How the demo works
 
@@ -39,6 +45,8 @@ yarn test
 ```
 
 Playwright starts or reuses the local preview on port 4331. Tests run against the built files, so rebuild after editing the site. The suite covers the real controls and settings, keyboard and touch interaction, rotation, playback, fullscreen, accessibility, language selection and the static fallback. [The chat tests](tests/chat.spec.ts) also sample rendered pixels for opacity and measure each animation frame when entering and leaving Chat-Only Mode.
+
+Run `yarn test tests/seo.spec.ts` after building to check the canonical URLs, reciprocal language links, structured data, video sitemap, chapter navigation and JavaScript-free guide.
 
 To inspect the [published path locally](http://127.0.0.1:4331/Youtube-Live-Chat-Fullscreen-Docs/ja/), run `yarn preview --host 127.0.0.1 --port 4331`. With that preview running, `yarn share` captures the English and Japanese demo images for link previews. `yarn guide` captures the three guide controls from the same preview. Rebuild to include the new captures.
 

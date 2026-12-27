@@ -1,11 +1,11 @@
 {
-  "title": "YouTube Live Chat Fullscreen | Offisiell side",
-  "description": "En essensiell åpen kildekode-utvidelse for seere som ønsker fordypning og interaksjon – gjør det mulig å delta i chat uten å forlate fullskjerm.",
+  "title": "Direktechat i fullskjerm | YouTube Live Chat Fullscreen",
+  "description": "Les og send meldinger mens du ser direktesendinger på YouTube i fullskjerm. Flytt chatten og endre størrelsen. Gratis utvidelse for Chrome og Firefox på datamaskin.",
   "headline": [
     "Fullskjerm.",
     "Fortsett å chatte."
   ],
-  "heroDesc": "Les og skriv chatte-meldinger sømløst selv i fullskjerm, uten å forstyrre seeropplevelsen.",
+  "heroDesc": "Les og send meldinger mens du ser direktesendinger på YouTube i fullskjerm.",
   "install": "Legg til i {browser}",
   "guide": "Brukerveiledning",
   "featuresTitle": "Viktige funksjoner",

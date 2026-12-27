@@ -1,11 +1,11 @@
 {
-  "title": "YouTube Live Chat Fullscreen | Site officiel",
-  "description": "Une extension open source indispensable pour ceux qui recherchent immersion et interaction : profitez du chat sans jamais quitter le mode plein écran.",
+  "title": "Chat en direct en plein écran | YouTube Live Chat Fullscreen",
+  "description": "Lisez et envoyez des messages en regardant un direct YouTube en plein écran. Déplacez le chat et réglez son opacité. Extension gratuite pour Chrome et Firefox sur ordinateur.",
   "headline": [
     "En plein écran,",
     "gardez le chat."
   ],
-  "heroDesc": "Lisez et envoyez des messages dans le chat, même en plein écran, sans interrompre votre visionnage.",
+  "heroDesc": "Lisez et envoyez des messages en regardant un direct YouTube en plein écran.",
   "install": "Ajouter à {browser}",
   "guide": "Mode d’emploi",
   "featuresTitle": "Fonctionnalités principales",
