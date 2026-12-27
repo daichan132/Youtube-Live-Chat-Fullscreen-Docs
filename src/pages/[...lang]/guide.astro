@@ -66,18 +66,6 @@ const clock = (seconds: number) => '0:' + String(Math.round(seconds)).padStart(2
 <script>
   const movie = document.querySelector<HTMLVideoElement>('#guide-video')!;
   const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('button[data-start]'));
-  const track = movie.textTracks[0];
-  function updateChapter() {
-    if (movie.seeking || movie.readyState < movie.HAVE_CURRENT_DATA) return;
-    const cue = track.activeCues?.[0];
-    for (const button of buttons) {
-      if (cue && Number(button.dataset.start) === cue.startTime) button.setAttribute('aria-current', 'step');
-      else button.removeAttribute('aria-current');
-    }
-  }
-  track.addEventListener('cuechange', updateChapter);
-  movie.addEventListener('playing', updateChapter);
-  movie.addEventListener('seeked', updateChapter);
   for (const button of buttons) {
     button.disabled = false;
     button.addEventListener('click', () => {

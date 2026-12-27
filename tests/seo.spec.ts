@@ -134,6 +134,22 @@ test('guide chapters can start a cold video, follow seeks and switch language on
   expect(audit.violations).toEqual([]);
 });
 
+test('replaying chapters after the final frame keeps the caption and current step in sync', async ({ page }) => {
+  await page.goto('ja/guide/');
+  const movie = page.locator('#guide-video');
+  const buttons = page.locator('button[data-start]');
+  await buttons.last().click();
+  await expect(movie).toHaveJSProperty('ended', true);
+  for (const index of [5, 4, 1, 7, 0, 3, 6, 2]) {
+    const button = buttons.nth(index);
+    const text = (await button.innerText()).replace(/^0:\d+\s*/, '');
+    await button.click();
+    await expect(button).toHaveAttribute('aria-current', 'step', { timeout: 1500 });
+    await expect(page.locator('.instruction')).toHaveText(text, { timeout: 1500 });
+    await movie.evaluate((video: HTMLVideoElement) => video.pause());
+  }
+});
+
 test('guide video, transcript, FAQ and language links work without JavaScript', async ({ browser, baseURL }) => {
   const page = await browser.newPage({ javaScriptEnabled: false });
   await page.goto(baseURL! + 'guide/');

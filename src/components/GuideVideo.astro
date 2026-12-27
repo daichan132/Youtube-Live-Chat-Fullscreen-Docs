@@ -31,6 +31,8 @@ const media = guideMedia(locale.guideCode);
   const instruction = document.querySelector<HTMLElement>('.instruction')!;
   const description = document.querySelector<HTMLElement>('#film-description');
   const start = document.querySelector<HTMLButtonElement>('.start-film');
+  const chapters = Array.from(document.querySelectorAll<HTMLButtonElement>('button[aria-controls="guide-video"][data-start]'));
+  let activeChapter: HTMLButtonElement | undefined;
   if (start) {
     track.mode = 'hidden';
     start.addEventListener('click', () => {
@@ -46,16 +48,27 @@ const media = guideMedia(locale.guideCode);
     // A cold seek can report the first cue before the requested frame is ready.
     if (video.seeking) return;
     const inline = track.mode === 'hidden' && captions.readyState !== captions.ERROR;
-    // Keep the last instruction in place when the video stops on the final frame.
-    const cues = track.cues;
-    const cue = video.ended && cues ? cues[cues.length - 1] : track.activeCues?.[0];
-    const text = inline && cue instanceof VTTCue && (!start || start.hidden) ? cue.text : '';
+    // At an exact chapter boundary activeCues can still contain the previous
+    // cue after a backward seek. Both labels follow the same playback clock.
+    // These adjacent cues cover the recording through its final frame.
+    const time = video.currentTime;
+    const cue = start && !start.hidden ? undefined :
+      Array.from(track.cues ?? []).findLast(item => item.startTime <= time);
+    const text = inline && cue instanceof VTTCue ? cue.text : '';
     if (instruction.textContent !== text) instruction.textContent = text;
     if (description) description.hidden = inline;
+    const chapter = cue && chapters.find(button => Number(button.dataset.start) === cue.startTime);
+    if (chapter !== activeChapter) {
+      activeChapter?.removeAttribute('aria-current');
+      chapter?.setAttribute('aria-current', 'step');
+      activeChapter = chapter;
+    }
   }
   track.addEventListener('cuechange', updateInstruction);
+  captions.addEventListener('load', updateInstruction);
   captions.addEventListener('error', updateInstruction);
   video.textTracks.addEventListener('change', updateInstruction);
+  video.addEventListener('timeupdate', updateInstruction);
   video.addEventListener('seeked', updateInstruction);
   video.addEventListener('ended', updateInstruction);
   video.addEventListener('playing', updateInstruction);
