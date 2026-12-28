@@ -66,9 +66,9 @@ cam = add(
 )
 scene.camera = cam
 # Leave the left-hand shallows clear of the desktop controls and the mobile chat.
-camera.lens = 39.7 if opt.portrait else 29.3
-camera.shift_x = -0.062 if opt.portrait else 0.012
-camera.shift_y = -0.271 if opt.portrait else -0.058
+camera.lens = 33.4 if opt.portrait else 29.3
+camera.shift_x = -0.142 if opt.portrait else 0.012
+camera.shift_y = -0.266 if opt.portrait else -0.058
 camera.clip_end = 2400
 camera.dof.use_dof = True
 camera.dof.focus_distance = 17.5
@@ -77,7 +77,9 @@ camera.dof.aperture_blades = 8
 # Lean slightly towards the headboard as the tracking vehicle accelerates.
 motion(cam, "location", 0, "12.6-.52*(1-cos(2*pi*@))-.32*sin(2*pi*@)")
 motion(cam, "location", 1, "-10.1+.38*sin(2*pi*@)")
-motion(cam, "location", 2, "4.03+.22*sin(2*pi*@)-.038*sin(4*pi*@)")
+# Leave the carriage clear of the live badge and chat panel in the portrait crop.
+rise = 0.085 if opt.portrait else 0.22
+motion(cam, "location", 2, f"4.03+{rise}*sin(2*pi*@)-.038*sin(4*pi*@)")
 motion(cam, "rotation_euler", 2, f"{cam.rotation_euler.z}+.022*sin(2*pi*@)")
 train = group("The Seaside Line")
 motorcar(train, opt.night)

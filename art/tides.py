@@ -7,7 +7,7 @@ import bpy
 from geometry import add, box, material, srgb
 from mathutils import Vector
 from scenery import SEA, SPAN, TRAVEL
-from spectrum import SUN_DIRECTION, WATER_IOR, spectrum
+from spectrum import LOOP_FRAMES, SUN_DIRECTION, WATER_IOR, spectrum
 from surfaces import Shader
 
 
@@ -84,6 +84,67 @@ def seafloor(im):
                 stone.scale = (r, r * 0.71, r * rng.uniform(0.32, 0.79))
 
 
+def brush(s, uv, size, radius, phase):
+    """A tapered wash across the bay. Evolve on a closed path in noise space."""
+    scale = s.n("VectorMath", operation="MULTIPLY")
+    s.plug(uv, scale.inputs[0])
+    scale.inputs[1].default_value = (*size, 0.0)
+    offset = s.n("CombineXYZ")
+    offset.inputs[0].default_value = phase * 27
+    cycle = f"(2*pi*(frame-1)/{LOOP_FRAMES}+{phase})"
+    offset.inputs[2].driver_add("default_value").driver.expression = f"{radius}*cos{cycle}"
+    add = s.n("VectorMath", operation="ADD")
+    s.plug(scale.outputs[0], add.inputs[0])
+    s.plug(offset.outputs[0], add.inputs[1])
+    wash = s.n("TexNoise", noise_dimensions="4D")
+    s.plug(add.outputs[0], wash.inputs[0])
+    wash.inputs["W"].driver_add("default_value").driver.expression = f"{radius}*sin{cycle}"
+    wash.inputs["Scale"].default_value = 1
+    wash.inputs["Detail"].default_value = 0.8
+    wash.inputs["Roughness"].default_value = 0.42
+    return wash.outputs[0]
+
+
+def painted_sea(s, uv, length, night):
+    """Layer broken bands of sky colour on the low swells."""
+    m = s.math
+    wash = brush(s, uv, (0.226, 0.57), 0.45, 1.4)
+    ink = brush(s, uv, (0.97, 4.85), 1.18, 2.83)
+    stroke = brush(s, uv, (0.415, 2.25), 0.82, 3.9)
+    near = m("ADD", stroke, s.map(wash, 0.32, 0.68, -0.058, 0.058))
+    tone = m("ADD", s.map(length, 10, 54, 0, 1), s.map(wash, 0.32, 0.69, -0.074, 0.074))
+    palette = (
+        ["115477", "10366a", "122549", "2a3256", "603857"]
+        if night
+        else ["17ac9d", "0c8595", "0a6c8f", "105280", "16466b"]
+    )
+    col = s.ramp(tone, list(zip([0, 0.15, 0.32, 0.6, 1], palette)))
+    # Vary the value of low waves, with a small ledge of shadow under the crest.
+    shadow = s.map(near, 0.443, 0.403, 0.0, 0.31)
+    col = s.mix(shadow, col, srgb("143361" if night else "06416a"), "MULTIPLY")
+    col = s.mix(s.map(near, 0.596, 0.631, 0, 0.071), col, srgb("7e7fb0" if night else "6fdade"))
+    # A thin sliver on a second scale, with the light concentrated below the sun.
+    split = s.n("SeparateXYZ")
+    s.plug(uv, split.inputs[0])
+    offset = m("DIVIDE", split.outputs[0], m("MAXIMUM", split.outputs[1], 1))
+    horizon = m("ABSOLUTE", m("SUBTRACT", offset, 0.102 if night else 0.288))
+    path = s.map(horizon, 0.012, 0.089 if night else 0.13, 1, 0)
+    falloff = s.map(length, 18, 63) if night else s.map(length, 16, 29)
+    band = m("MULTIPLY", path, falloff)
+    gleam = m("ADD", ink, s.map(stroke, 0.25, 0.76, -0.125, 0.125))
+    accent = s.map(gleam, 0.717, 0.761)
+    golden = m("MULTIPLY", band, s.map(gleam, 0.618, 0.668))
+    brightness = s.map(length, 12, 37, 0.042, 0.15)
+    if night:
+        highlight = (2, 0.77, 0.25, 1)
+        flicker = m("MULTIPLY", brightness, m("MULTIPLY", accent, 0.27))
+    else:
+        highlight = (1.35, 1.64, 1.48, 1)
+        flicker = m("MULTIPLY", brightness, accent)
+    sparkle = m("ADD", golden, flicker)
+    return col, sparkle, highlight
+
+
 def sea(frame, rig, *, movie, night):
     mat = material("Sea surface", "132231")
     lightmap = spectrum(frame, movie=movie, night=night, material=mat)
@@ -98,14 +159,8 @@ def sea(frame, rig, *, movie, night):
     length = s.n("CameraData").outputs["View Distance"]
     wind = s.noise(uv, 1.95, 2.4, (0.92, 3.4, 1), 0.31)
     little = s.noise(uv, 10.7, 1.6, (0.77, 2, 1), 0.37)
-    intensity = 0.40 if night else 0.58
-    normal = s.bump(wind, 0.021, intensity)
-    normal = s.bump(little, 0.006, intensity * 0.74, normal)
-    # Refraction through the shoal gives way to light scattered by deeper water.
-    shelf = s.noise(pos, 0.154, 4, (1.0, 0.52, 1))
-    depth = s.math("ADD", s.math("MULTIPLY", s.math("SUBTRACT", shelf, 0.5), 0.42), s.map(length, 11, 45))
-    palette = ["14637a", "104369", "102b4b", "12223c"] if night else ["216e75", "126079", "0e506d", "092746"]
-    col = s.ramp(depth, list(zip([0, 0.28, 0.55, 1], palette)))
+    normal = s.bump(wind, 0.014, 0.38 if night else 0.42)
+    col, sparkle, highlight = painted_sea(s, uv, length, night)
     # A fringe of disturbed water and a few small broken ripples around each pile.
     tr = s.n("TexCoord")
     tr.object = bpy.data.objects["Passing track"]
@@ -123,7 +178,7 @@ def sea(frame, rig, *, movie, night):
         s.map(edge, 0.305, 0.162),
         s.map(s.math("ABSOLUTE", s.math("SUBTRACT", edge, 0.386)), 0.092, 0.012, 0, 0.54),
     )
-    crest = s.math("MULTIPLY", s.map(little, 0.414, 0.647, 0, 0.26 if night else 0.48), wash)
+    crest = s.math("MULTIPLY", s.map(little, 0.355, 0.575, 0, 0.36 if night else 0.68), wash)
     crest = s.math("MULTIPLY", crest, s.map(s.noise(pos, 2.15, 3), 0.32, 0.613, 0.08, 1))
     col = s.mix(crest, col, srgb("dcf8f4"))
     # A diffuse term receives the real bridge shadow and a small scattering fill.
@@ -131,7 +186,7 @@ def sea(frame, rig, *, movie, night):
     s.plug(col, dif.inputs["Color"])
     em = s.n("Emission")
     s.plug(col, em.inputs[0])
-    em.inputs[1].default_value = 0.094
+    em.inputs[1].default_value = 0.158 if night else 0.124
     addsh = s.n("AddShader")
     s.plug(dif.outputs[0], addsh.inputs[0])
     s.plug(em.outputs[0], addsh.inputs[1])
@@ -139,11 +194,11 @@ def sea(frame, rig, *, movie, night):
     fresnel.inputs["IOR"].default_value = WATER_IOR
     s.plug(normal, fresnel.inputs["Normal"])
     spec = s.n("BsdfAnisotropic")
-    spec.inputs["Roughness"].default_value = 0.046 if night else 0.078
+    spec.inputs["Roughness"].default_value = 0.045 if night else 0.063
     spec.inputs["Color"].default_value = (0.95, 0.993, 1, 1)
     s.plug(normal, spec.inputs["Normal"])
     mix = s.n("MixShader")
-    s.plug(s.map(fresnel.outputs[0], 0.019, 1, 0.18 if night else 0.09, 0.92), mix.inputs[0])
+    s.plug(s.map(fresnel.outputs[0], 0.019, 1, 0.154 if night else 0.083, 0.74), mix.inputs[0])
     s.plug(addsh.outputs[0], mix.inputs[1])
     s.plug(spec.outputs[0], mix.inputs[2])
     s.plug(mix.outputs[0], s.nodes["Material Output"].inputs[0])
@@ -155,10 +210,10 @@ def sea(frame, rig, *, movie, night):
         ref = s.n("BsdfRefraction")
         ref.inputs["IOR"].default_value = WATER_IOR
         ref.inputs["Color"].default_value = srgb("64bcdf")
-        ref.inputs["Roughness"].default_value = 0.025
+        ref.inputs["Roughness"].default_value = 0.024
         s.plug(normal, ref.inputs["Normal"])
         shallow = s.n("MixShader")
-        s.plug(s.map(length, 16, 32, 0.49, 0), shallow.inputs[0])
+        s.plug(s.map(length, 14, 29, 0.44, 0), shallow.inputs[0])
         s.plug(addsh.outputs[0], shallow.inputs[1])
         s.plug(ref.outputs[0], shallow.inputs[2])
         s.plug(shallow.outputs[0], mix.inputs[1])
@@ -176,7 +231,14 @@ def sea(frame, rig, *, movie, night):
     s.plug(wavelets, cap.inputs[0])
     s.plug(mix.outputs[0], cap.inputs[1])
     s.plug(white.outputs[0], cap.inputs[2])
-    s.plug(cap.outputs[0], s.nodes["Material Output"].inputs[0])
+    shimmer = s.n("Emission")
+    s.plug(highlight, shimmer.inputs[0])
+    s.plug(sparkle, shimmer.inputs[1])
+    painted = s.n("AddShader")
+    s.plug(cap.outputs[0], painted.inputs[0])
+    s.plug(shimmer.outputs[0], painted.inputs[1])
+    s.plug(painted.outputs[0], s.nodes["Material Output"].inputs[0])
+    mat.cycles.emission_sampling = "NONE"
 
 
 def sky(scene, night):

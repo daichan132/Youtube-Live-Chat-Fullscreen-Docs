@@ -44,6 +44,8 @@ def initial_spectrum(length, n, peak, angle, spread, depth, seed):
     cosine = (kx * cos(angle) + ky * sin(angle)) / k
     direction = np.maximum((1 + cosine) * 0.5, 0) ** spread
     amp = np.sqrt(density * direction * slope / k) * np.exp(-0.5 * (k * length / (pi * n * 0.64)) ** 4)
+    # Keep the slow swells and express the shorter waves with painted edges.
+    amp *= np.exp(-0.5 * (k / max(5.1, 1.92 * tau / peak)) ** 4)
     rng = np.random.default_rng(seed)
     z = (rng.standard_normal((n, n)) + 1j * rng.standard_normal((n, n))) * amp
     z[0, 0] = 0
@@ -119,12 +121,12 @@ def spectrum(frame, *, movie, night, material=None):
     """Create the camera's ocean grid once and update its wave field for subsequent frames."""
     t = (frame - 1) / LOOP_FRAMES
     depth = 3.2
-    wave_scale = 0.46 if night else 0.67
+    wave_scale = 0.38 if night else 0.53
     bands = []
     for wavelength, grid, peak, h, a, spread, seed in [
         (TRAVEL, 512, 6.6, 0.225, 0.54, 13, 42),
-        (TRAVEL / 2, 640, 1.38, 0.107, 1.24, 7, 512),
-        (TRAVEL / 8, 384, 0.285, 0.021, 1.6, 5, 847),
+        (TRAVEL / 2, 640, 1.64, 0.082, 2.11, 15, 512),
+        (TRAVEL / 8, 384, 0.52, 0.011, 1.6, 5, 847),
     ]:
         bands.append(
             (wavelength, sea_band(t, wavelength, grid, peak, h * wave_scale, a, spread, depth, seed))

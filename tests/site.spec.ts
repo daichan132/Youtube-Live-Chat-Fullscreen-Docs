@@ -540,6 +540,11 @@ test('landscape reaches the page edges while the panel and controls stay framed'
     const art = (await page.locator('.stage-art').boundingBox())!;
     expect(art.x).toBeLessThanOrEqual(0);
     expect(art.x + art.width).toBeGreaterThanOrEqual(width);
+    if (width <= 660) {
+      // A narrow phone crops both ends of the bridge equally.
+      const poster = (await page.locator('.stage-art img').boundingBox())!;
+      expect(poster.x + poster.width / 2).toBeCloseTo(width / 2, 0);
+    }
     const live = (await page.locator('#player .live').boundingBox())!;
     expect(live.x).toBeGreaterThan(bounds.x);
     expect(live.y - bounds.y).toBeGreaterThan(0);

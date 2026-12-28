@@ -28,9 +28,13 @@ The tracking camera, wheelsets and waves repeat every 192 frames (6.4 seconds at
 
 The camera moves with the train. Both compositions leave water visible to the left of the chat. The bridge, pier foam and seabed pass at the same speed. Surface textures use local coordinates in metres so the grain stays attached to each moving object. The sleeper material uses the object pass index to vary the grain across the 64 sleepers in one loop.
 
+The portrait camera uses a 33.4 mm lens and a smaller vertical movement. The carriage stays between 22% and 81% of the image width throughout the loop, with the wheels above 39% of the image height. Check the crop in the player at 320 × 568 and 390 × 844, including the LIVE badge, the first chat rows and the transport controls.
+
 The two gulls glide and flap across the bay, leaving both cameras before the shot repeats. Each wing has a separate wrist that follows the inner wing with a short delay.
 
 The sea combines three directional [finite-depth wave spectra](https://wavespectra.readthedocs.io/en/latest/construction.html). Blender's bundled NumPy transforms them into a moving mesh with extra resolution near the camera. Surface compression and height control whitecaps. The pier wake follows the span length in `scenery.py`. Keep the pier footprint in `tides.py` and `spectrum.py` aligned with the stonework in `bridge.py`.
+
+The spectrum rolls off short waves to make room for painted ripples. In `tides.py`, three layers of stretched noise shape the broad colour washes, broken edges and small glints. Two coordinates locate each stroke on the water and the other two follow a circle over the loop. The brightest strokes follow the sun's direction in `sky()`.
 
 In daylight, rays bend through the waves and concentrate on a plane 1.5 m below the surface. The sand and stones share this [refracted light pattern](https://developer.nvidia.com/blog/generating-ray-traced-caustic-effects-in-unreal-engine-4-part-2/). At dusk, a gentler wave field reflects the sunset and harbour lights.
 

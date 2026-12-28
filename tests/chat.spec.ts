@@ -221,7 +221,7 @@ test('turning off Show When Idle hides the whole chat and restores normal contro
 
 test('the initial chat fills the space below the header with whole messages', async ({ page }) => {
   const frame = chat(page);
-  for (const [width, height, rows] of [[1221, 955, 7], [942, 955, 6], [390, 844, 3]]) {
+  for (const [width, height, rows] of [[1221, 955, 7], [942, 955, 6], [390, 844, 3], [375, 667, 2]]) {
     await page.setViewportSize({ width, height });
     await page.reload();
     const list = frame.locator('#item-scroller');

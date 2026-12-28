@@ -3,18 +3,10 @@
 set -eu
 frames=${1:?Pass the folder containing wide/ and tall/}
 output=${2:-public}
-case ${4:-day} in
-  day)
-    name=coast
-    h264_crf=27
-    av1_crf=41
-    ;;
-  night)
-    # Preserve the low-contrast ripples and lattice in the bridge shadow.
-    name=coast-night
-    h264_crf=25
-    av1_crf=35
-    ;;
+theme=${4:-day}
+case "$theme" in
+  day) name=coast ;;
+  night) name=coast-night ;;
   *) echo 'Use day or night as the fourth argument.' >&2; exit 1 ;;
 esac
 mkdir -p "$output"
@@ -37,6 +29,14 @@ scale=$resolution:flags=lanczos:out_color_matrix=bt709,format=yuv420p[film]" \
 }
 
 camera() {
+  # The portrait crop shows more of the painted shallows. At dusk both
+  # cameras need extra detail in the ripples beneath the bridge.
+  case "$theme-$1" in
+    day-wide) h264_crf=26; av1_crf=40 ;;
+    day-tall) h264_crf=25; av1_crf=38 ;;
+    night-wide) h264_crf=26; av1_crf=37 ;;
+    night-tall) h264_crf=25; av1_crf=35 ;;
+  esac
   i=1
   while [ "$i" -le 210 ]; do
     frame=$(printf '%s/%s/coast-%04d.png' "$frames" "$1" "$i")

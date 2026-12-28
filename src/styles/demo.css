@@ -302,14 +302,17 @@ body:has(.expanded) { overflow: hidden; }
   .sample-layout { width: clamp(250px, 36cqw, 310px); right: 2.7cqw; }
 }
 @media (max-width: 660px) and (max-aspect-ratio: 4/3) {
-  .player { aspect-ratio: 4 / 5; max-height: 700px; min-height: clamp(450px, 100svh - 380px, 480px); }
+  .player { aspect-ratio: 4 / 5; max-height: 700px; min-height: clamp(454px, 100svh - 380px, 480px); }
+  .player:not(:fullscreen, .expanded) .live { top: 11px; left: 11px; }
   .player:not(:fullscreen, .expanded) .stage-art { mask-image: linear-gradient(transparent, #000 6%); }
-  /* Hold the right-hand headland inside the frame and the train above chat. */
+  /* The portrait camera centres the carriage. Crop the bay equally on both
+     sides, keeping the roof below LIVE and the wheels above the initial chat. */
   .player:not(:fullscreen, .expanded) .stage-art :is(img, video) {
-    min-width: 85cqh;
-    left: auto;
-    right: 0;
-    object-position: center 77%;
+    min-width: 86cqh;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    object-position: center max(76%, -8.5cqh);
   }
   /* In a tall fullscreen viewport keep the 4:5 shot intact, extending the
      sky and sea into the space normally occupied by black bars. */
@@ -328,7 +331,6 @@ body:has(.expanded) { overflow: hidden; }
     }
     .player:is(:fullscreen, .expanded) .stage-art :is(img, video) {
       object-fit: cover;
-      object-position: right center;
     }
   }
 }
@@ -339,15 +341,18 @@ body:has(.expanded) { overflow: hidden; }
     --bar-inset: max(9px, env(safe-area-inset-left), env(safe-area-inset-right));
   }
 }
-@media (max-width: 480px) and (max-height: 805px) and (orientation: portrait) {
+@media (max-width: 480px) and (max-height: 785px) and (orientation: portrait) {
   .player:not(:fullscreen, .expanded) {
-    min-height: 424px;
-    max-height: clamp(424px, 100svh - 334px, 470px);
+    min-height: 418px;
+    max-height: max(100vw, 100svh - 334px);
   }
-  .player:not(:fullscreen, .expanded) .stage-art :is(img, video) { object-position: right 66%; }
-}
-@media (min-width: 410px) and (max-width: 480px) and (max-height: 805px) and (orientation: portrait) {
-  .player:not(:fullscreen, .expanded) .stage-art :is(img, video) { object-position: right 50%; }
+  .player:not(:fullscreen, .expanded) .stage-art :is(img, video) {
+    object-position: center max(50%, -8.5cqh);
+  }
+  /* Keep two full rows on compact phones without covering the wheels. */
+  .player:not(:fullscreen, .expanded) .sample-layout {
+    --sample-height: 182px;
+  }
 }
 @media (max-height: 500px) and (min-aspect-ratio: 4/3) {
   .player:not(:fullscreen, .expanded) {
