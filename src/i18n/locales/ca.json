@@ -6,6 +6,14 @@
     "Xat a la vista."
   ],
   "heroDesc": "Llegeix i envia missatges als directes de YouTube a pantalla completa.",
+  "mobile": {
+    "tryDemo": "Prova la demo",
+    "desktop": "A l’ordinador",
+    "instructions": "Envia aquest enllaç a l’ordinador i obre’l amb Chrome o Firefox.",
+    "copy": "Copia l’enllaç",
+    "copied": "Enllaç copiat",
+    "share": "Comparteix"
+  },
   "install": "Afegeix al {browser}",
   "guide": "Guia d’ús",
   "featuresTitle": "Funcions principals",

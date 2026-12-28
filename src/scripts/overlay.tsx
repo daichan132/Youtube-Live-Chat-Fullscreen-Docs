@@ -25,7 +25,10 @@ import overlayStyles from '../styles/overlay.css?inline';
 const Settings = lazy(() => import('./settings'));
 const store = createStore();
 const host = document.getElementById('shadow-root-live-chat')!;
-const player = host.parentElement!;
+// The extension measures the host's parent. On phones this excludes the
+// transport so the rail can flip above the chat instead of covering buttons.
+const stage = host.parentElement!;
+const player = document.getElementById('player')!;
 const chat = document.getElementById('chat')!;
 const poster = chat.parentElement!;
 const toggle = document.getElementById('toggle-chat')!;
@@ -38,7 +41,7 @@ function initialGeometry() {
   return layoutGeometryToV2({
     coordinates: { x: poster.offsetLeft, y: poster.offsetTop },
     size: { width: poster.offsetWidth, height: poster.offsetHeight },
-  }, { width: player.clientWidth, height: player.clientHeight }, true);
+  }, { width: stage.clientWidth, height: stage.clientHeight }, true);
 }
 let original = initialGeometry();
 const sampleProfile = {
@@ -84,7 +87,7 @@ function Overlay() {
 
   return <>
     {createPortal(<YTDLiveChatSwitch />, toggle)}
-    <div data-ylc-theme={mode}>
+    <div className="frame-bounds" data-ylc-theme={mode}>
       {enabled && <OverlayFrame
         initialDisplayOnMount
         chatInputFocused={focused}
@@ -145,4 +148,4 @@ new ResizeObserver(() => {
   const previous = original;
   original = initialGeometry();
   if (areChatGeometriesEqual(store.get(geometryAtom), previous)) store.set(commitGeometryAtom, original);
-}).observe(player);
+}).observe(stage);

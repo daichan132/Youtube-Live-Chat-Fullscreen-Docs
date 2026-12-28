@@ -5,7 +5,6 @@ const host = document.getElementById('shadow-root-live-chat')!;
 const messages = document.getElementById('items')!;
 const playback = document.getElementById('playback')!;
 const video = document.querySelector<HTMLVideoElement>('#coast')!;
-const guide = document.querySelector<HTMLDialogElement>('#features dialog')!;
 const expand = document.getElementById('expand')!;
 const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const dataSaver = (navigator as Navigator & { connection?: { saveData: boolean } }).connection?.saveData;
@@ -25,6 +24,17 @@ function loadOverlay() {
 }
 player.addEventListener('pointerenter', loadOverlay, { once: true });
 player.addEventListener('focusin', loadOverlay, { once: true });
+
+// Give a tap the same entry point as hovering on desktop, without opening
+// the phone keyboard or changing the viewer's playback preference.
+document.querySelector('.try-demo')!.addEventListener('click', async event => {
+  event.preventDefault();
+  player.focus({ preventScroll: true });
+  player.scrollIntoView({ block: window.innerHeight > player.offsetHeight + 100 ? 'start' : 'center' });
+  await loadOverlay();
+  if (host.hasAttribute('data-off')) toggle.querySelector('button')?.click();
+  requestAnimationFrame(() => host.dispatchEvent(new Event('show-tools')));
+});
 
 toggle.addEventListener('click', event => {
   if (host.hasAttribute('data-mounted')) return;
@@ -203,7 +213,7 @@ function updatePlayback() {
   const label = (playing ? playback.dataset.pause : playback.dataset.play)!;
   playback.title = label;
   playback.setAttribute('aria-label', label);
-  if (!playing || !inView || document.hidden || guide.open) {
+  if (!playing || !inView || document.hidden || document.querySelector('dialog[open]')) {
     video.pause();
     return;
   }
@@ -230,7 +240,8 @@ function changeShot() {
   reloadShot = true;
   updatePlayback();
 }
-window.matchMedia('(max-width: 660px)').addEventListener('change', changeShot);
+window.matchMedia(player.querySelector<HTMLSourceElement>('picture source')!.media)
+  .addEventListener('change', changeShot);
 // The four camera takes share a clock. Leave the chat and its controls mounted.
 new MutationObserver(() => {
   // Keep the current bitmap visible until the browser has decoded its replacement.
@@ -253,7 +264,10 @@ motion.addEventListener('change', () => {
   updatePlayback();
 });
 document.addEventListener('visibilitychange', updatePlayback);
-new MutationObserver(updatePlayback).observe(guide, { attributes: true, attributeFilter: ['open'] });
+const dialogObserver = new MutationObserver(updatePlayback);
+for (const dialog of document.querySelectorAll('dialog')) {
+  dialogObserver.observe(dialog, { attributes: true, attributeFilter: ['open'] });
+}
 new IntersectionObserver(([entry]) => {
   inView = entry.isIntersecting;
   updatePlayback();

@@ -6,6 +6,14 @@
     "con la chat."
   ],
   "heroDesc": "Leggi e invia messaggi durante le dirette YouTube a schermo intero.",
+  "mobile": {
+    "tryDemo": "Prova demo",
+    "desktop": "Usa sul PC",
+    "instructions": "Invia questo link al computer e aprilo in Chrome o Firefox.",
+    "copy": "Copia link",
+    "copied": "Link copiato",
+    "share": "Condividi"
+  },
   "install": "Aggiungi a {browser}",
   "guide": "Guida",
   "featuresTitle": "Funzionalità principali",

@@ -6,7 +6,7 @@ import dayTall from '../assets/shiomi-tall.png';
 import night from '../assets/shiomi-night.png';
 import nightTall from '../assets/shiomi-night-tall.png';
 
-const portrait = '(max-width: 660px)';
+const portrait = '(max-width: 660px) and (max-aspect-ratio: 4/3)';
 const shots = await Promise.all([
   { theme: 'light', movie: 'coast', wide: day, tall: dayTall },
   { theme: 'dark', movie: 'coast-night', wide: night, tall: nightTall },

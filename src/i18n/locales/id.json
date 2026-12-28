@@ -6,6 +6,14 @@
     "Chat jalan terus."
   ],
   "heroDesc": "Baca dan kirim pesan saat menonton siaran langsung YouTube dalam layar penuh.",
+  "mobile": {
+    "tryDemo": "Coba demo",
+    "desktop": "Pakai di PC",
+    "instructions": "Kirim tautan ini ke komputer dan buka di Chrome atau Firefox.",
+    "copy": "Salin tautan",
+    "copied": "Tersalin",
+    "share": "Bagikan"
+  },
   "install": "Tambahkan ke {browser}",
   "guide": "Panduan",
   "featuresTitle": "Fitur Utama",

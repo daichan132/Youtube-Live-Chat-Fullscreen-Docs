@@ -6,6 +6,14 @@
     "ውይይቱ ይቀጥላል።"
   ],
   "heroDesc": "የYouTube የቀጥታ ስርጭትን በሙሉ ማያ ገጽ እየተመለከቱ መልዕክቶችን ያንብቡ እና ይላኩ።",
+  "mobile": {
+    "tryDemo": "ሙከራ",
+    "desktop": "በኮምፒውተር",
+    "instructions": "ይህን አገናኝ ወደ ኮምፒውተርዎ ይላኩና በ Chrome ወይም Firefox ይክፈቱት።",
+    "copy": "አገናኝ ቅዳ",
+    "copied": "ተቀድቷል",
+    "share": "አጋራ"
+  },
   "install": "ወደ {browser} አክል",
   "guide": "መመሪያ",
   "featuresTitle": "ዋና የተለያዩ ባህሪያት",

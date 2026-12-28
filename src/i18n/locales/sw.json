@@ -6,6 +6,14 @@
     "Endelea kupiga gumzo."
   ],
   "heroDesc": "Soma na utume ujumbe unapotazama matangazo ya moja kwa moja ya YouTube kwenye skrini nzima.",
+  "mobile": {
+    "tryDemo": "Jaribu",
+    "desktop": "Kwenye PC",
+    "instructions": "Tuma kiungo hiki kwenye kompyuta yako na ukifungue katika Chrome au Firefox.",
+    "copy": "Nakili kiungo",
+    "copied": "Imenakiliwa",
+    "share": "Shiriki"
+  },
   "install": "Ongeza kwenye {browser}",
   "guide": "Mwongozo",
   "featuresTitle": "Vipengele Muhimu",

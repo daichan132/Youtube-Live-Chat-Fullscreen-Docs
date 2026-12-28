@@ -6,6 +6,14 @@
     "Vẫn trò chuyện."
   ],
   "heroDesc": "Đọc và gửi tin nhắn khi xem YouTube trực tiếp ở chế độ toàn màn hình.",
+  "mobile": {
+    "tryDemo": "Dùng thử",
+    "desktop": "Trên máy tính",
+    "instructions": "Gửi liên kết này đến máy tính và mở bằng Chrome hoặc Firefox.",
+    "copy": "Sao chép liên kết",
+    "copied": "Đã sao chép",
+    "share": "Chia sẻ"
+  },
   "install": "Thêm vào {browser}",
   "guide": "Hướng dẫn",
   "featuresTitle": "Tính năng nổi bật",

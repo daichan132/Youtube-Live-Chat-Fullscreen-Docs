@@ -53,7 +53,7 @@ const supported = locales.map(({ lang }) => lang.toLowerCase());
         </span>
       </h1>
       <p>{t.heroDesc.split('\n').map(line => <span>{line}</span>)}</p>
-      <Install label={t.install} />
+      <Install {t} {locale} />
     </div>
   </section>
   <Demo ui={t.ui} locale={locale} />

@@ -1,13 +1,49 @@
 @import "../../.extension/entrypoints/content/content.css";
 
 :host { color-scheme: light; }
+.frame-bounds { position: absolute; inset: 0 0 var(--transport-space); }
 [data-ylc-resizable], [data-ylc-control-rail], [data-ylc-control-rail] *, [data-ylc-chat-inner] {
   box-sizing: border-box;
 }
-button { touch-action: manipulation; }
+button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 [data-ylc-drag-handle] { touch-action: none; }
 [data-ylc-theme=dark] { color-scheme: dark; }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
 }
 [data-ylc-chat-viewport] iframe { display: block; width: 100%; height: 100%; border: none; }
+/* The desktop menu normally grows up from the drag handle. In portrait
+   there may be only a single row of room there, so use the whole stage. */
+@container overlay (width < 660px) or (height < 460px) {
+  .ylc-overlay-control-rail:has([data-ylc-placement-panel]) {
+    transform: none !important;
+    will-change: auto;
+    transition: none;
+  }
+  .ylc-placement-panel {
+    position: fixed;
+    inset: calc((100% - var(--transport-space)) / 2) auto auto 50% !important;
+    transform: translate(-50%, -50%) !important;
+    width: min(304px, 100cqw - 16px) !important;
+    max-height: calc(100cqh - var(--transport-space) - 12px) !important;
+    margin: 0;
+  }
+  .ylc-placement-close, .ylc-placement-restore { min-height: 44px; }
+  .ylc-placement-close { width: 44px; }
+  .ylc-placement-action { min-height: 44px; padding-block: 2px; gap: 2px; }
+  .ylc-placement-dimensions { margin-top: 8px; }
+  .ylc-placement-dimensions .ylc-placement-action { flex-direction: row; gap: 4px; }
+  .ylc-placement-panel { padding: 9px; }
+}
+@container overlay (height < 460px) and (width >= 470px) {
+  .ylc-placement-panel {
+    width: min(540px, 100cqw - 20px) !important;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 16px;
+  }
+  .ylc-placement-heading { grid-column: 1 / -1; }
+  .ylc-placement-directions { grid-row: span 2; }
+  .ylc-placement-dimensions { margin: 0; }
+  .ylc-placement-restore { margin-top: 4px; }
+}

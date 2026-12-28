@@ -6,6 +6,14 @@
     "Ćaskanje se nastavlja."
   ],
   "heroDesc": "Čitajte i šaljite poruke dok gledate YouTube prenos uživo preko celog ekrana.",
+  "mobile": {
+    "tryDemo": "Испробај",
+    "desktop": "На рачунару",
+    "instructions": "Пошаљите линк на рачунар и отворите га у Chrome-у или Firefox-у.",
+    "copy": "Копирај линк",
+    "copied": "Копирано",
+    "share": "Подели"
+  },
   "install": "Dodaj u {browser}",
   "guide": "Uputstvo",
   "featuresTitle": "Glavne funkcije",

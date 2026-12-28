@@ -6,6 +6,14 @@
     "Čet zostáva."
   ],
   "heroDesc": "Čítajte a posielajte správy pri sledovaní živého prenosu na YouTube na celej obrazovke.",
+  "mobile": {
+    "tryDemo": "Skúsiť demo",
+    "desktop": "Na počítači",
+    "instructions": "Pošlite si odkaz do počítača a otvorte ho v Chrome alebo Firefoxe.",
+    "copy": "Kopírovať odkaz",
+    "copied": "Skopírované",
+    "share": "Zdieľať"
+  },
   "install": "Pridať do {browser}",
   "guide": "Návod",
   "featuresTitle": "Hlavné funkcie",

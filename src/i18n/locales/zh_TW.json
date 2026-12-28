@@ -6,6 +6,14 @@
     "照樣能聊天。"
   ],
   "heroDesc": "在 YouTube 直播畫面上讀取和傳送訊息，不必退出全螢幕。",
+  "mobile": {
+    "tryDemo": "試用示範",
+    "desktop": "在電腦上使用",
+    "instructions": "將連結傳到電腦，再用 Chrome 或 Firefox 開啟。",
+    "copy": "複製連結",
+    "copied": "已複製",
+    "share": "分享"
+  },
   "install": "加到 {browser}",
   "guide": "使用指南",
   "featuresTitle": "使用方式",

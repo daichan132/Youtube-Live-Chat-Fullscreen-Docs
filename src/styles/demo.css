@@ -74,6 +74,7 @@ main { overflow-x: clip; }
   --bar-height: 56px;
   --bar-inset: 16px;
   --bar-bottom: 7px;
+  --transport-space: 0px;
   color: white;
   position: relative;
   display: grid;
@@ -96,7 +97,8 @@ main { overflow-x: clip; }
   overflow: hidden;
   background: #111;
 }
-.player.expanded { position: fixed; inset: 0; z-index: 20; }
+.player.expanded { position: fixed; inset: 0; height: 100dvh; z-index: 20; }
+.player:focus-visible { border-radius: var(--corner); outline-offset: -4px; }
 body:has(.expanded) { overflow: hidden; }
 .stage-art, .stage-art img, .stage-art video {
   position: absolute;
@@ -169,11 +171,16 @@ body:has(.expanded) { overflow: hidden; }
 .player.idle.playing:not(:has(.transport:hover, .transport :focus-visible))::after {
   opacity: 0;
 }
-#shadow-root-live-chat {
+.chat-stage {
   position: absolute;
-  inset: 0;
+  inset: 0 0 var(--transport-space);
   z-index: 2;
   pointer-events: none;
+}
+#shadow-root-live-chat {
+  position: absolute;
+  /* The settings dialog still uses the whole player. */
+  inset: 0 0 calc(-1 * var(--transport-space));
   container: overlay / size;
   contain: layout;
 }
@@ -282,7 +289,7 @@ body:has(.expanded) { overflow: hidden; }
 }
 @media (max-width: 800px) {
   .demo { width: calc(100% - 28px); }
-  .demo-meta { margin: 20px 6px 0; align-items: flex-start; flex-direction: column; font-size: 13px; }
+  .demo-meta { margin: 18px 6px 0; align-items: flex-start; flex-direction: column; font-size: 14px; text-wrap: pretty; }
   #compare { max-width: 100%; }
   .player { --bar-height: 49px; --bar-inset: 9px; --bar-bottom: 0px; }
   .transport { font-size: 13px; }
@@ -293,7 +300,7 @@ body:has(.expanded) { overflow: hidden; }
 @container player (width < 880px) {
   .sample-layout { width: clamp(250px, 36cqw, 310px); right: 2.7cqw; }
 }
-@media (max-width: 660px) {
+@media (max-width: 660px) and (max-aspect-ratio: 4/3) {
   .player { aspect-ratio: 4 / 5; max-height: 700px; min-height: clamp(450px, 100svh - 380px, 480px); }
   .player:not(:fullscreen, .expanded) .stage-art { mask-image: linear-gradient(transparent, #000 6%); }
   /* Hold the right-hand headland inside the frame and the train above chat. */
@@ -302,6 +309,51 @@ body:has(.expanded) { overflow: hidden; }
     left: auto;
     right: 0;
     object-position: center 77%;
+  }
+  /* In a tall fullscreen viewport keep the 4:5 shot intact, extending the
+     sky and sea into the space normally occupied by black bars. */
+  @media (max-aspect-ratio: 4/5) {
+    .player:is(:fullscreen, .expanded) {
+      background: linear-gradient(var(--haze), var(--sky) 28%, #0a7390 55%, #092b42 92%);
+    }
+    :root[data-theme=dark] .player:is(:fullscreen, .expanded) {
+      background: linear-gradient(#080f1d, var(--sky) 35%, #102a49 66%, #060e1e);
+    }
+    .player:is(:fullscreen, .expanded) .stage-art {
+      height: min(100%, 136cqw);
+      top: 40%;
+      transform: translateY(-40%);
+      mask-image: linear-gradient(transparent, #000 8% 77%, transparent);
+    }
+    .player:is(:fullscreen, .expanded) .stage-art :is(img, video) {
+      object-fit: cover;
+      object-position: right center;
+    }
+  }
+}
+@media (max-width: 800px), (pointer: coarse) {
+  .player { --transport-space: calc(var(--bar-height) + var(--bar-bottom) + 4px); }
+  .player:is(:fullscreen, .expanded) {
+    --bar-bottom: env(safe-area-inset-bottom, 0px);
+    --bar-inset: max(9px, env(safe-area-inset-left), env(safe-area-inset-right));
+  }
+}
+@media (max-width: 480px) and (max-height: 805px) and (orientation: portrait) {
+  .player:not(:fullscreen, .expanded) {
+    min-height: 424px;
+    max-height: clamp(424px, 100svh - 334px, 470px);
+  }
+  .player:not(:fullscreen, .expanded) .stage-art :is(img, video) { object-position: right 66%; }
+}
+@media (min-width: 410px) and (max-width: 480px) and (max-height: 805px) and (orientation: portrait) {
+  .player:not(:fullscreen, .expanded) .stage-art :is(img, video) { object-position: right 50%; }
+}
+@media (max-height: 500px) and (min-aspect-ratio: 4/3) {
+  .player:not(:fullscreen, .expanded) {
+    min-height: 0;
+    height: clamp(288px, 52vw, 100svh - 24px);
+    --bar-height: 49px;
+    --bar-bottom: 0px;
   }
 }
 @container player (aspect-ratio < 3/2) {

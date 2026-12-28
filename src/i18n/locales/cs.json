@@ -6,6 +6,14 @@
     "Chat zůstává."
   ],
   "heroDesc": "Čtěte a pište zprávy při sledování živého vysílání na YouTube na celé obrazovce.",
+  "mobile": {
+    "tryDemo": "Zkusit demo",
+    "desktop": "Na počítači",
+    "instructions": "Pošlete si odkaz do počítače a otevřete ho v Chromu nebo Firefoxu.",
+    "copy": "Kopírovat odkaz",
+    "copied": "Zkopírováno",
+    "share": "Sdílet"
+  },
   "install": "Přidat do {browser}",
   "guide": "Návod",
   "featuresTitle": "Hlavní funkce",

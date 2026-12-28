@@ -6,6 +6,14 @@
     "Fortsett å chatte."
   ],
   "heroDesc": "Les og send meldinger mens du ser direktesendinger på YouTube i fullskjerm.",
+  "mobile": {
+    "tryDemo": "Prøv demo",
+    "desktop": "Bruk på PC",
+    "instructions": "Send lenken til datamaskinen og åpne den i Chrome eller Firefox.",
+    "copy": "Kopier lenke",
+    "copied": "Lenke kopiert",
+    "share": "Del"
+  },
   "install": "Legg til i {browser}",
   "guide": "Brukerveiledning",
   "featuresTitle": "Viktige funksjoner",

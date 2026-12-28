@@ -6,6 +6,14 @@
     "Chat a la vista."
   ],
   "heroDesc": "Lee y envía mensajes en los directos de YouTube sin salir de la pantalla completa.",
+  "mobile": {
+    "tryDemo": "Probar demo",
+    "desktop": "Usar en PC",
+    "instructions": "Envía este enlace a tu ordenador y ábrelo en Chrome o Firefox.",
+    "copy": "Copiar enlace",
+    "copied": "Enlace copiado",
+    "share": "Compartir"
+  },
   "install": "Añadir a {browser}",
   "guide": "Guía de uso",
   "featuresTitle": "Funciones principales",

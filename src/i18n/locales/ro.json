@@ -6,6 +6,14 @@
     "Chatul rămâne."
   ],
   "heroDesc": "Citește și trimite mesaje în timp ce urmărești transmisiuni YouTube pe tot ecranul.",
+  "mobile": {
+    "tryDemo": "Încearcă",
+    "desktop": "Pe calculator",
+    "instructions": "Trimite linkul pe calculator și deschide-l în Chrome sau Firefox.",
+    "copy": "Copiază linkul",
+    "copied": "Link copiat",
+    "share": "Distribuie"
+  },
   "install": "Adaugă în {browser}",
   "guide": "Ghid",
   "featuresTitle": "Funcții principale",

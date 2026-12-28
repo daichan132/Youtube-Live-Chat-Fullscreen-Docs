@@ -6,6 +6,14 @@
     "Tuloy ang chat."
   ],
   "heroDesc": "Magbasa at magpadala ng mga mensahe habang nanonood ng YouTube Live sa fullscreen.",
+  "mobile": {
+    "tryDemo": "Subukan",
+    "desktop": "Sa computer",
+    "instructions": "Ipadala ang link sa computer at buksan ito sa Chrome o Firefox.",
+    "copy": "Kopyahin ang link",
+    "copied": "Nakopya na",
+    "share": "Ibahagi"
+  },
   "install": "Idagdag sa {browser}",
   "guide": "Gabay",
   "featuresTitle": "Pangunahing Mga Tampok",

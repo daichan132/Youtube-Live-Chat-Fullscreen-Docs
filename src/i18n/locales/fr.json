@@ -6,6 +6,14 @@
     "gardez le chat."
   ],
   "heroDesc": "Lisez et envoyez des messages en regardant un direct YouTube en plein écran.",
+  "mobile": {
+    "tryDemo": "Essayer",
+    "desktop": "Sur ordinateur",
+    "instructions": "Envoyez ce lien sur votre ordinateur et ouvrez-le dans Chrome ou Firefox.",
+    "copy": "Copier le lien",
+    "copied": "Lien copié",
+    "share": "Partager"
+  },
   "install": "Ajouter à {browser}",
   "guide": "Mode d’emploi",
   "featuresTitle": "Fonctionnalités principales",

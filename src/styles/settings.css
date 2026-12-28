@@ -1,8 +1,35 @@
 @import "../../.extension/entrypoints/settings/main.css";
 
 /* The extension normally gives settings their own viewport. Here that
-   viewport is the player, including when it is embedded in the page. */
+   viewport is the player. Anchor both layers to it so WebKit keeps the
+   painted panel and its touch targets together after a page scroll. */
+#shadow-root-live-chat-modal-root > [role=dialog],
+#shadow-root-live-chat-modal-root > [role=dialog] > div {
+  position: absolute !important;
+}
 .ylc-setting-panel {
   width: min(460px, 100cqw - 24px) !important;
   max-height: calc(min(100cqh, 100dvh) - 24px) !important;
+}
+/* Keep the editor usable in a phone-sized demo. These external destinations
+   are also accessible on the page, outside the editor. */
+@media (pointer: coarse) {
+  @container overlay (height < 510px) {
+    .ylc-setting-panel .ylc-theme-setting-footer { display: none; }
+  }
+  @container overlay (height < 460px) and (width < 450px) {
+    .ylc-color-popover .react-colorful { height: 180px; }
+  }
+  /* In landscape the three controls won't fit vertically above the fold.
+     Keep full-height touch targets for hue and opacity next to saturation. */
+  @container overlay (height < 410px) and (width >= 450px) {
+    .ylc-setting-panel .ylc-color-popover { width: 336px; }
+    .ylc-color-popover .react-colorful {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      height: 100px;
+    }
+    .ylc-color-popover .react-colorful__saturation { grid-row: span 2; }
+  }
+  .ylc-setting-panel :is(input:not([type=range]), select) { font-size: 16px; }
 }

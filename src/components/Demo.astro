@@ -47,9 +47,9 @@ const highlights = [
       <path d="M2 6c27-11 57 4 52 47M41 41c6 4 10 9 13 13 3-6 6-11 10-15"/>
     </svg>
   </div>
-  <div class="player" id="player">
+  <div class="player" id="player" tabindex="-1" role="group" aria-label={ui.demo}>
     <Coast />
-    <div id="shadow-root-live-chat"></div>
+    <div class="chat-stage"><div id="shadow-root-live-chat"></div></div>
     <div class="sample-layout">
       <div id="chat" role="group" aria-label={ui.chat}>
         <yt-live-chat-renderer>

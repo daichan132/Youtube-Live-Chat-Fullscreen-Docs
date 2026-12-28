@@ -6,6 +6,14 @@
     "Keep chatting."
   ],
   "heroDesc": "Read and send messages on YouTube Live without leaving fullscreen.",
+  "mobile": {
+    "tryDemo": "Try demo",
+    "desktop": "Use on PC",
+    "instructions": "Send this link to your computer and open it in Chrome or Firefox.",
+    "copy": "Copy link",
+    "copied": "Link copied",
+    "share": "Share"
+  },
   "install": "Add to {browser}",
   "guide": "User guide",
   "featuresTitle": "How it works",

@@ -1,24 +1,109 @@
 ---
 import chrome from '@browser-logos/chrome/chrome.svg?url';
 import firefox from '@browser-logos/firefox/firefox.svg?url';
-import { links } from '../i18n';
+import { ArrowUpRight, Check, Copy as CopyIcon, Pointer, Laptop, Share, X } from '@lucide/astro';
+import { links, product, type Copy, type Locale } from '../i18n';
 
 interface Props {
-  label: string;
+  t: Copy;
+  locale: Locale;
+  guidePage?: boolean;
 }
-const { label } = Astro.props;
+const { t, locale, guidePage } = Astro.props;
+const { mobile } = t;
+const url = new URL(locale.href, Astro.site).href;
+const browsers = [
+  { name: 'Chrome', icon: chrome, href: links.chrome },
+  { name: 'Firefox', icon: firefox, href: links.firefox },
+];
 ---
+<div class="mobile-actions" data-nosnippet>
+  <a class="try-demo" href={guidePage ? locale.href + '#demo' : '#demo'}>
+    <Pointer size={19} />{mobile.tryDemo}
+  </a>
+  <button id="open-desktop" aria-haspopup="dialog" aria-controls="desktop">
+    <Laptop size={21} />{mobile.desktop}
+  </button>
+</div>
 <div class="install">
-  {[
-    { name: 'Chrome', icon: chrome, href: links.chrome },
-    { name: 'Firefox', icon: firefox, href: links.firefox },
-  ].map(({ name, icon, href }) => (
+  {browsers.map(({ name, icon, href }) => (
     <a class="store" href={href} target="_blank" rel="noopener noreferrer">
       <img src={icon} alt="" width="24" height="24" />
-      {label.replace('{browser}', name)}
+      {t.install.replace('{browser}', name)}
     </a>
   ))}
 </div>
+<dialog id="desktop" aria-labelledby="desktop-title" aria-describedby="desktop-info" data-nosnippet>
+  <div class="sheet">
+    <header>
+      <Laptop size={24} />
+      <h2 id="desktop-title">{mobile.desktop}</h2>
+      <form method="dialog"><button aria-label={t.ui.close}><X size={22} /></button></form>
+    </header>
+    <p id="desktop-info">{mobile.instructions}</p>
+    <div class="handoff">
+      <button id="copy-url" data-copied={mobile.copied} aria-live="polite">
+        <CopyIcon size={19} /><Check size={19} /><span>{mobile.copy}</span>
+      </button>
+      <button id="share-url" hidden data-title={product}><Share size={19} />{mobile.share}</button>
+    </div>
+    <input id="site-url" type="url" dir="ltr" readonly hidden value={url} aria-label={product} />
+    {browsers.map(({ name, icon, href }) => (
+      <a class="store-link" href={href} target="_blank" rel="noopener noreferrer">
+        <img src={icon} alt="" width="23" height="23" />
+        {t.install.replace('{browser}', name)}
+        <ArrowUpRight size={17} />
+      </a>
+    ))}
+  </div>
+</dialog>
+
+<script>
+  const desktop = document.querySelector<HTMLDialogElement>('#desktop')!;
+  const open = document.getElementById('open-desktop')!;
+  const share = document.getElementById('share-url')!;
+  const copy = document.getElementById('copy-url')!;
+  const label = copy.querySelector('span')!;
+  const original = label.textContent;
+  const link = document.querySelector<HTMLInputElement>('#site-url')!;
+  const data = { title: share.dataset.title, url: link.value };
+
+  function selectLink() {
+    link.hidden = false;
+    link.focus();
+    link.select();
+    link.setSelectionRange(0, link.value.length);
+  }
+  copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(link.value);
+      if (!desktop.open) return;
+      copy.classList.add('copied');
+      label.textContent = copy.dataset.copied!;
+      link.hidden = true;
+    } catch {
+      if (desktop.open) selectLink();
+    }
+  });
+  share.hidden = typeof navigator.share !== 'function' || (navigator.canShare && !navigator.canShare(data));
+  share.addEventListener('click', async () => {
+    try {
+      await navigator.share(data);
+    } catch (error) {
+      if (desktop.open && (error as Error).name !== 'AbortError') selectLink();
+    }
+  });
+  open.addEventListener('click', () => {
+    copy.classList.remove('copied');
+    label.textContent = original;
+    link.hidden = true;
+    desktop.showModal();
+  });
+  desktop.addEventListener('click', event => {
+    if (event.target === desktop) desktop.close();
+  });
+  if (typeof desktop.showModal === 'function') open.parentElement!.setAttribute('data-ready', '');
+</script>
 
 <style>
   .install {
@@ -28,7 +113,7 @@ const { label } = Astro.props;
     gap: 12px;
     margin-block-start: 24px;
   }
-  .store {
+  .store, .mobile-actions > *, .handoff button {
     display: inline-flex;
     justify-content: center;
     align-items: center;
@@ -45,7 +130,7 @@ const { label } = Astro.props;
     letter-spacing: -.015em;
     transition: transform .18s, background-color .18s, box-shadow .18s;
   }
-  .store:first-child {
+  .store:first-child, .mobile-actions .try-demo, #copy-url {
     color: var(--surface);
     background: var(--ink);
     border-color: transparent;
@@ -68,5 +153,79 @@ const { label } = Astro.props;
   @media (max-width: 365px) {
     .store { padding-inline: 7px; font-size: 13px; gap: 5px; }
     .store img { width: 19px; height: 19px; }
+  }
+  .mobile-actions { display: none; }
+  @media (max-width: 660px), (pointer: coarse) and (max-width: 1024px) {
+    .mobile-actions[data-ready] {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin: 20px auto 0;
+      max-width: 374px;
+    }
+    .mobile-actions[data-ready] + .install { display: none; }
+    .mobile-actions > * {
+      min-height: 49px;
+      padding: 9px 6px;
+      gap: 7px;
+      font-size: clamp(14px, 3.85vw, 16px);
+      text-align: center;
+      text-wrap: balance;
+      font-weight: 700;
+    }
+    .mobile-actions > *:active, .handoff button:active { transform: scale(.97); }
+  }
+  .mobile-actions :global(svg), .sheet :global(svg), .store-link img { flex: none; }
+  #desktop {
+    width: min(100%, 460px);
+    max-width: 100%;
+    max-height: calc(100dvh - 12px);
+    border: 0;
+    padding: 0;
+    border-radius: 22px;
+    background: var(--surface);
+    color: var(--ink);
+    text-align: start;
+    overscroll-behavior: contain;
+  }
+  #desktop::backdrop { background: #07192985; }
+  .sheet { padding: 14px clamp(18px, 5.6vw, 28px) calc(16px + env(safe-area-inset-bottom)); }
+  .sheet header, .sheet form button, .store-link, .handoff { display: flex; align-items: center; gap: 10px; }
+  .sheet form { margin-inline: auto -10px; }
+  .sheet form button { width: 44px; height: 44px; justify-content: center; }
+  .sheet h2 { font-size: 21px; letter-spacing: -.035em; line-height: 1.3; }
+  #desktop-info { color: var(--copy); font-size: 16px; line-height: 1.65; margin: 10px 0 18px; text-wrap: balance; }
+  .handoff { align-items: stretch; margin-bottom: 20px; }
+  .handoff button { min-height: 48px; padding: 10px 14px; gap: 7px; font-size: 15px; }
+  #copy-url { flex: 1; }
+  #copy-url:not(.copied) :global(.lucide-check), #copy-url.copied :global(.lucide-copy) { display: none; }
+  #share-url { max-width: 46%; }
+  #site-url {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--line-strong);
+    border-radius: 8px;
+    background: var(--surface-tint);
+    margin-bottom: 18px;
+    font-size: 16px;
+  }
+  .store-link {
+    padding: 8px 2px;
+    min-height: 57px;
+    font-weight: 620;
+    font-size: 15px;
+    border-top: 1px solid var(--line);
+  }
+  .store-link :global(svg) { margin-inline-start: auto; color: var(--copy); }
+  @media (max-width: 480px) {
+    #desktop { margin: auto auto 0; width: 100%; border-radius: 22px 22px 0 0; }
+  }
+  @media (max-width: 365px) {
+    .handoff button { font-size: 14px; padding-inline: 10px; }
+    .mobile-actions > * { padding-inline: 4px; gap: 5px; }
+  }
+  @media (max-width: 480px) and (max-height: 805px) {
+    .mobile-actions[data-ready] { margin-top: 15px; }
+    .mobile-actions > * { min-height: 46px; }
   }
 </style>

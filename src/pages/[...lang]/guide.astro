@@ -42,7 +42,7 @@ const t = copy(locale.code);
       <section class="setup">
         <h2>{text.start}</h2>
         <p>{text.setup}</p>
-        <Install label={t.install} />
+        <Install {t} {locale} guidePage />
         <a href={locale.href + '#demo'}>{text.tryDemo}<ArrowRight size={17} /></a>
       </section>
       <section class="help">
@@ -160,6 +160,10 @@ const t = copy(locale.code);
     .recording { border-radius: 12px; }
     .setup :global(.store) { font-size: 14px; padding-inline: 12px; }
     button { min-height: 48px; }
+  }
+  @media (max-width: 660px), (pointer: coarse) and (max-width: 1024px) {
+    .setup:has(:global(.mobile-actions[data-ready])) > a { display: none; }
+    button:enabled :global(svg) { visibility: visible; color: var(--accent-link); }
   }
   @media (max-width: 370px) {
     .setup :global(.store) { font-size: 13px; padding-inline: 7px; }

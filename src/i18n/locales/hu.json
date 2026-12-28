@@ -6,6 +6,14 @@
     "A csevegés marad."
   ],
   "heroDesc": "Olvass és küldj üzeneteket teljes képernyős YouTube-közvetítés közben.",
+  "mobile": {
+    "tryDemo": "Kipróbálás",
+    "desktop": "Számítógépen",
+    "instructions": "Küldd el a linket a számítógépedre, majd nyisd meg Chrome-ban vagy Firefoxban.",
+    "copy": "Link másolása",
+    "copied": "Link másolva",
+    "share": "Megosztás"
+  },
   "install": "Hozzáadás – {browser}",
   "guide": "Útmutató",
   "featuresTitle": "Főbb funkciók",

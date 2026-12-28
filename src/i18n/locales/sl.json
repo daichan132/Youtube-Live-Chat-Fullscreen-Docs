@@ -6,6 +6,14 @@
     "Klepet ostane."
   ],
   "heroDesc": "Berite in pošiljajte sporočila med celozaslonskim ogledom prenosa v živo na YouTubu.",
+  "mobile": {
+    "tryDemo": "Preizkusi",
+    "desktop": "Na računalniku",
+    "instructions": "Pošljite povezavo v računalnik in jo odprite v Chromu ali Firefoxu.",
+    "copy": "Kopiraj povezavo",
+    "copied": "Kopirano",
+    "share": "Deli"
+  },
   "install": "Dodaj v {browser}",
   "guide": "Navodila",
   "featuresTitle": "Glavne funkcije",

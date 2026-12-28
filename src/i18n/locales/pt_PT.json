@@ -6,6 +6,14 @@
     "Chat à vista."
   ],
   "heroDesc": "Leia e envie mensagens no chat enquanto vê diretos do YouTube em ecrã inteiro.",
+  "mobile": {
+    "tryDemo": "Testar demo",
+    "desktop": "Usar no PC",
+    "instructions": "Envia esta ligação para o computador e abre-a no Chrome ou no Firefox.",
+    "copy": "Copiar ligação",
+    "copied": "Ligação copiada",
+    "share": "Partilhar"
+  },
   "install": "Adicionar ao {browser}",
   "guide": "Guia de utilização",
   "featuresTitle": "Principais Funcionalidades",

@@ -6,6 +6,14 @@
     "Sohbet devam."
   ],
   "heroDesc": "YouTube canlı yayınlarını tam ekranda izlerken mesajları okuyup gönderin.",
+  "mobile": {
+    "tryDemo": "Demoyu dene",
+    "desktop": "Bilgisayarda",
+    "instructions": "Bağlantıyı bilgisayarınıza gönderip Chrome veya Firefox’ta açın.",
+    "copy": "Bağlantıyı kopyala",
+    "copied": "Kopyalandı",
+    "share": "Paylaş"
+  },
   "install": "{browser} için yükle",
   "guide": "Kılavuz",
   "featuresTitle": "Başlıca Özellikler",

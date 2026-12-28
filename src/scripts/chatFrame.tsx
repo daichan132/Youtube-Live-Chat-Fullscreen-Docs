@@ -15,6 +15,7 @@ const contents = chat.querySelector<HTMLElement>('yt-live-chat-renderer')!;
 const scroller = chat.querySelector<HTMLElement>('#item-scroller')!;
 const latest = chat.querySelector<HTMLButtonElement>('#show-more')!;
 const chrome = createChatChromeLease();
+const host = document.getElementById('shadow-root-live-chat')!;
 
 // Mousemove in an iframe does not bubble into OverlayFrame. Notify its normal
 // hover handler once on entry, including when opening directly from the toggle.
@@ -25,6 +26,13 @@ function enterChat() {
   frame.dispatchEvent(new MouseEvent('mousemove', {
     bubbles: true, clientX: x + width / 2, clientY: y + height / 2,
   }));
+}
+
+// Touch has no reliable mouseleave across the iframe boundary.
+function leaveChat(event: PointerEvent) {
+  if (event.pointerType !== 'touch' || event.composedPath().includes(host)) return;
+  const frame = contents.ownerDocument.defaultView?.frameElement;
+  frame?.dispatchEvent(new MouseEvent('mouseout', { bubbles: true }));
 }
 
 // Let the extension anchor scroll during transitions. At other times, follow
@@ -89,10 +97,14 @@ export function ChatFrame({ visible, interaction, focused, onFocusChange }: Prop
     doc.body.append(app);
     doc.documentElement.addEventListener('pointerenter', enterChat);
     doc.addEventListener('pointerdown', enterChat);
+    host.addEventListener('show-tools', enterChat);
+    document.addEventListener('pointerdown', leaveChat);
     const stopFollowing = followLiveEdge(doc);
     return () => {
       doc.documentElement.removeEventListener('pointerenter', enterChat);
       doc.removeEventListener('pointerdown', enterChat);
+      host.removeEventListener('show-tools', enterChat);
+      document.removeEventListener('pointerdown', leaveChat);
       stopFollowing();
       chrome.release();
       // Keep drafts, message nodes and their listeners through a chat toggle.

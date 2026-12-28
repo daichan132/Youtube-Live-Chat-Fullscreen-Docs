@@ -6,6 +6,14 @@
     "Tērzēšana turpinās."
   ],
   "heroDesc": "Lasiet un sūtiet ziņas, skatoties YouTube tiešraidi pilnekrānā.",
+  "mobile": {
+    "tryDemo": "Izmēģināt",
+    "desktop": "Datorā",
+    "instructions": "Nosūtiet saiti uz datoru un atveriet to pārlūkā Chrome vai Firefox.",
+    "copy": "Kopēt saiti",
+    "copied": "Saite nokopēta",
+    "share": "Kopīgot"
+  },
   "install": "Pievienot pārlūkam {browser}",
   "guide": "Pamācība",
   "featuresTitle": "Galvenās Iespējas",

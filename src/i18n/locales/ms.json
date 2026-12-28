@@ -6,6 +6,14 @@
     "Teruskan sembang."
   ],
   "heroDesc": "Baca dan hantar mesej semasa menonton siaran langsung YouTube dalam skrin penuh.",
+  "mobile": {
+    "tryDemo": "Cuba demo",
+    "desktop": "Guna di PC",
+    "instructions": "Hantar pautan ini ke komputer anda dan bukanya dalam Chrome atau Firefox.",
+    "copy": "Salin pautan",
+    "copied": "Disalin",
+    "share": "Kongsi"
+  },
   "install": "Tambah pada {browser}",
   "guide": "Panduan",
   "featuresTitle": "Ciri-ciri Utama",

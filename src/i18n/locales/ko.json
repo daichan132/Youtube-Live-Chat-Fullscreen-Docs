@@ -6,6 +6,14 @@
     "채팅은 계속."
   ],
   "heroDesc": "YouTube 라이브를 전체 화면으로 보면서 채팅을 읽고 메시지를 보내세요.",
+  "mobile": {
+    "tryDemo": "데모 체험",
+    "desktop": "PC에서 사용",
+    "instructions": "이 링크를 PC로 보내고 Chrome 또는 Firefox에서 여세요.",
+    "copy": "링크 복사",
+    "copied": "복사됨",
+    "share": "공유"
+  },
   "install": "{browser}에 추가",
   "guide": "사용 가이드",
   "featuresTitle": "주요 기능",

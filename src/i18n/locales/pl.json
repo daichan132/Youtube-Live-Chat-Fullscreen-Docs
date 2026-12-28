@@ -6,6 +6,14 @@
     "Czat zostaje."
   ],
   "heroDesc": "Czytaj i wysyłaj wiadomości podczas oglądania transmisji w YouTube na pełnym ekranie.",
+  "mobile": {
+    "tryDemo": "Wypróbuj",
+    "desktop": "Na komputerze",
+    "instructions": "Wyślij link na komputer i otwórz go w Chrome lub Firefoksie.",
+    "copy": "Kopiuj link",
+    "copied": "Skopiowano",
+    "share": "Udostępnij"
+  },
   "install": "Dodaj do {browser}",
   "guide": "Poradnik",
   "featuresTitle": "Najważniejsze funkcje",

@@ -6,6 +6,14 @@
     "Chat gewoon door."
   ],
   "heroDesc": "Lees en verstuur chatberichten terwijl je een livestream op YouTube op volledig scherm bekijkt.",
+  "mobile": {
+    "tryDemo": "Probeer demo",
+    "desktop": "Op de pc",
+    "instructions": "Stuur deze link naar je computer en open hem in Chrome of Firefox.",
+    "copy": "Link kopiëren",
+    "copied": "Link gekopieerd",
+    "share": "Delen"
+  },
   "install": "Toevoegen aan {browser}",
   "guide": "Handleiding",
   "featuresTitle": "Belangrijkste functies",

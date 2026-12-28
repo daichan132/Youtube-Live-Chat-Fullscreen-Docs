@@ -6,6 +6,14 @@
     "Pokalbis lieka."
   ],
   "heroDesc": "Skaitykite ir siųskite žinutes žiūrėdami „YouTube“ transliaciją visame ekrane.",
+  "mobile": {
+    "tryDemo": "Išbandyti",
+    "desktop": "Kompiuteryje",
+    "instructions": "Nusiųskite nuorodą į kompiuterį ir atidarykite ją naršyklėje „Chrome“ arba „Firefox“.",
+    "copy": "Kopijuoti nuorodą",
+    "copied": "Nukopijuota",
+    "share": "Bendrinti"
+  },
   "install": "Pridėti prie „{browser}“",
   "guide": "Vadovas",
   "featuresTitle": "Pagrindinės funkcijos",

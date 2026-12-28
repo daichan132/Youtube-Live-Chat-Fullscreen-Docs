@@ -6,6 +6,14 @@
     "Chat videre."
   ],
   "heroDesc": "Læs og send beskeder, mens du ser en livestream på YouTube i fuld skærm.",
+  "mobile": {
+    "tryDemo": "Prøv demo",
+    "desktop": "Brug på pc",
+    "instructions": "Send linket til din computer, og åbn det i Chrome eller Firefox.",
+    "copy": "Kopiér link",
+    "copied": "Link kopieret",
+    "share": "Del"
+  },
   "install": "Føj til {browser}",
   "guide": "Vejledning",
   "featuresTitle": "Vigtige funktioner",

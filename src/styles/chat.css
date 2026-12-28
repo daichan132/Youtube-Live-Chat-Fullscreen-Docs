@@ -216,6 +216,18 @@ yt-live-chat-item-list-renderer { position: relative; flex: 1; min-height: 0; }
 #chat-menu { top: 46px; }
 #chat-menu button { width: 100%; height: auto; min-height: 39px; font-size: 14px; padding: 6px 12px; justify-content: start; border-radius: 8px; }
 #emoji-menu { bottom: 52px; display: grid; grid-template-columns: repeat(4, 1fr); font-size: 20px; }
+@media (pointer: coarse) {
+  .scrollback { overscroll-behavior-y: auto; }
+  .chat-input { padding-inline-start: 11px; }
+  .chat-input input {
+    min-height: 40px;
+    font-size: max(16px, var(--extension-yt-live-chat-font-size) + 1px);
+  }
+  .chat-head { padding-inline-start: 13px; }
+  #items > yt-live-chat-text-message-renderer { padding-inline: 12px; }
+  #chat-menu button, #show-more { min-height: 44px; }
+  #show-more { width: 44px; }
+}
 @media (prefers-reduced-motion: reduce) {
   .local-chat yt-live-chat-app, .chat-content, yt-live-chat-renderer * { animation: none !important; transition: none !important; }
 }

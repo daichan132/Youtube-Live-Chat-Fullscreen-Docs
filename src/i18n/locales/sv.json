@@ -6,6 +6,14 @@
     "Fortsätt chatta."
   ],
   "heroDesc": "Läs och skicka meddelanden när du ser en livesändning på YouTube i helskärmsläge.",
+  "mobile": {
+    "tryDemo": "Testa demo",
+    "desktop": "På datorn",
+    "instructions": "Skicka länken till datorn och öppna den i Chrome eller Firefox.",
+    "copy": "Kopiera länk",
+    "copied": "Länk kopierad",
+    "share": "Dela"
+  },
   "install": "Lägg till i {browser}",
   "guide": "Guide",
   "featuresTitle": "Nyckelfunktioner",

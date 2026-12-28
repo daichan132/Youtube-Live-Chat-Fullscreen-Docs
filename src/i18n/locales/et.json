@@ -6,6 +6,14 @@
     "Vestlus jätkub."
   ],
   "heroDesc": "Loe ja saada sõnumeid YouTube’i otseülekannet täisekraanil vaadates.",
+  "mobile": {
+    "tryDemo": "Proovi demo",
+    "desktop": "Arvutis",
+    "instructions": "Saada link arvutisse ja ava see Chrome’is või Firefoxis.",
+    "copy": "Kopeeri link",
+    "copied": "Link kopeeritud",
+    "share": "Jaga"
+  },
   "install": "Lisa brauserisse {browser}",
   "guide": "Kasutusjuhend",
   "featuresTitle": "Põhifunktsioonid",

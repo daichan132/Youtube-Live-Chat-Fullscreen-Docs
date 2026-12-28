@@ -6,6 +6,14 @@
     "チャットしよう。"
   ],
   "heroDesc": "YouTubeのライブ配信にチャットを重ねる、\nPC向けの無料拡張機能です。",
+  "mobile": {
+    "tryDemo": "デモを試す",
+    "desktop": "PCで使う",
+    "instructions": "このページのリンクをPCに送り、ChromeかFirefoxで開いてください。",
+    "copy": "リンクをコピー",
+    "copied": "コピーしました",
+    "share": "共有"
+  },
   "install": "{browser} に追加",
   "guide": "利用ガイド",
   "featuresTitle": "使い方",
