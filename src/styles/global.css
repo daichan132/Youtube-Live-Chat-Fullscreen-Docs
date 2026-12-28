@@ -21,8 +21,8 @@
   --copy: #485b6c;
   --line: #e1e8ed;
   --line-strong: #cbd5dd;
-  --haze: #effaff;
-  --sky: #b0e4fb;
+  --haze: #f2f9fc;
+  --sky: #bad9eb;
   --accent: #ff383d;
   --accent-link: #c8252e;
   --focus: #1171d9;
@@ -46,11 +46,17 @@
   --copy: #bcc9d7;
   --line: #2d3a48;
   --line-strong: #4f6075;
-  --haze: #121d2e;
-  --sky: #172a47;
+  --haze: #161e30;
+  --sky: #3c375d;
   --accent: #ff5458;
   --accent-link: #ff777c;
   --focus: #83befb;
+}
+
+/* The portrait camera looks down toward the brighter horizon. */
+@media (max-width: 660px) and (max-aspect-ratio: 4/3) {
+  :root { --sky: #c6dce5; }
+  :root[data-theme='dark'] { --sky: #504060; }
 }
 
 * { box-sizing: border-box; }
@@ -82,6 +88,7 @@ a, button, input { -webkit-tap-highlight-color: transparent; }
   height: min(16.67vw, 280px);
   pointer-events: none;
   z-index: -1;
+  opacity: .73;
   background: url('../assets/sky-day.webp') center / 100% 100% no-repeat;
   mask-image: linear-gradient(to right, #000 7%, transparent 28% 76%, #000 95%);
 }

@@ -271,6 +271,7 @@ body:has(.expanded) { overflow: hidden; }
   top: 50%;
   transform: translateY(-50%);
 }
+#sound[aria-pressed=true] svg:first-child, #sound[aria-pressed=false] svg:last-child,
 .player:not(.playing) .lucide-pause, .player.playing .lucide-play,
 #expand[aria-pressed=true] .lucide-maximize, #expand[aria-pressed=false] .lucide-minimize { display: none; }
 @media (min-width: 991px) and (max-width: 1180px) {

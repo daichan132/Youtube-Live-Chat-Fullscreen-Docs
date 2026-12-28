@@ -5,6 +5,8 @@ const host = document.getElementById('shadow-root-live-chat')!;
 const messages = document.getElementById('items')!;
 const playback = document.getElementById('playback')!;
 const video = document.querySelector<HTMLVideoElement>('#coast')!;
+const sound = document.getElementById('sound')!;
+const ambience = document.querySelector<HTMLAudioElement>('#ambience')!;
 const expand = document.getElementById('expand')!;
 const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const dataSaver = (navigator as Navigator & { connection?: { saveData: boolean } }).connection?.saveData;
@@ -160,10 +162,10 @@ form.addEventListener('submit', event => {
 });
 
 const script = document.documentElement.lang === 'ja'
-  ? ['いい天気だね', '潮風が気持ちよさそう', 'あ、船がいる', '乗ってみたい！',
-     'どこまで行くの？', '波がキラキラしてる', '夏休みを思い出す', '途中下車したい 🚃']
-  : ['What a day!', '潮風が気持ちよさそう', 'A sailboat!', 'I miss this coast',
-     'How far is it?', 'Love the sunlight', '夏の海だ！', 'My stop is next 🚃'];
+  ? ['灯台、まだあの色だ', '潮風が気持ちよさそう', '赤い旗の船、見える？', 'あ、ほんとだ',
+     '坂の上に鳥居がある', 'あそこの夏祭り行ったなあ', '夏休みを思い出す', '次は汐見だよ 🚃']
+  : ['Same old lighthouse', '潮風が気持ちよさそう', 'See the red flag?', 'On the fishing boat!',
+     'A shrine on the hill!', 'I miss the summer festival', '夏休みを思い出す', 'Next stop, Shiomi 🚃'];
 const replay = script.map((text, i) => {
   const row = examples[i].cloneNode(true) as HTMLElement;
   row.querySelector('div span')!.textContent = text;
@@ -207,6 +209,27 @@ function currentShot() {
   return document.querySelector<HTMLTemplateElement>('#coast-' + theme)!.content;
 }
 
+// One continuous soundscape spans two film loops and all four camera takes.
+function syncSound() {
+  if (sound.getAttribute('aria-pressed') !== 'true' || video.paused || !playing || !inView
+    || document.hidden || document.querySelector('dialog[open]')) {
+    ambience.pause();
+    return;
+  }
+  if (!ambience.src) ambience.src = ambience.dataset.src!;
+  ambience.play().catch(error => {
+    if (error.name !== 'AbortError') sound.setAttribute('aria-pressed', 'false');
+  });
+}
+
+sound.addEventListener('click', () => {
+  sound.setAttribute('aria-pressed', String(sound.getAttribute('aria-pressed') !== 'true'));
+  syncSound();
+});
+video.addEventListener('playing', syncSound);
+video.addEventListener('waiting', () => ambience.pause());
+video.addEventListener('pause', () => ambience.pause());
+
 function updatePlayback() {
   window.clearInterval(timer);
   player.classList.toggle('playing', playing);
@@ -215,6 +238,7 @@ function updatePlayback() {
   playback.setAttribute('aria-label', label);
   if (!playing || !inView || document.hidden || document.querySelector('dialog[open]')) {
     video.pause();
+    ambience.pause();
     return;
   }
   timer = window.setInterval(nextMessage, 4300);
@@ -233,6 +257,7 @@ function updatePlayback() {
     playing = false;
     updatePlayback();
   });
+  syncSound();
 }
 
 function changeShot() {

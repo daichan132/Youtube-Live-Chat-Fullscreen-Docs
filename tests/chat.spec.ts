@@ -149,10 +149,12 @@ test('chat-only opens and closes progressively without shifting older comments o
   await expect.poll(toEnd).toBeLessThanOrEqual(1);
   await scroll.evaluate(el => { el.scrollTop = 150; });
   const initial = await y();
+  // ChatScrollAnchor corrects offsets strictly above 0.5 CSS px.
+  // Firefox can land exactly on that boundary in either direction.
   await measureTransition(frame, () => page.locator('#chat').hover(), false);
-  expect(await y()).toBeCloseTo(initial, 0);
+  expect(Math.abs(await y() - initial)).toBeLessThanOrEqual(0.5);
   await measureTransition(frame, () => leave(page), true);
-  expect(await y()).toBeCloseTo(initial, 0);
+  expect(Math.abs(await y() - initial)).toBeLessThanOrEqual(0.5);
   await expect(frame.locator('#show-more')).toBeVisible();
 });
 

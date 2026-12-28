@@ -9,16 +9,32 @@ The train, both camera shots, viaduct, bay, lighthouse, mug and ticket are built
 | File | Purpose |
 | --- | --- |
 | [geometry.py](geometry.py) | Materials, meshes, tubes, lathing, lettering and motion drivers |
+| [surfaces.py](surfaces.py) | Clear coat, roof metal, wood grain, polished rails and shared shader nodes |
 | [railcar.py](railcar.py) | Body panels, bogies, windows, destination blind, headboard and pantograph |
-| [scenery.py](scenery.py) | Viaduct, overhead lines, shader for the water, distant coast and boats |
+| [interior.py](interior.py) | Open window frames, coated glass, motorman, seated passengers, lighting and suspended straps |
+| [scenery.py](scenery.py) | Track, overhead lines, distant coast, boats and sunset water for the guide cover |
+| [bridge.py](bridge.py) | Riveted steel trusses, check rails, walkways, weathering and wet granite piers |
+| [spectrum.py](spectrum.py) | Wave displacement, crest compression and sunlight refracted onto the seabed |
+| [tides.py](tides.py) | Sand, rocks, water shading and coastal lighting for both themes |
 | [coast.py](coast.py) | Light, cameras, animation and output settings |
-| [headlands.py](headlands.py) | Breakwaters, cottages and the lighthouse in the tracking shot |
+| [headlands.py](headlands.py) | Breakwaters, cottages, lighthouse beacon and articulated gulls |
+| [shiomi.py](shiomi.py) | The ferry landing, hillside houses, hilltop shrine and fishing boat shared by the tracking shot and the sunset cover |
 | [sky.py](sky.py) | High clouds, gulls and stars around the headline |
 | [harbour.py](harbour.py) | Car 27 crossing the bay at sunset, seen from the side for the video guide |
 | [souvenir.py](souvenir.py) | Car 27 coffee mug and punched ticket |
 | [encode.sh](encode.sh) | AV1 and H.264 MP4 encodes for both cameras in daylight and at dusk |
 
-The tracking camera, wheelsets and bridge use a 192-frame cycle. At 30 fps it runs for 6.4 seconds. Frame 193 returns to the start of the motion and is omitted. The portrait camera reframes the action above the chat. The landscape composition keeps the train on the left.
+The tracking camera, wheelsets and waves repeat every 192 frames (6.4 seconds at 30 fps). Render 210 frames per camera. The extra 18 frames match the motion at the beginning of the shot. The encoder blends those matching phases over the first 0.6 seconds to hide the change in seabed rocks and rust patterns. Still posters use frame 193 to match the first encoded frame.
+
+The camera moves with the train. Both compositions leave water visible to the left of the chat. The bridge, pier foam and seabed pass at the same speed. Surface textures use local coordinates in metres so the grain stays attached to each moving object. The sleeper material uses the object pass index to vary the grain across the 64 sleepers in one loop.
+
+The two gulls glide and flap across the bay, leaving both cameras before the shot repeats. Each wing has a separate wrist that follows the inner wing with a short delay.
+
+The sea combines three directional [finite-depth wave spectra](https://wavespectra.readthedocs.io/en/latest/construction.html). Blender's bundled NumPy transforms them into a moving mesh with extra resolution near the camera. Surface compression and height control whitecaps. The pier wake follows the span length in `scenery.py`. Keep the pier footprint in `tides.py` and `spectrum.py` aligned with the stonework in `bridge.py`.
+
+In daylight, rays bend through the waves and concentrate on a plane 1.5 m below the surface. The sand and stones share this [refracted light pattern](https://developer.nvidia.com/blog/generating-ray-traced-caustic-effects-in-unreal-engine-4-part-2/). At dusk, a gentler wave field reflects the sunset and harbour lights.
+
+At dusk, two spotlights attached to the sprung body illuminate the rails and the beacon peaks twice per loop. To check a change, compare frames 1 and 193 with the same motion blur settings and watch the transition from 192 to 1.
 
 ## Render
 
@@ -29,36 +45,36 @@ frames="$(mktemp -d)"
 for theme in day night; do
   set --
   name=shiomi
-  samples=32
   if [ "$theme" = night ]; then
     set -- --night
     name=shiomi-night
-    samples=24
   fi
   dir="$frames/$theme"
   mkdir -p "$dir/wide" "$dir/tall"
   blender -b --factory-startup --python-exit-code 1 -P art/coast.py -- "$@" \
-    --width 1664 --samples "$samples" --frame 1 --end 192 \
+    --width 1536 --samples 15 --frame 1 --end 210 \
     --save "$dir/wide/Scene.blend" --out "$dir/wide/coast-"
   blender -b --factory-startup --python-exit-code 1 -P art/coast.py -- "$@" \
-    --portrait --width 896 --samples 24 --frame 1 --end 192 \
+    --portrait --width 768 --samples 15 --frame 1 --end 210 \
     --save "$dir/tall/Scene.blend" --out "$dir/tall/coast-"
   sh art/encode.sh "$dir" public both "$theme"
 
   blender -b --factory-startup --python-exit-code 1 -P art/coast.py -- "$@" \
-    --width 2368 --samples 40 --out "$PWD/src/assets/$name.png"
+    --width 2368 --samples 40 --frame 193 --out "$PWD/src/assets/$name.png"
   blender -b --factory-startup --python-exit-code 1 -P art/coast.py -- "$@" \
-    --portrait --width 1248 --samples 32 --out "$PWD/src/assets/$name-tall.png"
+    --portrait --width 1248 --samples 32 --frame 193 --out "$PWD/src/assets/$name-tall.png"
   blender -b --factory-startup --python-exit-code 1 -P art/sky.py -- "$@" \
     --save "$dir/Sky.blend" --out "$PWD/src/assets/sky-$theme.webp"
 done
 ```
 
-The saved projects open in camera view. Each animation writes to `//frames/coast-` relative to its own project. Use `--frame 80` without `--end` and a PNG output path to inspect a single frame. The encoder writes H.264 and AV1 files for each of the four takes. Pass `wide` or `tall` as its third argument to encode one camera.
+The saved projects open in camera view with the initial wave mesh. Use `coast.py` to recalculate waves and refracted light for each frame. Use `--frame 80` without `--end` and a PNG output path to inspect a single frame. The encoder writes H.264 and AV1 at 1536 × 864 for landscape and 768 × 960 for portrait. Pass `wide` or `tall` as its third argument to encode one camera.
+
+The demo loads [shiomi.mp3](../public/shiomi.mp3) only when the viewer enables ambient sound and starts playback. The stereo track mixes separate AI-generated electric tram and harbour recordings from OpenAI Sound. Over 12.8 seconds the wheel rhythm repeats three times, the motor twice and the water once. Keep the audio separate so the water can continue across two video loops.
 
 [Coast.astro](../src/components/Coast.astro) selects the active theme and camera. Astro produces responsive WebP posters from the PNGs. Each poster uses the same camera as its movie. The separate transparent 2400 × 400 sky sits behind the headline. Keep the top of the world shader in sync with `--sky` in [global.css](../src/styles/global.css). The [player styles](../src/styles/demo.css) blend the top of the shot into that sky and soften the landscape outside the interactive frame. The lighthouse, cottages and lighting belong to the moving scene.
 
-The guide cover and mug are independent renders. The cover shows the evening train in profile from across the water. The wider span between the masts clears the car. A rippled reflection of the bridge replaces the close-up shot's painted shadow.
+The guide cover and mug are independent renders. The cover shows the evening train in profile from across the water. The wider span between the masts clears the car. This lower camera uses a stronger reflection to pick up the lit windows and sunset.
 
 ```sh
 blender -b --factory-startup --python-exit-code 1 -P art/harbour.py -- \

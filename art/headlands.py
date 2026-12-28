@@ -6,7 +6,7 @@ from random import Random
 
 import bmesh
 import bpy
-from geometry import add, box, cylinder, group, ink, lathe, material, slab, tube
+from geometry import add, box, cylinder, group, ink, lathe, material, mesh, motion, slab, tube
 
 
 def headlands(rig, sea, portrait, night):
@@ -20,6 +20,10 @@ def headlands(rig, sea, portrait, night):
     steel = material("Painted steel", "345164")
     glass = ink("Glazing", "ffd991" if night else "6790a0")
     light = ink("Lantern", "fff5ae" if night else "ffed9e", 5 if night else 1)
+
+    if night:
+        lamp = light.node_tree.nodes["Emission"].inputs[1]
+        lamp.driver_add("default_value").driver.expression = "1.23+8.2*(.5+.5*cos(4*pi*(frame-1)/192))**13"
 
     def hut(parent, x, y, z, size, turn, roof):
         home = group("Harbour cottage", parent, at=(x, y, z), rot=(0, 0, turn))
@@ -110,3 +114,61 @@ def headlands(rig, sea, portrait, night):
                 t = i / 12
                 wire.append((a + (b - a) * t, -3, h + (k - h) * t - drop - 2.1 * t * (1 - t)))
             tube("Wire", east, steel, wire, 0.041, smooth=False)
+
+
+def gulls(rig, night):
+    """Two banking gulls cross the bay behind the railway. Both clear the frustum before the cut."""
+    white = ink("Gull breast", "a5a5be" if night else "fffdf4")
+    mantle = ink("Mantle", "767994" if night else "d4e2ee")
+    tip = ink("Primaries", "222e4a" if night else "2c4158")
+    beak = ink("Bill", "c08a57" if night else "ff9b44")
+    for i, (depth, altitude) in enumerate([(34, 0.38), (41, 1.48)]):
+        bird = group("Black-tailed gull", rig, rot=(0, 0, 2.57))
+        motion(bird, "location", 0, f"{21 + 7 * i}-{53 + 8 * i}*@")
+        motion(bird, "location", 1, f"{depth}+6*@")
+        motion(bird, "location", 2, f"{altitude}+.84*cos(2*pi*@+{i})+.042*sin(32*pi*@)")
+        motion(bird, "rotation_euler", 0, f".28*sin(4*pi*@+{i})")
+        motion(bird, "rotation_euler", 2, f"2.58+.22*cos(4*pi*@+{i})")
+        lathe(
+            "Body",
+            bird,
+            white,
+            [
+                (-0.32, 0.009),
+                (-0.08, 0.079),
+                (0.097, 0.084),
+                (0.19, 0.043, 0.054, 0.044),
+                (0.25, 0.026, 0.036, 0.05),
+            ],
+            count=12,
+        )
+        lathe("Beak", bird, beak, [(0.234, 0.018), (0.312, 0.005)], (0, 0, 0.046), count=8)
+        slab(
+            "Tail",
+            bird,
+            white,
+            (0, 0, 0),
+            [(-0.33, -0.09), (-0.12, -0.03), (-0.12, 0.03), (-0.33, 0.09)],
+            0.018,
+        )
+        for side in [-1, 1]:
+            arm = group("Wing", bird, (0, side * 0.044, 0.034))
+            phase = f"(32*pi*@+{i * 2})"
+            # Glide between bouts of flapping. The outer wing trails the elbow.
+            envelope = f"(.5+.5*cos(6*pi*@+{i + 1}))**3"
+            motion(arm, "rotation_euler", 0, f"{side}*(.19+.66*{envelope}*sin({phase}))")
+            hand = group("Wrist", arm, (0.066, 0.331 * side, 0))
+            motion(hand, "rotation_euler", 0, f"{side}*(-.31+.48*{envelope}*sin({phase}-.94))")
+
+            def feathers(parent, mat, rows, side=side):
+                v = [
+                    (x, side * y, z)
+                    for y, a, b in rows
+                    for x, z in [(a, 0), (0.38 * a + 0.62 * b, 0.026), (b, 0)]
+                ]
+                faces = [(k, k + 1, k + 4, k + 3) for j in range(len(rows) - 1) for k in (j * 3, j * 3 + 1)]
+                mesh("Flight feathers", parent, mat, v, faces)
+
+            feathers(arm, mantle, [(0, -0.169, 0.093), (0.161, -0.127, 0.131), (0.331, -0.067, 0.15)])
+            feathers(hand, white, [(0, -0.133, 0.084), (0.149, -0.19, -0.016), (0.224, -0.236, -0.105)])
+            feathers(hand, tip, [(0.224, -0.236, -0.105), (0.302, -0.273, -0.208), (0.36, -0.321, -0.317)])

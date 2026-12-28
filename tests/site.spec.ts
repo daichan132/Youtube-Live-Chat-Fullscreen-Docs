@@ -50,6 +50,29 @@ test('language and theme persist and explicit localized links win', async ({ pag
   await expect(page.locator('.theme')).toHaveAttribute('aria-pressed', 'true');
 });
 
+test('ambient sound loads on request and follows the player', async ({ page }) => {
+  const requests: string[] = [];
+  page.on('request', request => {
+    if (request.url().endsWith('/shiomi.mp3')) requests.push(request.url());
+  });
+  await page.goto('ja/');
+  const sound = page.getByRole('button', { name: '環境音' });
+  const audio = page.locator('#ambience');
+  const play = page.locator('#playback');
+  await play.click();
+  await expect(page.locator('#coast')).toHaveClass('ready');
+  expect(requests).toHaveLength(0);
+  await sound.click();
+  await expect.poll(() => audio.evaluate(el => (el as HTMLAudioElement).currentTime)).toBeGreaterThan(0);
+  await play.click();
+  await expect(audio).toHaveJSProperty('paused', true);
+  await play.click();
+  await expect(audio).toHaveJSProperty('paused', false);
+  await sound.click();
+  await expect(audio).toHaveJSProperty('paused', true);
+  await expect(sound).toHaveAttribute('aria-pressed', 'false');
+});
+
 test('the coast follows the theme without preloading another movie or resetting chat', async ({ page }) => {
   const scenery: string[] = [];
   page.on('request', request => {

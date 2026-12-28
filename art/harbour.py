@@ -10,9 +10,11 @@ import bpy
 from mathutils import Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from bridge import viaduct
 from geometry import add, box, cylinder, group, ink, lathe, srgb, tube
 from railcar import motorcar
-from scenery import SEA, horizon, viaduct, water
+from scenery import SEA, horizon, water
+from shiomi import port
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--width", type=int, default=1680)
@@ -83,7 +85,7 @@ for name in ("Vermilion enamel", "Fresh paint"):
 viaduct()
 water()
 bpy.data.objects["Ripple coordinates"].rotation_euler.z = angle
-rig = horizon(cam)
+rig = horizon(clouds=True)
 rig.location.xy = eye[:2]
 rig.rotation_euler.z = angle
 scene.frame_set(32)
@@ -95,10 +97,6 @@ for part in bpy.data.objects["Passing track"].children:
         if part.type == "CURVE":
             part.scale.x *= 1.25
 
-# Let the water reflect the underside of the bridge in this low shot.
-for item in [bpy.data.objects["Deck shadow"], bpy.data.objects["Reflected edge"]]:
-    item.hide_render = True
-
 # Separate the sails, the setting sun and the train in the wider shot.
 for child in rig.children:
     if child.name.startswith("Headland"):
@@ -106,7 +104,7 @@ for child in rig.children:
             x, d, z = vertex.co
             if z > SEA and x < 0:
                 vertex.co.z = SEA + (z - SEA) * max(0.36, 1 + 2.8 * x / d)
-    elif child.name.startswith(("Summer cloud", "Wind shear", "Lower shadow")):
+    elif child.name.startswith(("Cloud bank", "Wind shear")):
         centre = sum(v.co.x for v in child.data.vertices) / len(child.data.vertices)
         if 24 < centre < 132:
             child.location.x += 30
@@ -114,14 +112,17 @@ for child in rig.children:
         elif centre < -68:
             child.scale.z = 1.34
     elif child.name.startswith("Sailing boat"):
-        if child.location.y == 82:
-            child.location.x += 9.94
-            child.scale *= 0.79
-        elif child.location.y == 125:
+        if child.location.y == 103:
+            child.location.x += 4
+        else:
             child.location.x -= 11
-            child.scale *= 0.74
-        elif child.location.y == 149:
-            child.location.x -= 24
+
+town, launch = port(rig, SEA, False, True)
+town.location.x = -57
+town.scale *= 0.83
+launch.location.x = 4
+launch.scale *= 0.82
+
 for name, tone in [
     ("8cc3d1", "dc8794"),
     ("569fbf", "b36f88"),
@@ -130,9 +131,6 @@ for name, tone in [
     ("High cloud", "fff2c2"),
     ("Cloud base", "ffb98b"),
     ("Thin cloud", "ffe1b2"),
-    ("Deck shadow", "352d4e"),
-    ("Foam", "bf7492"),
-    ("Reflections", "462f4a"),
     ("Mist blue", "9d7a85"),
     ("Salt white", "fff4c7"),
     ("Tiles", "804559"),
@@ -143,13 +141,12 @@ waves = bpy.data.materials["Lapiz to turquoise"].node_tree
 sea = waves.nodes["Color Ramp"].color_ramp.elements
 for point, color in zip(sea, ["182c46", "433861", "995174", "f4956b", "f8bd83"]):
     point.color = srgb(color)
-waves.nodes["Emission"].inputs[0].links[0].from_node.inputs[2].default_value = srgb("ffdfb0")
+waves.nodes["Shallows"].inputs[2].default_value = srgb("512d44")
+waves.nodes["Foam"].inputs[2].default_value = srgb("bf7492")
+waves.nodes["Sun glitter"].inputs[2].default_value = srgb("e8a265")
 
 # Rippled reflection of the lighted saloon and trestles.
-ripple = waves.nodes.new("ShaderNodeBump")
-ripple.inputs["Strength"].default_value = 0.47
-ripple.inputs["Distance"].default_value = 0.054
-waves.links.new(waves.nodes["Noise Texture"].outputs["Fac"], ripple.inputs["Height"])
+ripple = waves.nodes["Wave slopes"]
 mirror = waves.nodes.new("ShaderNodeBsdfAnisotropic")
 mirror.inputs["Roughness"].default_value = 0.053
 waves.links.new(ripple.outputs["Normal"], mirror.inputs["Normal"])

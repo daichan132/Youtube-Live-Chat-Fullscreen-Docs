@@ -1,7 +1,7 @@
 ---
 import Coast from './Coast.astro';
-import { ArrowDown, EllipsisVertical, Maximize, Minimize, Pause, Pin, Play, RotateCcw, SendHorizontal, FaceSlightlySmiling, X } from '@lucide/astro';
-import type { Copy, Locale } from '../i18n';
+import { ArrowDown, EllipsisVertical, Maximize, Minimize, Pause, Pin, Play, RotateCcw, SendHorizontal, FaceSlightlySmiling, Volume2, VolumeX, X } from '@lucide/astro';
+import { base, type Copy, type Locale } from '../i18n';
 import '../styles/demo.css';
 import chatStyles from '../styles/chat.css?inline';
 
@@ -22,16 +22,16 @@ function flatten(messages: Record<string, unknown>, prefix = ''): Record<string,
 const messages = flatten(translations[`../../.extension/shared/i18n/assets/${locale.code}.json`]);
 const bundle = JSON.stringify({ code: locale.code, direction: locale.dir, messages }).replaceAll('<', '\\u003c');
 const cast = [
-  ['Kai', '#36688b', 'Love this light', '晴れてよかった'],
-  ['Lin', '#7c5368', 'Where are you?', 'どこから見てる？'],
-  ['Ken', '#ab5220', 'There it is!', '来た来た！'],
+  ['Kai', '#36688b', 'Is this the Shiomi line?', 'これ汐見行き？'],
+  ['Lin', '#7c5368', 'Yep, car 27!', 'そう、27号車！'],
+  ['Ken', '#ab5220', 'Here comes the bridge', '橋だ！'],
   ['ゆず', '#6255c3', '海が見えた！', '海が見えた！'],
   ['Sora', '#146453', 'What a view', 'この景色、好き'],
   ['Mia', '#ac408d', 'Window seat please!', '窓側に座りたい'],
   ['小安', '#00787a', '好漂亮的海', '海がきれい'],
-  ['Nao', '#3262ad', 'Love that train', 'なつかしい車両'],
-  ['Leo', '#ad423b', 'Next stop?', '次はどこ？'],
-  ['Hana', '#436d35', 'Wish I was there', 'ずっと見てられる'],
+  ['Nao', '#3262ad', 'I took this train to school', 'これで通学してた'],
+  ['Leo', '#ad423b', 'Every day? Lucky you', '毎日これ見てたの？'],
+  ['Hana', '#436d35', 'I’d miss my stop', '降りるの忘れそう'],
 ];
 const ja = locale.code === 'ja';
 const highlights = [
@@ -124,6 +124,10 @@ const highlights = [
       <button id="playback" data-pause={ui.pause} data-play={ui.play} aria-label={ui.play} title={ui.play}>
         <Play size={21} fill="currentColor" /><Pause size={21} fill="currentColor" />
       </button>
+      <button id="sound" aria-label={ui.ambient} title={ui.ambient} aria-pressed="false">
+        <VolumeX size={21} /><Volume2 size={21} />
+      </button>
+      <audio id="ambience" loop preload="none" data-src={base + 'shiomi.mp3'}></audio>
       <span class="live" lang="en"><i></i>LIVE</span>
       <span class="demo-label" dir={locale.dir}>{ui.demo}</span>
       <div id="toggle-chat">
