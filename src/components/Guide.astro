@@ -1,7 +1,8 @@
 ---
 import { Image } from 'astro:assets';
 import { ArrowRight, Play } from '@lucide/astro';
-import { guideMedia, type Locale, type Copy } from '../i18n';
+import type { Locale, Copy } from '../i18n';
+import { clock, guides } from '../lib/guides';
 import GuideVideo from './GuideVideo.astro';
 import harbour from '../assets/harbour.png';
 import chatSwitch from '../assets/switch.png';
@@ -10,41 +11,59 @@ import colour from '../assets/colour.png';
 
 interface Props { locale: Locale; t: Copy }
 const { locale, t } = Astro.props;
-const shots = [chatSwitch, move, colour];
-const { movie } = guideMedia(locale.guideCode);
-const duration = '0:25';
+const { media: { movie }, chapters, duration } = guides.find(guide => guide.locale.code === locale.guideCode)!;
+const shots = [
+  { image: chatSwitch, name: 'switch', start: chapters[0].start },
+  { image: move, name: 'move', start: chapters[1].start },
+  { image: colour, name: 'colour', start: chapters[3].start },
+];
 ---
 <section id="features" class="guide wrap" aria-labelledby="guide-heading">
   <div class="heading">
-    <h2 id="guide-heading">{t.featuresTitle}</h2>
-    <div class="links">
-      <a class="watch" href={movie} aria-haspopup="dialog">
-        <Play size={15} fill="currentColor" />{t.ui.watch} <span dir="ltr">{duration}</span>
-      </a>
-      <a class="more" href={locale.guide} hreflang={locale.guideCode.replace('_', '-')}>
-        {t.guide}<ArrowRight size={17} />
-      </a>
-    </div>
+    <h2 id="guide-heading">
+      {t.featuresTitle}
+      <svg aria-hidden="true" viewBox="0 0 32 32" fill="currentColor">
+        <path d="M6 14C4 12 5 3 7 1c3-2 3 3 2 7l-1 5q-1 2-2 1m6 5c-2-2 9-15 12-15 4 0 1 5-2 7l-8 8q-1 1-2 0m5 6c0-2 8-5 13-5 3 0 2 3-1 4-5 1-12 4-12 1" />
+      </svg>
+    </h2>
+    <a class="more" href={locale.guide} hreflang={locale.guideCode.replace('_', '-')}>
+      {t.guide}<ArrowRight size={17} />
+    </a>
   </div>
-  <ol role="list">
-    {t.features.map(({ title, desc }, index) => (
-      <li>
-        <div class="scene" aria-hidden="true">
-          <Image class="bay" src={harbour} widths={[1080, 1728, 2592]}
-            sizes="(max-width: 550px) 280vw, (max-width: 790px) 125vw, (max-width: 1340px) 90vw, 1440px"
-            alt="" quality={88} loading="lazy" />
-          <Image class="control" src={shots[index]} alt="" quality={96} loading="lazy" />
-          <svg class="pointer" viewBox="0 0 26 32" fill="white" stroke="#13151e" stroke-width="2.2" stroke-linejoin="round">
+  <div class="route">
+    <a class="watch" href={movie} aria-haspopup="dialog">
+      <Image class="bay" src={harbour} widths={[480, 800, 1200, 1680]}
+        sizes="(max-width: 870px) min(92vw, 600px), (max-width: 1550px) 46vw, 760px"
+        alt="" quality={87} loading="lazy" />
+      <span class="watch-label" dir="ltr">
+        <span class="play"><Play size={21} fill="currentColor" /></span>
+        <span dir={locale.dir}>{t.ui.watch}</span> <span class="duration" dir="ltr">{clock(duration)}</span>
+      </span>
+      {shots.map(({ image, name }) => (
+        <span class:list={['detail', name]} aria-hidden="true">
+          <Image class="control" src={image} alt="" quality={96} loading="lazy" />
+          <svg class="pointer" viewBox="0 0 26 32" fill="white" stroke="#13151e" stroke-width="2.1" stroke-linejoin="round">
             <path d="M3 2 22 18H13.8L19 28L13.1 30.8L8.1 20.5L2 26Z" />
           </svg>
-        </div>
-        <div class="caption">
-          <h3><span aria-hidden="true" dir="ltr">0{index + 1}</span>{title}</h3>
-          <p>{desc}</p>
-        </div>
-      </li>
-    ))}
-  </ol>
+        </span>
+      ))}
+    </a>
+    <ol role="list">
+      {shots.map(({ name, start }, index) => (
+        <li>
+          <h3>
+            <a class="jump" data-preview={name} href={movie + '#t=' + start} aria-haspopup="dialog">
+              <span class="stop">{index + 1}</span>
+              {t.features[index].title}
+              <span class="time" dir="ltr"><Play size={12} fill="currentColor" />{clock(start)}</span>
+              <span class="action">{t.ui.watch}</span>
+            </a>
+          </h3>
+          <p>{t.features[index].desc}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
   <dialog aria-labelledby="film-heading">
     <GuideVideo locale={locale} t={t} modal />
   </dialog>
@@ -54,69 +73,210 @@ const duration = '0:25';
   const dialog = document.querySelector<HTMLDialogElement>('.guide dialog')!;
   const watch = document.querySelector<HTMLAnchorElement>('.guide .watch')!;
   const video = dialog.querySelector('video')!;
+  let opener = watch;
 
-  watch.addEventListener('click', event => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !dialog.showModal) return;
-    event.preventDefault();
-    dialog.showModal();
-    if (!video.hasAttribute('src')) {
-      video.src = watch.href;
-      video.textTracks[0].mode = 'hidden';
-    }
-    video.focus({ preventScroll: true });
-    video.play().catch(() => { /* Native controls remain available. */ });
-  });
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('.guide a[aria-haspopup="dialog"]')) {
+    link.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !dialog.showModal) return;
+      event.preventDefault();
+      opener = link;
+      dialog.showModal();
+      if (!video.hasAttribute('src')) {
+        video.src = watch.href;
+        video.textTracks[0].mode = 'hidden';
+      }
+      // Keep the same recording loaded. The media fragment also works without JavaScript.
+      video.currentTime = Number(link.hash.replace('#t=', ''));
+      video.focus({ preventScroll: true });
+      video.play().catch(() => { /* Native controls remain available. */ });
+    });
+  }
   dialog.addEventListener('click', event => {
     if (event.target === dialog) dialog.close();
   });
   dialog.addEventListener('close', () => {
     video.pause();
     video.currentTime = 0;
-    watch.focus({ preventScroll: true });
+    opener.focus({ preventScroll: true });
   });
 </script>
 
 <style>
-  .guide { padding-block: clamp(54px, 6vw, 96px) clamp(70px, 7vw, 112px); }
-  .heading, .links, a, h3 { display: flex; align-items: center; }
-  .heading { flex-wrap: wrap; justify-content: space-between; gap: 10px 16px; margin-bottom: clamp(23px, 2.6vw, 38px); }
-  h2 { font-size: clamp(32px, 3.1vw, 46px); line-height: 1.2; letter-spacing: -.05em; font-weight: 750; }
-  .links { gap: clamp(18px, 2.2vw, 36px); font-size: 15px; flex-wrap: wrap; }
-  a { gap: 7px; min-height: 44px; font-weight: 620; }
-  a:hover { color: var(--accent-link); }
-  .watch span { color: var(--copy); font-size: .87em; font-variant-numeric: tabular-nums; font-weight: 500; }
-  .more { gap: 4px; }
-  .more:dir(rtl) :global(svg) { transform: scaleX(-1); }
-  .links :global(svg) { flex-shrink: 0; }
-  ol { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-  .scene { position: relative; isolation: isolate; aspect-ratio: 2; overflow: hidden; background: var(--surface-tint); }
-  li:first-child .scene { border-start-start-radius: 16px; border-end-start-radius: 16px; }
-  li:last-child .scene { border-start-end-radius: 16px; border-end-end-radius: 16px; }
-  .scene > * { position: absolute; }
-  .bay { inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  li:first-child .bay { object-position: left; }
-  li:last-child .bay { object-position: right; }
-  .guide:dir(rtl) .bay { transform: scaleX(-1); }
-  .control { height: auto; }
-  .pointer { width: 9.2%; height: auto; filter: drop-shadow(0 2px 2px #0005); }
-  li:first-child .scene::after {
+  .guide {
+    --stop-size: clamp(29px, 2.65vw, 36px);
+    --route-gap: clamp(13px, 1.35vw, 22px);
+    padding-block: clamp(56px, 6.6vw, 100px) clamp(66px, 7vw, 108px);
+  }
+  .heading, .more, .watch-label, .jump, .time { display: flex; align-items: center; }
+  .heading {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px 20px;
+    margin-bottom: clamp(24px, 2.4vw, 38px);
+  }
+  h2 {
+    position: relative;
+    margin-inline-end: .84em;
+    font-size: clamp(32px, 3.1vw, 46px);
+    line-height: 1.2;
+    letter-spacing: -.05em;
+    font-weight: 750;
+  }
+  h2 svg { position: absolute; width: .74em; top: -.26em; inset-inline-end: -.77em; color: var(--accent); }
+  h2:dir(rtl) svg { scale: -1 1; }
+  .more { gap: 6px; min-height: 44px; font-size: 15px; font-weight: 640; }
+  .more :global(svg) { flex: none; transition: transform .2s; }
+  .more:hover { color: var(--accent-link); }
+  .more:hover :global(svg) { transform: translateX(3px); }
+  .more:dir(rtl) :global(svg) { scale: -1 1; }
+  .route {
+    display: grid;
+    grid-template-columns: minmax(0, 1.14fr) minmax(0, 1fr);
+    gap: clamp(34px, 4.45vw, 76px);
+    align-items: center;
+  }
+  .watch {
+    position: relative;
+    display: block;
+    aspect-ratio: 5 / 3;
+    isolation: isolate;
+    border-radius: clamp(16px, 1.65vw, 24px);
+    overflow: hidden;
+    background: #463756;
+    color: white;
+  }
+  .bay, .watch::after {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .watch::after {
+    content: '';
+    background: linear-gradient(transparent 59%, #10112017 66%, #090e22ab 87%, #080e21d4);
+  }
+  .watch-label {
+    position: absolute;
+    left: 5%;
+    right: 40%;
+    bottom: 7%;
+    gap: clamp(9px, 1vw, 19px);
+    font-size: clamp(16px, 1.4vw, 21px);
+    font-weight: 700;
+    letter-spacing: -.013em;
+    text-shadow: 0 1px 4px #090e2277;
+  }
+  .play, .stop { display: grid; place-items: center; flex: none; border-radius: 50%; }
+  .play {
+    color: #dd2634;
+    background: #fff;
+    width: clamp(44px, 4vw, 60px);
+    aspect-ratio: 1;
+    padding-left: 2px;
+    transition: transform .22s, background .2s, color .2s;
+  }
+  .watch:is(:hover, :focus-visible) .play { color: #fff; background: #e32537; transform: scale(1.08); }
+  .duration, .time { font-variant-numeric: tabular-nums; letter-spacing: .01em; }
+  .duration { flex: none; font-size: .88em; font-weight: 550; color: #f7f7fa; }
+  /* The enlarged controls come from the demo. Preview the chapter on focus
+     without downloading or seeking the recording until the viewer activates it. */
+  .route:has([data-preview=move]:hover),
+  .route:not(:has(.jump:hover)):has([data-preview=move]:focus-visible) {
+    --show-switch: 0;
+    --show-move: 1;
+  }
+  .route:has([data-preview=colour]:hover),
+  .route:not(:has(.jump:hover)):has([data-preview=colour]:focus-visible) {
+    --show-switch: 0;
+    --show-colour: 1;
+  }
+  .detail {
+    pointer-events: none;
+    position: absolute;
+    opacity: var(--shown);
+    translate: 0 calc((1 - var(--shown)) * 6px);
+    transition: opacity .18s ease-out, translate .24s ease-out;
+  }
+  .control { width: 100%; height: auto; }
+  .pointer {
+    position: absolute;
+    width: clamp(19px, 2.1vw, 34px);
+    height: auto;
+    filter: drop-shadow(0 2px 2px #0005);
+    transition: transform .28s;
+  }
+  .switch { --shown: var(--show-switch, 1); width: 24.5%; right: 1%; bottom: 5%; }
+  .switch .pointer { top: 56%; left: 37%; }
+  .move { --shown: var(--show-move, 0); width: 31%; right: 6%; bottom: 16%; }
+  .move .pointer { top: 54%; left: 51%; }
+  .colour { --shown: var(--show-colour, 0); width: 25%; right: 9%; bottom: 16%; }
+  .colour img { border-radius: 6.3% / 7%; }
+  .colour .pointer { top: 88%; left: 79%; }
+  .move, .colour { filter: drop-shadow(0 6px 12px #1712264d); }
+  .route:has(.jump:is(:hover, :focus-visible)) .pointer { transform: translate(-9%, -11%); }
+  ol { list-style: none; padding: 0; margin: 0; }
+  li {
+    position: relative;
+    padding-inline-start: calc(var(--stop-size) + var(--route-gap));
+  }
+  li:not(:last-child) { padding-bottom: clamp(21px, 2.35vw, 40px); }
+  li:not(:last-child)::before {
     content: '';
     position: absolute;
-    inset: 28% 0 0;
-    background: linear-gradient(transparent, #09192bc9);
+    inset-block: calc(var(--stop-size) / 2) calc(var(--stop-size) / -2);
+    inset-inline-start: calc(var(--stop-size) / 2 - 1.5px);
+    width: 3px;
+    background: var(--accent);
+    pointer-events: none;
   }
-  li:first-child .control { bottom: -2%; width: 103%; left: 0; z-index: 1; }
-  li:first-child .pointer { top: 69%; left: 64.5%; z-index: 1; }
-  li:nth-child(2) .control { width: 58%; inset-inline-start: 16%; top: 30%; filter: drop-shadow(0 5px 8px #17122642); }
-  li:nth-child(2) .pointer { top: 51%; inset-inline-start: 46.8%; }
-  li:last-child .control { width: 42%; inset-inline-start: 22%; bottom: 16%; border-radius: 6.3% / 7%; box-shadow: 0 5px 14px #17122642; }
-  li:last-child .pointer { top: 76%; left: 55%; }
-  .guide:dir(rtl) li:last-child .pointer { left: 69%; }
-  .guide:dir(rtl) li:nth-child(2) .pointer { right: 34%; }
-  .caption { padding-inline-end: clamp(10px, 1.8vw, 30px); margin-top: clamp(16px, 1.65vw, 26px); }
-  h3 { gap: 12px; line-height: 1.45; font-size: clamp(18px, 1.55vw, 24px); font-weight: 710; letter-spacing: -.03em; text-wrap: balance; }
-  h3 span { font-size: .84em; color: var(--accent-link); letter-spacing: -.015em; font-weight: 720; }
-  p { margin-top: 9px; font-size: clamp(15px, 1.16vw, 17px); line-height: 1.7; color: var(--copy); text-wrap: pretty; }
+  h3 {
+    line-height: 1.38;
+    font-size: clamp(18px, 1.64vw, 24px);
+    font-weight: 720;
+    letter-spacing: -.027em;
+    text-wrap: balance;
+  }
+  .jump { min-height: var(--stop-size); gap: 8px; justify-content: space-between; }
+  .jump::after {
+    content: '';
+    position: absolute;
+    inset: -6px 0 clamp(10px, 1.3vw, 22px);
+    border-radius: 8px;
+  }
+  li:last-child .jump::after { bottom: -6px; }
+  .action {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .stop {
+    position: absolute;
+    inset-inline-start: 0;
+    top: 0;
+    width: var(--stop-size);
+    height: var(--stop-size);
+    background: var(--surface);
+    border: 2.5px solid var(--accent);
+    font-size: 16px;
+    font-weight: 750;
+    letter-spacing: 0;
+    transition: background .18s, color .18s;
+  }
+  .time { gap: 5px; font-size: 14px; font-weight: 650; flex: none; color: var(--accent-link); }
+  .jump:is(:hover, :focus-visible) { color: var(--accent-link); }
+  .jump:is(:hover, :focus-visible) .stop { background: var(--accent-link); border-color: var(--accent-link); color: var(--surface); }
+  p {
+    margin-top: 6px;
+    font-size: clamp(15px, 1.16vw, 17px);
+    line-height: 1.68;
+    color: var(--copy);
+    text-wrap: pretty;
+  }
   dialog {
     container-type: inline-size;
     width: min(93vw, (100dvh - 184px) * 16 / 9, 1120px);
@@ -132,22 +292,41 @@ const duration = '0:25';
   @media (max-height: 640px) {
     dialog { width: min(95vw, (100dvh - 140px) * 16 / 9); }
   }
-  @media (max-width: 790px) {
-    .guide { padding-block: 42px 55px; }
-    .heading { margin-bottom: 20px; }
-    .links { gap: 16px; font-size: 14px; }
-    ol { grid-template-columns: 1fr; gap: 25px; }
-    li { display: grid; grid-template-columns: minmax(0, 42fr) minmax(0, 58fr); align-items: center; gap: 22px; }
-    li:nth-child(n) .scene { border-radius: 12px; }
-    .caption { padding: 0; margin: 0; }
-    h3 { font-size: 19px; gap: 10px; }
-    p { margin-top: 6px; }
+  @media (min-width: 871px) and (max-width: 1150px) {
+    .route { grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr); gap: 3.4vw; }
+    .guide { --route-gap: 12px; }
+    p { font-size: 14px; }
   }
-  @media (max-width: 550px) {
-    .heading { gap: 5px 12px; }
+  @media (max-width: 1000px) {
+    .route { grid-template-columns: minmax(0, .94fr) minmax(0, 1fr); gap: 28px; }
+    .watch-label { font-size: 15px; }
+    .play { width: 40px; }
+    .play :global(svg) { width: 18px; }
+    .guide { --route-gap: 10px; }
+  }
+  @media (max-width: 870px) {
+    .guide { padding-block: 40px 54px; max-width: 600px; --route-gap: 14px; }
+    .heading { margin-bottom: 18px; }
     h2 { font-size: 28px; }
-    li { display: block; }
-    .caption { margin-top: 12px; }
-    ol { gap: 32px; }
+    .more { font-size: 14px; }
+    .route { grid-template-columns: minmax(0, 1fr); }
+    .time { font-size: 13px; }
+    h3 { font-size: 18px; }
+    p { margin-top: 5px; font-size: 15px; }
+  }
+  @media (max-width: 480px) {
+    .guide { --stop-size: 26px; --route-gap: 11px; }
+    .stop { font-size: 14px; }
+    .play { width: 36px; }
+    .watch-label { gap: 8px; font-size: 14px; }
+    .time { gap: 3px; }
+    .watch { border-radius: 14px; }
+    h3 { font-size: clamp(16px, 4.45vw, 18px); }
+  }
+  @media (max-width: 360px) {
+    .jump { flex-wrap: wrap; gap: 3px 7px; }
+    .watch-label { right: 38%; font-size: 13px; gap: 4px; text-wrap: balance; }
+    .play { width: 33px; }
+    .move { right: 5%; width: 29%; }
   }
 </style>

@@ -217,11 +217,33 @@ test('turning off Show When Idle hides the whole chat and restores normal contro
   await settled(frame, false);
 });
 
+test('the initial chat fills the space below the header with whole messages', async ({ page }) => {
+  const frame = chat(page);
+  for (const [width, height, rows] of [[1221, 955, 7], [942, 955, 6], [390, 844, 3]]) {
+    await page.setViewportSize({ width, height });
+    await page.reload();
+    const list = frame.locator('#item-scroller');
+    await list.waitFor();
+    await expect(frame.locator('#ticker')).toBeHidden();
+    await expect.poll(() => list.evaluate(el => {
+      const box = el.getBoundingClientRect();
+      const avatars = [...el.querySelectorAll('.avatar')]
+        .filter(a => getComputedStyle(a.parentElement!).opacity !== '0')
+        .map(a => a.getBoundingClientRect())
+        .filter(rect => rect.top >= box.top && rect.bottom <= box.bottom);
+      return { rows: avatars.length, topGap: Math.round(avatars[0]?.top - box.top) };
+    })).toEqual({ rows, topGap: 6 });
+  }
+});
+
 test('the Super Chat bar and pinned-message settings affect their respective replay events', async ({ page }) => {
+  await page.setViewportSize({ width: 1221, height: 955 });
   await page.clock.install();
   await page.reload();
   const frame = chat(page);
-  await frame.locator('#item-scroller').waitFor();
+  const list = frame.locator('#item-scroller');
+  const listHeight = () => list.evaluate(el => el.clientHeight);
+  const fullHeight = await listHeight();
   const playback = page.locator('#playback');
   const advance = async (messages: number) => {
     await playback.click();
@@ -229,8 +251,18 @@ test('the Super Chat bar and pinned-message settings affect their respective rep
     await playback.click();
   };
   const tip = frame.getByRole('button', { name: 'Lin · ¥500' });
+  const secondTip = frame.getByRole('button', { name: 'Kai · ¥1,000' });
+  const paid = list.locator('yt-live-chat-paid-message-renderer');
   const pin = frame.locator('yt-live-chat-banner-renderer');
-  await advance(6);
+  await advance(5);
+  await expect(paid).toHaveCount(0);
+  await expect(frame.locator('#ticker')).toBeHidden();
+  await expect.poll(listHeight).toBe(fullHeight);
+  await advance(1);
+  await expect(paid).toHaveCount(1);
+  await expect(paid.first()).toContainText('Lin · ¥500');
+  await expect(secondTip).toBeHidden();
+  await expect.poll(listHeight).toBe(fullHeight - 38);
   await tip.click();
   await expect(frame.locator('#highlight-text-0')).toContainText('海側の席に座りたい');
   await tip.press('Escape');
@@ -239,11 +271,23 @@ test('the Super Chat bar and pinned-message settings affect their respective rep
   const showTips = page.getByRole('switch', { name: 'スーパーチャットバーを表示' });
   await showTips.uncheck();
   await expect(tip).toBeHidden();
+  await expect(paid.first()).toBeVisible();
+  await expect.poll(listHeight).toBe(fullHeight);
   await showTips.check();
   await expect(tip).toBeVisible();
+  await expect.poll(listHeight).toBe(fullHeight - 38);
   await closeSettings(page);
-  await advance(6);
+  await advance(3);
+  await expect(paid).toHaveCount(2);
+  await expect(paid.last()).toContainText('Kai · ¥1,000');
+  await expect(secondTip).toBeVisible();
+  await expect.poll(listHeight).toBe(fullHeight - 38);
+  await advance(2);
   await expect(tip).toBeHidden();
+  await expect(secondTip).toBeHidden();
+  await expect(pin).toBeHidden();
+  await expect.poll(listHeight).toBe(fullHeight);
+  await advance(1);
   await expect(pin).toBeVisible();
   await settings(page);
   const showPins = page.getByRole('switch', { name: 'アンケートと固定コメントを表示' });

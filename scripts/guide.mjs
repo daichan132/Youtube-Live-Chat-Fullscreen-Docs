@@ -29,9 +29,9 @@ try {
   await page.locator('#player').evaluate(el => el.scrollIntoView({ block: 'center' }));
   await page.locator('#toggle-chat button').hover();
   const player = await page.locator('#player').boundingBox();
-  await capture('switch', '#toggle-chat, #expand, .progress', {
-    x: Math.round(player.x + player.width) - 220, y: Math.round(player.y + player.height) - 70,
-    width: 220, height: 70,
+  await capture('switch', '#toggle-chat, #expand', {
+    x: Math.round(player.x + player.width) - 128, y: Math.round(player.y + player.height) - 70,
+    width: 128, height: 70,
   });
   await page.locator('#chat').hover();
   await page.locator('[data-ylc-drag-handle]').hover();

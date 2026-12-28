@@ -26,6 +26,7 @@ const media = guideMedia(locale.guideCode);
 
 <script>
   const video = document.querySelector<HTMLVideoElement>('#guide-video')!;
+  const dialog = video.closest('dialog');
   const captions = video.querySelector('track')!;
   const { track } = captions;
   const instruction = document.querySelector<HTMLElement>('.instruction')!;
@@ -45,6 +46,11 @@ const media = guideMedia(locale.guideCode);
   // Show the cues above the picture so they never cover a recorded control.
   // Native fullscreen and picture-in-picture only include the video itself.
   function updateInstruction() {
+    // Rewinding a closed dialog must not leave the first caption on the next chapter.
+    if (dialog && !dialog.open) {
+      instruction.textContent = '';
+      return;
+    }
     // A cold seek can report the first cue before the requested frame is ready.
     if (video.seeking) return;
     const inline = track.mode === 'hidden' && captions.readyState !== captions.ERROR;
@@ -64,6 +70,7 @@ const media = guideMedia(locale.guideCode);
       activeChapter = chapter;
     }
   }
+  dialog?.addEventListener('close', updateInstruction);
   track.addEventListener('cuechange', updateInstruction);
   captions.addEventListener('load', updateInstruction);
   captions.addEventListener('error', updateInstruction);

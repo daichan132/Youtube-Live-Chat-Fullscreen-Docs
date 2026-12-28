@@ -1,6 +1,15 @@
+/* Only the landscape extends past the controls. Keep the demo's coordinates
+   and its 16:9 camera frame independent of the width of the page margins. */
+main { overflow-x: clip; }
 .demo {
   position: relative;
+  max-width: max(var(--measure), 80vw);
   scroll-margin-top: 34px;
+}
+/* Leave space for the note underneath on taller desktop windows. On short,
+   wide screens keep the train and the draggable panel at their usual scale. */
+@media (min-width: 801px) and (max-aspect-ratio: 10/7) {
+  .demo { max-width: clamp(75vw, 120svh - 174px, var(--measure)); }
 }
 .demo-meta {
   display: flex;
@@ -29,42 +38,51 @@
   display: flex;
   align-items: center;
   bottom: calc(100% + 6px);
-  right: 4%;
-  max-width: min(225px, 46% - 235px);
-  gap: 7px;
-  height: 49px;
+  right: 6%;
+  max-width: 46%;
+  gap: 5px;
+  height: 26px;
   color: var(--ink);
   direction: ltr;
-  font: 600 15px/1.24 system-ui, sans-serif;
+  font: 600 14px/1.24 system-ui, sans-serif;
   pointer-events: none;
   transition: opacity .25s;
 }
 .hint span {
   text-align: end;
   text-wrap: balance;
-  margin-top: -12px;
-  transform: rotate(-6deg);
+  transform: rotate(-2deg);
 }
-.hint svg { width: 51px; transform: rotate(-7deg); flex: none; }
+.hint svg { width: 31px; transform: rotate(-7deg); flex: none; }
 :lang(en) .hint { font: 575 24px/1 Caveat, sans-serif; }
 :lang(ja) .hint {
   font: 400 20px/1 Yomogi, 'Hiragino Maru Gothic ProN', sans-serif;
   -webkit-text-stroke: .4px;
 }
-:lang(ja) .hint, :lang(en) .hint { right: clamp(4%, 31% - 241px, 11%); max-width: 232px; }
+:is(:lang(ja), :lang(en)) .hint {
+  right: clamp(12px, 50% - 445px, 11%);
+  max-width: 232px;
+  gap: 7px;
+  height: 49px;
+}
+:is(:lang(ja), :lang(en)) .hint span { margin-top: -12px; transform: rotate(-6deg); }
+:is(:lang(ja), :lang(en)) .hint svg { width: 51px; }
 .demo.moved .hint, .demo:has([data-off]) .hint { opacity: 0; }
 .player {
   --focus: #ffe076;
+  --corner: clamp(14px, 2vw, 24px);
+  --bar-height: 56px;
+  --bar-inset: 16px;
+  --bar-bottom: 7px;
   color: white;
   position: relative;
+  display: grid;
+  align-items: end;
+  grid-template-columns: minmax(0, 1fr);
   isolation: isolate;
   width: 100%;
   aspect-ratio: 16 / 9;
   min-height: 390px;
-  border-radius: 22px;
-  overflow: hidden;
-  background: #77cdfb;
-  box-shadow: 0 18px 46px -25px #17273d4f, 0 3px 10px -6px #17273d28;
   container: player / size;
   -webkit-user-select: none;
   user-select: none;
@@ -75,30 +93,76 @@
   min-height: 0;
   max-height: none;
   aspect-ratio: auto;
-  border-radius: 0;
+  overflow: hidden;
   background: #111;
 }
 .player.expanded { position: fixed; inset: 0; z-index: 20; }
 body:has(.expanded) { overflow: hidden; }
-.stage-art, .stage-art img, .stage-art video, .player::after {
+.stage-art, .stage-art img, .stage-art video {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 27%;
+  object-position: center 39%;
   pointer-events: none;
+}
+.player:not(:fullscreen, .expanded) .stage-art,
+.player:not(:fullscreen, .expanded)::before {
+  inset-inline: calc(50% - 50vw - 1px);
+  width: auto;
+}
+.player:not(:fullscreen, .expanded)::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  background: linear-gradient(var(--sky) 14%, var(--surface) 96%);
+  pointer-events: none;
+}
+/* A single movie runs through the frame. Dissolve the sky into the heading
+   and wash the two margins into the page, leaving the player at full contrast. */
+.player:not(:fullscreen, .expanded) .stage-art {
+  overflow: clip;
+  mask-image: linear-gradient(transparent, #0002 1.5%, #000d 8%, #000 12%);
+}
+.player:not(:fullscreen, .expanded) .stage-edges {
+  position: absolute;
+  inset: 0;
+  mask-image: linear-gradient(#0002, #0003 40%, #0006 65%, #000 99%);
+}
+.player:not(:fullscreen, .expanded) .stage-edges::after {
+  content: '';
+  position: absolute;
+  inset: 0 calc(50% - 50cqw);
+  border-radius: var(--corner);
+  box-shadow: 0 0 0 calc(50vw - 50cqw + var(--corner)) var(--surface);
 }
 .player:is(:fullscreen, .expanded) .stage-art :is(img, video) {
   object-fit: contain;
   object-position: center;
 }
 .stage-art video:not(.ready) { visibility: hidden; }
+/* Keep the lighthouse clear of the left edge on narrower desktop layouts. */
+@media (min-width: 801px) {
+  .player:not(:fullscreen, .expanded) .stage-art :is(img, video) {
+    --overhang: clamp(0px, 50cqw - 42.5vw, 2.8vw);
+    width: calc(100% + 2 * var(--overhang));
+    inset-inline: calc(-1 * var(--overhang));
+  }
+}
 .player::after {
   content: '';
-  background: linear-gradient(transparent 0%, rgb(3 11 24 / 0.05) 42%, rgb(3 10 22 / 0.76));
-  height: 146px;
-  inset: auto 0 0;
+  position: absolute;
+  pointer-events: none;
+  inset: 0;
+  background: linear-gradient(transparent, rgb(3 11 24 / 0.05) 42%, rgb(3 10 22 / 0.79)) bottom / 100% 146px no-repeat;
+}
+.player:not(:fullscreen, .expanded)::after {
+  border-radius: var(--corner);
+  box-shadow: inset 0 0 0 1.5px #ffffffb0, 0 14px 28px -9px #0b2d4e40, 0 2px 4px #10395617;
+}
+:root[data-theme=dark] .player:not(:fullscreen, .expanded)::after {
+  box-shadow: inset 0 0 0 1.5px #ffffff61, 0 10px 24px #020a1e44;
 }
 .transport, .player::after { transition: opacity .2s ease-out; }
 .player.idle.playing:not(:has(.transport:hover, .transport :focus-visible)) .transport,
@@ -113,19 +177,29 @@ body:has(.expanded) { overflow: hidden; }
   container: overlay / size;
   contain: layout;
 }
+.player:not(:fullscreen, .expanded) #shadow-root-live-chat {
+  overflow: clip;
+  border-radius: var(--corner);
+}
 .sample-layout {
+  --offset: clamp(20px, 7cqh, 40px);
+  --available: calc(100cqh - var(--offset) - var(--bar-height) - var(--bar-bottom) - 52px);
+  --sample-height: min(clamp(372px, 64cqh, 465px), var(--available), var(--screen-limit, 100cqh));
   z-index: 2;
   pointer-events: none;
   position: absolute;
-  top: clamp(20px, 7cqh, 40px);
+  top: var(--offset);
   right: clamp(22px, 3.25cqw, 42px);
   width: clamp(300px, 31cqw, 366px);
-  height: min(max(348px, min(64cqh, 465px)), 100cqh - 155px);
+  /* Fit whole rows only for the initial example. The 56px header and 50px
+     composer stay fixed. A Super Chat replaces one 38px row while visible. */
+  height: var(--sample-height);
+  height: calc(106px + round(down, var(--sample-height) - 106px, 38px));
 }
 /* Leave room for the extension's hover controls on short laptop displays. */
 @media (min-width: 991px) and (max-height: 880px) {
   .player:not(:fullscreen, .expanded) .sample-layout {
-    max-height: clamp(284px, 75svh - 237px, 425px);
+    --screen-limit: clamp(284px, 75svh - 237px, 425px);
   }
 }
 .transport, .transport button {
@@ -145,19 +219,36 @@ body:has(.expanded) { overflow: hidden; }
 #toggle-chat { width: 44px; height: 44px; flex: none; }
 .live { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; letter-spacing: .02em; }
 .live i { width: 10px; height: 10px; border-radius: 50%; background: #ff153e; }
-.transport {
+/* In the page the top of the stream may be all that's above the fold.
+   In fullscreen the same live indicator belongs beside the play button. */
+.player:not(:fullscreen, .expanded) .live {
   position: absolute;
-  inset: auto 16px 7px;
+  top: 18px;
+  left: 20px;
+  gap: 5px;
+  padding: 5px 9px;
+  background: #d9102d;
+  box-shadow: 0 1px 1px #311a2033;
+  border-radius: 5px;
+  font-weight: 750;
+  line-height: 1.12;
+  pointer-events: none;
+}
+.player:not(:fullscreen, .expanded) .live i { width: 7px; height: 7px; background: currentColor; }
+.transport {
+  margin: 0 var(--bar-inset) var(--bar-bottom);
   z-index: 1;
-  height: 56px;
+  height: var(--bar-height);
+  min-width: 0;
   font-weight: 570;
   gap: 4px;
   font-size: 14px;
 }
 .transport .demo-label { margin-inline: 12px auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.player:not(:fullscreen, .expanded) .demo-label { margin-inline-start: 6px; }
 .progress {
   position: absolute;
-  inset: 0 7px auto;
+  inset: auto calc(var(--bar-inset) + 7px) calc(var(--bar-height) + var(--bar-bottom) - 3px);
   height: 3px;
   background: #ff1232;
   border-radius: 2px;
@@ -175,11 +266,11 @@ body:has(.expanded) { overflow: hidden; }
 }
 .player:not(.playing) .lucide-pause, .player.playing .lucide-play,
 #expand[aria-pressed=true] .lucide-maximize, #expand[aria-pressed=false] .lucide-minimize { display: none; }
-@media (min-width: 991px) and (max-width: 1100px) {
-  :lang(ja) .hint, :lang(en) .hint { right: clamp(24px, 50% - 403px, 72px); gap: 5px; }
-  :lang(ja) .hint { font-size: 17px; }
-  :lang(en) .hint { font-size: 22px; }
-  .hint svg { width: 43px; }
+@media (min-width: 991px) and (max-width: 1180px) {
+  :lang(ja) .hint, :lang(en) .hint { right: clamp(0px, 50% - 405px, 11%); gap: 4px; }
+  :lang(ja) .hint { font-size: 16px; }
+  :lang(en) .hint { font-size: 20px; }
+  :is(:lang(ja), :lang(en)) .hint svg { width: 30px; }
 }
 @media (max-width: 1100px) {
   :root:not(:lang(ja), :lang(en)) .hint { display: none; }
@@ -189,29 +280,36 @@ body:has(.expanded) { overflow: hidden; }
   .hint { display: none; }
   .demo { scroll-margin-top: 0; }
 }
-@media (max-width: 1000px) {
-  .player { border-radius: 16px; }
-}
 @media (max-width: 800px) {
   .demo { width: calc(100% - 28px); }
-  .demo-meta { margin: 16px 6px 0; align-items: flex-start; flex-direction: column; font-size: 13px; }
+  .demo-meta { margin: 20px 6px 0; align-items: flex-start; flex-direction: column; font-size: 13px; }
   #compare { max-width: 100%; }
-  .transport { inset: auto 9px 0; height: 49px; font-size: 13px; }
+  .player { --bar-height: 49px; --bar-inset: 9px; --bar-bottom: 0px; }
+  .transport { font-size: 13px; }
   .live { font-size: 11px; }
+  .player:not(:fullscreen, .expanded) .live { top: 14px; left: 14px; padding: 4px 7px; }
   .transport .demo-label { white-space: normal; line-height: 1.15; font-size: 12px; }
 }
 @container player (width < 880px) {
-  .sample-layout { width: clamp(250px, 39cqw, 310px); right: 2.7cqw; }
+  .sample-layout { width: clamp(250px, 36cqw, 310px); right: 2.7cqw; }
 }
 @media (max-width: 660px) {
-  .player { aspect-ratio: 4 / 5; max-height: 700px; min-height: 480px; }
+  .player { aspect-ratio: 4 / 5; max-height: 700px; min-height: clamp(450px, 100svh - 380px, 480px); }
+  .player:not(:fullscreen, .expanded) .stage-art { mask-image: linear-gradient(transparent, #000 6%); }
+  /* Hold the right-hand headland inside the frame and the train above chat. */
+  .player:not(:fullscreen, .expanded) .stage-art :is(img, video) {
+    min-width: 85cqh;
+    left: auto;
+    right: 0;
+    object-position: center 77%;
+  }
 }
 @container player (aspect-ratio < 3/2) {
   .sample-layout {
     top: auto;
-    bottom: 53px;
+    bottom: calc(var(--bar-height) + var(--bar-bottom) + 14px);
     right: max(5cqw, 50cqw - 187px);
     width: clamp(240px,65cqw,374px);
-    height: clamp(220px, 56cqh - 53px, 310px);
+    --sample-height: clamp(220px, 56cqh - 53px, 310px);
   }
 }

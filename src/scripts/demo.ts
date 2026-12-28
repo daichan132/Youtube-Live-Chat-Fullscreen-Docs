@@ -11,6 +11,7 @@ const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const dataSaver = (navigator as Navigator & { connection?: { saveData: boolean } }).connection?.saveData;
 let playing = !motion.matches && !dataSaver;
 let inView = false;
+let reloadShot = false;
 let timer: number | undefined;
 
 // Keep the static page and video independent from the extension bundle.
@@ -62,20 +63,27 @@ function popover(buttonId: string, menuId: string) {
 popover('chat-options', 'chat-menu');
 const { menu: emojis } = popover('smiles', 'emoji-menu');
 const ticker = document.getElementById('ticker')!;
-const highlights = Array.from(ticker.querySelectorAll('button'), button =>
-  popover(button.id, button.getAttribute('aria-controls')!)
-);
+const highlights = Array.from(ticker.querySelectorAll<HTMLElement>('[data-at]'), group => {
+  const button = group.querySelector('button')!;
+  const { menu, close } = popover(button.id, button.getAttribute('aria-controls')!);
+  // The replay row and the amount button refer to the same local message.
+  const message = document.createElement('yt-live-chat-paid-message-renderer');
+  message.setAttribute('role', 'listitem');
+  message.dir = 'ltr';
+  message.className = group.className;
+  message.append(...Array.from(menu.children, child => child.cloneNode(true)));
+  return { at: Number(group.dataset.at), group, message, close };
+});
 const pin = panel.querySelector<HTMLElement>('yt-live-chat-banner-renderer')!;
 pin.querySelector('button')!.addEventListener('click', () => { pin.hidden = true; });
 
-// Two short events in the local replay exercise the extension's ticker and
-// pinned-message filters. The amounts are fictional and only open message text.
+// Show an amount only after its message arrives. Both expire before the pin.
 function updateHighlights(index: number) {
-  if (index === 6) ticker.hidden = false;
-  if (index === 0 || index === 11) {
-    ticker.hidden = true;
-    for (const item of highlights) item.close();
+  for (const tip of highlights) {
+    tip.group.hidden = index < tip.at || index >= 11;
+    if (tip.group.hidden) tip.close();
   }
+  ticker.hidden = highlights.every(tip => tip.group.hidden);
   if (index === 12) pin.hidden = false;
   if (index === 0 || index === 16) pin.hidden = true;
 }
@@ -85,7 +93,7 @@ document.getElementById('close-chat')!.addEventListener('click', () => {
   button.focus({ preventScroll: true });
 });
 
-// Snapshot the original rows before the scroller marks any partially visible lines.
+// Keep the original rows for the replay and reset control.
 const examples = Array.from(messages.children, child => child.cloneNode(true) as HTMLElement);
 const scroller = messages.parentElement!;
 const latest = document.getElementById('show-more')!;
@@ -142,10 +150,16 @@ form.addEventListener('submit', event => {
 });
 
 const script = document.documentElement.lang === 'ja'
-  ? ['いい天気だね', '潮風が気持ちよさそう', 'あ、船がいる', 'この路線、乗ってみたい！',
-     '今日はどこまで行くの？', '波がキラキラしてる', '夏休みを思い出すなあ', '途中下車したい 🚃']
-  : ['What a day for a ride', '潮風が気持ちよさそう', 'A sailboat!', 'I miss this coast',
-     'How far are we going?', 'Love the sunlight', '夏の海だ！', 'My stop is coming up 🚃'];
+  ? ['いい天気だね', '潮風が気持ちよさそう', 'あ、船がいる', '乗ってみたい！',
+     'どこまで行くの？', '波がキラキラしてる', '夏休みを思い出す', '途中下車したい 🚃']
+  : ['What a day!', '潮風が気持ちよさそう', 'A sailboat!', 'I miss this coast',
+     'How far is it?', 'Love the sunlight', '夏の海だ！', 'My stop is next 🚃'];
+const replay = script.map((text, i) => {
+  const row = examples[i].cloneNode(true) as HTMLElement;
+  row.querySelector('div span')!.textContent = text;
+  return row;
+}).concat(examples);
+for (const tip of highlights) replay.splice(tip.at - 1, 0, tip.message);
 let index = 0;
 let viewingDefaults = false;
 const compare = document.querySelector<HTMLButtonElement>('#compare')!;
@@ -173,12 +187,14 @@ compare.addEventListener('click', () => {
 });
 function nextMessage() {
   if (host.hasAttribute('data-off')) return;
-  const template = examples[index % examples.length];
-  const row = template.cloneNode(true) as HTMLElement;
-  if (index < script.length) row.querySelector('div span')!.textContent = script[index];
-  append(row);
-  index = (index + 1) % (script.length + examples.length);
+  append(replay[index].cloneNode(true) as HTMLElement);
+  index = (index + 1) % replay.length;
   updateHighlights(index);
+}
+
+function currentShot() {
+  const theme = document.documentElement.dataset.theme || 'light';
+  return document.querySelector<HTMLTemplateElement>('#coast-' + theme)!.content;
 }
 
 function updatePlayback() {
@@ -192,6 +208,15 @@ function updatePlayback() {
     return;
   }
   timer = window.setInterval(nextMessage, 4300);
+  if (reloadShot) {
+    // Changing <source> alone can start a download in WebKit, even while paused.
+    const time = video.currentTime;
+    const sources = currentShot().querySelectorAll('video source');
+    video.replaceChildren(...Array.from(sources, source => source.cloneNode(true)));
+    video.load();
+    if (time > 0) video.currentTime = time;
+    reloadShot = false;
+  }
   video.muted = true;
   video.play().catch(error => {
     if (error.name === 'AbortError') return;
@@ -200,11 +225,24 @@ function updatePlayback() {
   });
 }
 
-window.matchMedia('(max-width: 660px)').addEventListener('change', () => {
+function changeShot() {
   video.classList.remove('ready');
-  video.load();
+  reloadShot = true;
   updatePlayback();
-});
+}
+window.matchMedia('(max-width: 660px)').addEventListener('change', changeShot);
+// The four camera takes share a clock. Leave the chat and its controls mounted.
+new MutationObserver(() => {
+  // Keep the current bitmap visible until the browser has decoded its replacement.
+  const frame = currentShot();
+  const picture = player.querySelector('picture')!;
+  const poster = picture.querySelector('img')!;
+  const next = frame.querySelector('img')!;
+  picture.querySelector('source')!.srcset = frame.querySelector<HTMLSourceElement>('picture source')!.srcset;
+  poster.srcset = next.srcset;
+  poster.src = next.src;
+  changeShot();
+}).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 video.addEventListener('playing', () => video.classList.add('ready'));
 playback.addEventListener('click', () => {
   playing = !playing;

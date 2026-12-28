@@ -12,7 +12,7 @@ const { locale, t, guidePage } = Astro.props;
     <h2 id="support-heading">{t.free}</h2>
     <p>{t.supportDesc}</p>
   </div>
-  <a href={links.donate} target="_blank" rel="noopener noreferrer">
+  <a class="stub" href={links.donate} target="_blank" rel="noopener noreferrer">
     {t.donate}<ArrowUpRight size={17} />
   </a>
 </section>}
@@ -38,42 +38,89 @@ const { locale, t, guidePage } = Astro.props;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 2rem;
-    border-top: 1px solid var(--line);
+    gap: clamp(16px, 2.3vw, 36px);
   }
-  #donate { padding-block: clamp(40px, 4.1vw, 66px); }
+  #donate {
+    --paper: #fff5de;
+    --perforation: #e6cf9d;
+    --inset: clamp(24px, 3.4vw, 54px);
+    background: var(--paper);
+    border-radius: 16px;
+    margin-bottom: 16px;
+    padding-inline-start: var(--inset);
+  }
+  :global(html[data-theme=dark]) #donate {
+    --paper: #2d2926;
+    --perforation: #645348;
+  }
   #donate img {
     width: clamp(118px, 11vw, 160px);
     height: auto;
     flex: none;
+    margin-block: clamp(24px, 2.2vw, 36px);
     filter: drop-shadow(0 7px 5px rgb(58 20 0 / 10%));
   }
-  #donate div { flex: 1; }
+  #donate div { flex: 1; padding-block: 28px; }
   #donate h2 { font-size: clamp(26px, 2.3vw, 34px); margin-bottom: 10px; }
-  #donate p { max-width: 42em; }
-  #donate a {
+  #donate p { max-width: 42em; text-wrap: balance; }
+  .stub {
+    position: relative;
+    align-self: stretch;
     justify-content: center;
-    flex-shrink: 0;
-    min-height: 50px;
-    gap: 11px;
-    padding: 11px 22px;
-    border-radius: 30px;
-    border: 1px solid var(--line-strong);
-    max-width: min(31%, 310px);
+    gap: 9px;
+    max-width: 34%;
+    font-weight: 700;
+    text-wrap: balance;
+    padding: 22px var(--inset);
+    border-inline-start: 2px dashed var(--perforation);
   }
+  .stub::before, .stub::after {
+    content: '';
+    position: absolute;
+    inset-inline-start: -13px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--surface);
+  }
+  .stub::before { top: -12px; }
+  .stub::after { bottom: -12px; }
+  #donate :global(svg) { flex: none; transition: transform .18s; }
+  #donate a:hover :global(svg) { transform: translate(2px, -2px); }
   footer { min-height: 102px; font-size: 14px; }
+  main + footer { border-top: 1px solid var(--line); }
   footer div { display: flex; gap: 24px; color: var(--copy); }
   .home { gap: 9px; letter-spacing: -.03em; font-weight: 730; font-size: 16px; }
   @media (max-width: 790px) {
     #donate {
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto;
-      gap: 14px;
-      padding-bottom: 28px;
+      gap: 0;
+      padding: 0;
     }
-    #donate div { grid-area: 1 / 1 / 2 / 3; }
-    #donate img { width: clamp(78px, 26vw, 122px); grid-area: 2 / 2; }
-    #donate a { max-width: 100%; justify-self: start; padding-inline: 18px; }
+    #donate div { padding: 25px 22px; grid-area: 1 / 1 / 2 / 3; }
+    #donate h2 { font-size: clamp(21px, 6vw, 26px); }
+    #donate p { font-size: 15px; }
+    #donate img {
+      width: clamp(78px, 20vw, 102px);
+      grid-area: 2 / 2;
+      margin: 0 18px;
+      z-index: 1;
+      pointer-events: none;
+    }
+    .stub {
+      grid-area: 2 / 1 / 3 / -1;
+      border-inline-start: none;
+      border-top: 2px dashed var(--perforation);
+      min-height: 82px;
+      padding: 16px 22px;
+      padding-inline-end: clamp(110px, 31vw, 140px);
+      justify-content: flex-start;
+      max-width: none;
+      font-size: 15px;
+    }
+    .stub::before, .stub::after { inset: -13px auto auto -12px; }
+    .stub::after { left: auto; right: -12px; }
     footer { padding-block: 26px; gap: 6px; align-items: flex-start; flex-direction: column; }
     footer div { flex-wrap: wrap; gap: 2px 22px; }
   }

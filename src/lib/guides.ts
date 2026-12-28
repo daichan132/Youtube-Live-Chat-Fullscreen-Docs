@@ -9,6 +9,7 @@ const docs = links.github + '/blob/main/docs/';
 
 // First publication of the recordings in 7b6e23f. Keep this stable on rebuilds.
 export const published = '2026-12-27T09:05:53Z';
+export const clock = (seconds: number) => '0:' + String(Math.round(seconds)).padStart(2, '0');
 
 // These silent clips use plain text WebVTT cues, all within the first minute.
 // Build the accessible transcript and seek targets from the displayed text.

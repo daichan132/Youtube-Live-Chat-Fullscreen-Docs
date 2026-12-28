@@ -28,6 +28,7 @@ test('landing page works as static HTML with the published base path', async ({ 
   await expect(page.locator('.topbar a[href="#demo"], .topbar a[href="#features"]')).toHaveCount(0);
   await expect(page.locator('#features h3')).toHaveCount(3);
   await expect(page.locator('#features .watch')).toHaveAttribute('href', /\/guide-ja\.mp4$/);
+  await expect(page.locator('#features .jump').last()).toHaveAttribute('href', /\/guide-ja\.mp4#t=8\.9$/);
   expect(errors).toEqual([]);
   await page.close();
 });
@@ -47,6 +48,47 @@ test('language and theme persist and explicit localized links win', async ({ pag
   await page.locator('[data-code=en]').click();
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   await expect(page.locator('.theme')).toHaveAttribute('aria-pressed', 'true');
+});
+
+test('the coast follows the theme without preloading another movie or resetting chat', async ({ page }) => {
+  const scenery: string[] = [];
+  page.on('request', request => {
+    const file = new URL(request.url()).pathname.split('/').pop()!;
+    if (/^(sky-|shiomi|coast)/.test(file)) scenery.push(file);
+  });
+  await page.addInitScript(() => localStorage.setItem('theme', 'dark'));
+  await page.goto('ja/');
+  const poster = page.locator('.stage-art img');
+  const movie = page.locator('#coast');
+  const source = () => movie.evaluate(el => (el as HTMLVideoElement).currentSrc);
+  await poster.evaluate(img => (img as HTMLImageElement).decode());
+  expect(scenery.some(file => file.startsWith('shiomi-night.'))).toBe(true);
+  expect(scenery.filter(file => /^(sky-day|shiomi\.|coast)/.test(file))).toEqual([]);
+
+  const draft = liveChat(page).locator('input');
+  await draft.fill('海がきれい');
+  await page.locator('.theme').click();
+  await expect(poster).toHaveAttribute('src', /\/shiomi\./);
+  await poster.evaluate(img => (img as HTMLImageElement).decode());
+  expect(scenery.filter(file => file.endsWith('.mp4'))).toEqual([]);
+  await page.locator('#playback').click();
+  await expect(movie).toHaveClass('ready');
+  await expect.poll(source).toMatch(/\/coast(-av1)?\.mp4$/);
+  await page.locator('.theme').click();
+  await expect.poll(source).toMatch(/\/coast-night(-av1)?\.mp4$/);
+  await expect(movie).toHaveClass('ready');
+  await expect(draft).toHaveValue('海がきれい');
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect.poll(source).toMatch(/\/coast-night-tall(-av1)?\.mp4$/);
+  await expect(movie).toHaveClass('ready');
+  await expect(draft).toHaveValue('海がきれい');
+  await page.locator('#playback').click();
+  await expect(movie).toHaveJSProperty('paused', true);
+  scenery.length = 0;
+  await page.locator('.theme').click();
+  await expect(poster).toHaveAttribute('src', /\/shiomi\./);
+  await poster.evaluate(img => (img as HTMLImageElement).decode());
+  expect(scenery.filter(file => file.startsWith('coast-tall'))).toEqual([]);
 });
 
 test('real overlay uses its hover toolbar, cancels a drag, moves and resizes from the edges', async ({ page }) => {
@@ -266,6 +308,16 @@ test.describe('portrait demo', () => {
     await expect.poll(ratio).toBeCloseTo(16 / 9, 2);
     await expect(movie).toHaveClass('ready');
   });
+
+  test('a tap on a guide step plays that chapter without a prior hover', async ({ page }) => {
+    await page.goto('ja/#features');
+    const step = page.locator('.guide .jump').nth(1);
+    await step.tap();
+    await expect(page.locator('.guide .instruction')).toContainText('ドラッグ');
+    await page.locator('.guide dialog button').tap();
+    await expect(page.locator('.guide dialog')).toBeHidden();
+    await expect(step).toBeInViewport();
+  });
 });
 
 test('data saver leaves videos and the extension bundle idle until requested', async ({ page }) => {
@@ -317,6 +369,54 @@ test('no motion by default when reduced, both videos play on request', async ({ 
   await expect(guide).toHaveJSProperty('paused', true);
 });
 
+test('the guide previews one control at a time without fetching the movie', async ({ page, browserName }) => {
+  const recordings: string[] = [];
+  page.on('request', request => {
+    if (request.url().endsWith('guide-ja.mp4')) recordings.push(request.url());
+  });
+  await page.goto('ja/#features');
+  const links = page.locator('.guide .jump');
+  const previews = page.locator('.guide .detail');
+  const visible = () => previews.evaluateAll(nodes => nodes.map(el => Number(getComputedStyle(el).opacity)));
+  await expect.poll(visible).toEqual([1, 0, 0]);
+  await links.nth(1).hover();
+  await expect.poll(visible).toEqual([0, 1, 0]);
+  await links.last().hover();
+  await expect.poll(visible).toEqual([0, 0, 1]);
+  await page.mouse.move(0, 0);
+  await links.first().focus();
+  // macOS WebKit uses Option-Tab to include links in keyboard navigation.
+  const nextLink = browserName === 'webkit' && process.platform === 'darwin' ? 'Alt+Tab' : 'Tab';
+  await page.keyboard.press(nextLink);
+  await expect(links.nth(1)).toBeFocused();
+  await expect.poll(visible).toEqual([0, 1, 0]);
+  await page.keyboard.press(nextLink);
+  await expect.poll(visible).toEqual([0, 0, 1]);
+  expect(recordings).toEqual([]);
+});
+
+test('each guide step opens its own chapter and restores focus when closed', async ({ page }) => {
+  await page.goto('ja/');
+  const links = page.locator('.guide .jump');
+  const video = page.locator('.guide dialog video');
+  const caption = page.locator('.guide .instruction');
+  await expect(video).not.toHaveAttribute('src');
+  for (const index of [2, 1, 0]) {
+    const link = links.nth(index);
+    const start = [0, 2.8, 8.9][index];
+    await expect(link).toHaveAccessibleName(/動画で見る/);
+    await link.focus();
+    await link.press('Enter');
+    await expect(video).toBeVisible();
+    await expect(caption).toContainText(['吹き出し', 'ドラッグ', '設定を開く'][index]);
+    await expect.poll(() => video.evaluate((el: HTMLVideoElement) => el.currentTime)).toBeGreaterThan(start);
+    await page.keyboard.press('Escape');
+    await expect(video).toHaveJSProperty('paused', true);
+    await expect(caption).toBeEmpty();
+    await expect(link).toBeFocused();
+  }
+});
+
 test('guide instructions stay readable above the recording while seeking and resizing', async ({ page }) => {
   await page.goto('ja/');
   await page.locator('.guide .watch').click();
@@ -324,6 +424,8 @@ test('guide instructions stay readable above the recording while seeking and res
   const video = dialog.locator('video');
   const caption = dialog.getByRole('status');
   await expect(caption).toContainText('吹き出し');
+  // The VTT can load before WebKit has read the movie duration.
+  await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.readyState >= v.HAVE_METADATA)).toBe(true);
   const cues = await video.evaluate((movie: HTMLVideoElement) => {
     movie.pause();
     return Array.from(movie.textTracks[0].cues!, cue => ({
@@ -377,22 +479,34 @@ test('the guide uses native subtitles in fullscreen and restores the current ins
   await expect(caption).toContainText('Chat-Only Mode');
 });
 
-test('plays when in view, expands to fullscreen and pauses offscreen', async ({ page }) => {
+test('plays when in view, expands to fullscreen and pauses offscreen', async ({ page, browserName }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('./');
   const movie = page.locator('#coast');
   await expect(movie).toHaveClass('ready');
   const expand = page.locator('#expand');
+  const live = page.locator('#player .live');
+  const edges = page.locator('.stage-edges');
+  await expect(edges).toBeVisible();
+  await expect(live).toHaveCSS('position', 'absolute');
   await expand.click();
   await expect(expand).toHaveAttribute('aria-pressed', 'true');
+  await expect(edges).toBeHidden();
+  await expect(live).toHaveCSS('position', 'static');
+  // Firefox fires fullscreenchange before resizing to the screen. The exit
+  // button moves with the bottom edge, so wait for its final position.
+  if (browserName === 'firefox') {
+    await expect.poll(() => page.evaluate(() => innerHeight === screen.height)).toBe(true);
+  }
   await expand.click();
   await expect(expand).toHaveAttribute('aria-pressed', 'false');
+  await expect(edges).toBeVisible();
   await page.locator('footer').evaluate(el => el.scrollIntoView());
   await expect(movie).toHaveJSProperty('paused', true);
 });
 
-test('fits common screen sizes without losing the panel', async ({ page }) => {
-  for (const width of [320, 375, 390, 620, 768, 1024, 1440]) {
+test('landscape reaches the page edges while the panel and controls stay framed', async ({ page }) => {
+  for (const width of [320, 375, 390, 620, 768, 942, 1069, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('ja/');
     await page.evaluate(() => document.fonts.ready);
@@ -400,6 +514,17 @@ test('fits common screen sizes without losing the panel', async ({ page }) => {
     await expect(page.locator('[data-ylc-resizable]')).toBeVisible();
     const bounds = (await page.locator('#player').boundingBox())!;
     const chat = (await page.locator('#chat').boundingBox())!;
+    const art = (await page.locator('.stage-art').boundingBox())!;
+    expect(art.x).toBeLessThanOrEqual(0);
+    expect(art.x + art.width).toBeGreaterThanOrEqual(width);
+    const live = (await page.locator('#player .live').boundingBox())!;
+    expect(live.x).toBeGreaterThan(bounds.x);
+    expect(live.y - bounds.y).toBeGreaterThan(0);
+    expect(live.y - bounds.y).toBeLessThan(24);
+    const bar = (await page.locator('.progress').boundingBox())!;
+    expect(bar.x).toBeGreaterThan(bounds.x);
+    expect(bar.x + bar.width).toBeLessThan(bounds.x + bounds.width);
+    expect(chat.y + chat.height).toBeLessThan(bar.y);
     if (width >= 768) expect(bounds.width / bounds.height).toBeCloseTo(16 / 9, 2);
     expect(chat.x).toBeGreaterThanOrEqual(bounds.x);
     expect(chat.x + chat.width).toBeLessThanOrEqual(bounds.x + bounds.width + 1);
@@ -422,6 +547,22 @@ test('initial hover controls stay on screen on short laptops and desktops', asyn
     expect(hint.x).toBeGreaterThan(install.x + install.width);
     expect(hint.y + hint.height).toBeLessThan(bounds.y);
     if (width === 1920) expect(bounds.height).toBeGreaterThan(800);
+  }
+});
+
+test('the player leaves room below its bottom corners in the initial viewport', async ({ page }) => {
+  for (const [width, height] of [[375, 812], [390, 844], [942, 849], [1221, 900], [1221, 955], [1280, 960]]) {
+    await page.setViewportSize({ width, height });
+    await page.goto('ja/');
+    await page.evaluate(() => document.fonts.ready);
+    const box = (await page.locator('#player').boundingBox())!;
+    const gap = height - box.y - box.height;
+    expect(gap, `${width} × ${height}`).toBeGreaterThan(width < 800 ? 16 : 44);
+    if (width >= 800) {
+      const note = (await page.locator('.demo-meta p').boundingBox())!;
+      expect(note.y + note.height).toBeLessThan(height);
+      expect(box.width).toBeGreaterThanOrEqual(width * .75 - 1);
+    }
   }
 });
 

@@ -4,7 +4,7 @@ import Site from '../../layouts/Site.astro';
 import GuideVideo from '../../components/GuideVideo.astro';
 import Install from '../../components/Install.astro';
 import { copy } from '../../i18n';
-import { guides, type Guide } from '../../lib/guides';
+import { clock, guides, type Guide } from '../../lib/guides';
 
 export function getStaticPaths() {
   return guides.map(guide => ({ params: { lang: guide.locale.slug }, props: { guide } }));
@@ -14,7 +14,6 @@ interface Props { guide: Guide }
 const { guide } = Astro.props;
 const { locale, text, chapters } = guide;
 const t = copy(locale.code);
-const clock = (seconds: number) => '0:' + String(Math.round(seconds)).padStart(2, '0');
 ---
 <Site locale={locale} t={t} guide={guide}>
   <article class="wrap">
@@ -93,20 +92,43 @@ const clock = (seconds: number) => '0:' + String(Math.round(seconds)).padStart(2
   .chapters { display: flex; flex-direction: column; }
   .heading { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; }
   .heading h2 { font-size: clamp(21px, 1.85vw, 27px); }
-  ol { display: grid; list-style: none; margin: 0; padding: 0; }
-  li { border-top: 1px solid var(--line); }
-  button { display: grid; width: 100%; grid-template-columns: 3.1em 1fr auto; align-items: center;
+  ol { list-style: none; margin: 0; padding: 0; }
+  li { position: relative; }
+  li::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 6px;
+    width: 2px;
+    background: var(--line);
+    pointer-events: none;
+  }
+  li:first-child::before { top: 50%; }
+  li:last-child::before { bottom: 50%; }
+  button { display: grid; width: 100%; grid-template-columns: 18px 2.6em 1fr auto; gap: 7px; align-items: center;
     min-height: clamp(45px, 4vw, 61px); text-align: start; padding: 9px 0; font-weight: 580; line-height: 1.5;
     font-size: clamp(15px, 1.17vw, 18px); letter-spacing: -.012em; }
+  button::before {
+    content: '';
+    position: relative;
+    width: 8px;
+    height: 8px;
+    margin-left: 1px;
+    border-radius: 50%;
+    border: 2px solid var(--line-strong);
+    background: var(--surface);
+    transition: border-color .18s, background .18s;
+  }
+  button:is(:enabled:hover, :focus-visible, [aria-current])::before { border-color: var(--accent-link); }
+  button[aria-current]::before { background: var(--accent-link); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 14%, transparent); }
   button span, time { font-size: 14px; font-variant-numeric: tabular-nums; font-weight: 600; color: var(--copy); }
-  button :global(svg) { margin-inline: 8px 3px; visibility: hidden; }
+  button :global(svg) { margin-inline-end: 3px; visibility: hidden; }
   button:disabled { cursor: default; opacity: 1; }
   button[aria-current] { color: var(--accent-link); }
   button:is(:enabled:hover, :focus-visible, [aria-current]) :global(svg) { visibility: visible; }
   button[aria-current] span { color: inherit; }
   .read { grid-template-columns: 41fr 59fr; padding-top: clamp(36px, 4.4vw, 72px); margin-top: clamp(42px, 5vw, 80px); border-top: 1px solid var(--line); }
   p { color: var(--copy); max-width: 65ch; font-size: 16px; line-height: 1.8; text-wrap: pretty; }
-  p:lang(ja) { word-break: auto-phrase; }
+  :is(p, summary, button):lang(ja) { word-break: auto-phrase; line-break: strict; }
   a { display: inline-flex; align-items: center; gap: 5px; font-size: 15px; font-weight: 630; min-height: 44px; }
   a:hover { color: var(--accent-link); }
   .setup p { max-width: 42ch; margin-top: 16px; }
@@ -125,16 +147,17 @@ const clock = (seconds: number) => '0:' + String(Math.round(seconds)).padStart(2
   .references { display: flex; flex-wrap: wrap; gap: 0 24px; margin-top: 16px; }
   @media (max-width: 990px) {
     .watch, .read { grid-template-columns: 1fr; gap: 32px; }
-    ol { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; }
-    li { display: flex; }
     .setup p { max-width: 64ch; }
+  }
+  @media (min-width: 671px) and (max-width: 990px) {
+    ol { columns: 2; column-gap: 24px; }
+    li { break-inside: avoid; }
   }
   @media (max-width: 670px) {
     h1 { font-size: clamp(27px, 7.4vw, 36px); }
     h1:is(:lang(ja), :lang(zh)) { font-size: clamp(25px, 6.8vw, 33px); }
     .watch { gap: 24px; }
     .recording { border-radius: 12px; }
-    ol { grid-template-columns: 1fr; }
     .setup :global(.store) { font-size: 14px; padding-inline: 12px; }
     button { min-height: 48px; }
   }

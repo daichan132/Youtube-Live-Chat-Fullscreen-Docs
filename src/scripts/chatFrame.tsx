@@ -33,22 +33,10 @@ function followLiveEdge(doc: Document) {
   latest.hidden = true;
   let height = 0;
   let total = 0;
-  let partial: Element | null = null;
-  const trimFirstLine = () => {
-    const { left, top, width } = scroller.getBoundingClientRect();
-    const first = latest.hidden ? doc.elementFromPoint(left + width / 2, top + 1)?.closest('#items > *') : null;
-    const bounds = first?.getBoundingClientRect();
-    const clipped = bounds && bounds.top < top - 1 && bounds.height < height ? first : null;
-    if (clipped === partial) return;
-    partial?.removeAttribute('data-partial');
-    partial = clipped || null;
-    partial?.setAttribute('data-partial', '');
-  };
   const onScroll = () => {
     if (height === scroller.clientHeight && total === scroller.scrollHeight) {
       latest.hidden = total - height - scroller.scrollTop <= 2;
     }
-    trimFirstLine();
   };
   const resize = new doc.defaultView!.ResizeObserver(() => {
     height = scroller.clientHeight;
@@ -57,14 +45,12 @@ function followLiveEdge(doc: Document) {
       scroller.scrollTop = total;
     }
     if (total - height - scroller.scrollTop <= 2) latest.hidden = true;
-    trimFirstLine();
   });
   scroller.addEventListener('scroll', onScroll);
   resize.observe(scroller);
   resize.observe(scroller.firstElementChild!);
   return () => {
     resize.disconnect();
-    partial?.removeAttribute('data-partial');
     scroller.removeEventListener('scroll', onScroll);
   };
 }

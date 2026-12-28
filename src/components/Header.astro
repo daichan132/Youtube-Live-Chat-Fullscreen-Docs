@@ -82,7 +82,7 @@ const { locale, t, guidePage } = Astro.props;
     display: flex;
     align-items: center;
   }
-  .topbar { min-height: clamp(72px, 9svh, 88px); gap: clamp(15px, 2.65vw, 36px); font-size: 15px; font-weight: 590; }
+  .topbar { min-height: clamp(62px, 8svh, 88px); gap: clamp(15px, 2.65vw, 36px); font-size: 15px; font-weight: 590; }
   .brand { gap: 11px; flex-shrink: 0; margin-inline-end: auto; }
   .brand span { font-weight: 760; font-size: 20px; letter-spacing: -.042em; line-height: 1.13; }
   .brand img { flex: none; }
@@ -149,9 +149,6 @@ const { locale, t, guidePage } = Astro.props;
   }
   #languages a[aria-current] { color: var(--accent-link); font-weight: 730; }
   .current ~ #languages ul { grid-template-columns: 1fr; }
-  @media (min-width: 991px) and (max-height: 970px) {
-    .topbar { min-height: clamp(62px, 8svh, 78px); }
-  }
   @media (max-width: 990px) {
     .topbar { min-height: 78px; }
   }

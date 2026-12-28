@@ -1,9 +1,7 @@
 ---
-import { getImage, Image } from 'astro:assets';
+import Coast from './Coast.astro';
 import { ArrowDown, EllipsisVertical, Maximize, Minimize, Pause, Pin, Play, RotateCcw, SendHorizontal, FaceSlightlySmiling, X } from '@lucide/astro';
-import { base, type Copy, type Locale } from '../i18n';
-import cover from '../assets/shiomi.png';
-import portrait from '../assets/shiomi-tall.png';
+import type { Copy, Locale } from '../i18n';
 import '../styles/demo.css';
 import chatStyles from '../styles/chat.css?inline';
 
@@ -12,7 +10,6 @@ interface Props {
   locale: Locale;
 }
 const { ui, locale } = Astro.props;
-const tall = await getImage({ src: portrait, widths: [400, 640, 800, 1088, 1248], format: 'webp', quality: 84 });
 
 const translations = import.meta.glob<Record<string, unknown>>('../../.extension/shared/i18n/assets/*.json', {
   eager: true, import: 'default',
@@ -25,12 +22,12 @@ function flatten(messages: Record<string, unknown>, prefix = ''): Record<string,
 const messages = flatten(translations[`../../.extension/shared/i18n/assets/${locale.code}.json`]);
 const bundle = JSON.stringify({ code: locale.code, direction: locale.dir, messages }).replaceAll('<', '\\u003c');
 const cast = [
-  ['Kai', '#36688b', 'Love the summer light', '今日は晴れてよかった'],
-  ['Lin', '#7c5368', 'Where are you watching from?', 'どこから見てる？'],
+  ['Kai', '#36688b', 'Love this light', '晴れてよかった'],
+  ['Lin', '#7c5368', 'Where are you?', 'どこから見てる？'],
   ['Ken', '#ab5220', 'There it is!', '来た来た！'],
   ['ゆず', '#6255c3', '海が見えた！', '海が見えた！'],
-  ['Sora', '#146453', 'What a view', 'この景色、好きだなあ'],
-  ['Mia', '#ac408d', 'I want a window seat', '窓側に座りたい'],
+  ['Sora', '#146453', 'What a view', 'この景色、好き'],
+  ['Mia', '#ac408d', 'Window seat please!', '窓側に座りたい'],
   ['小安', '#00787a', '好漂亮的海', '海がきれい'],
   ['Nao', '#3262ad', 'Love that train', 'なつかしい車両'],
   ['Leo', '#ad423b', 'Next stop?', '次はどこ？'],
@@ -38,8 +35,8 @@ const cast = [
 ];
 const ja = locale.code === 'ja';
 const highlights = [
-  ['Lin', ja ? '¥500' : '$5', ja ? '海側の席に座りたい！' : 'Save me a seat by the sea!'],
-  ['Kai', ja ? '¥1,000' : '$10', ja ? '毎朝この電車に乗っていました' : 'I used to ride this train every morning.'],
+  { at: 6, author: 'Lin', amount: ja ? '¥500' : '$5', text: ja ? '海側の席に座りたい！' : 'Save me a seat by the sea!' },
+  { at: 9, author: 'Kai', amount: ja ? '¥1,000' : '$10', text: ja ? '毎朝この電車で通ってた' : 'I rode this train to school.' },
 ];
 ---
 <style id="chat-styles" is:inline set:html={chatStyles}></style>
@@ -51,19 +48,7 @@ const highlights = [
     </svg>
   </div>
   <div class="player" id="player">
-    <div class="stage-art">
-      <picture>
-        <source media="(max-width: 660px)" srcset={tall.srcSet.attribute} sizes="calc(100vw - 28px)" />
-        <Image src={cover} widths={[800, 1024, 1280, 1536, 1664, 2368]} sizes="(max-width: 1340px) 90vw, clamp(1090px, 132svh, clamp(1180px, 76vw, 1440px))"
-          alt="" loading="eager" fetchpriority="high" decoding="async" quality={84} format="webp" />
-      </picture>
-      <video id="coast" preload="none" muted playsinline loop aria-hidden="true" disablepictureinpicture>
-        <source src={base + 'coast-tall-av1.mp4'} media="(max-width: 660px)" type='video/mp4; codecs="av01.0.05M.08"' />
-        <source src={base + 'coast-tall.mp4'} media="(max-width: 660px)" type="video/mp4" />
-        <source src={base + 'coast-av1.mp4'} type='video/mp4; codecs="av01.0.08M.08"' />
-        <source src={base + 'coast.mp4'} type="video/mp4" />
-      </video>
-    </div>
+    <Coast />
     <div id="shadow-root-live-chat"></div>
     <div class="sample-layout">
       <div id="chat" role="group" aria-label={ui.chat}>
@@ -80,8 +65,8 @@ const highlights = [
           <div id="ticker" hidden>
             <yt-live-chat-ticker-renderer>
               <div class="highlights">
-                {highlights.map(([author, amount, text], i) => (
-                  <div>
+                {highlights.map(({ at, author, amount, text }, i) => (
+                  <div data-at={at} class={i === 0 ? 'tip-green' : 'tip-blue'} hidden>
                     <button id={'highlight-' + i} aria-expanded="false"
                       aria-label={author + ' · ' + amount} aria-controls={'highlight-text-' + i}>{amount}</button>
                     <div class="highlight-text" id={'highlight-text-' + i} hidden>

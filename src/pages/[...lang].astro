@@ -41,18 +41,20 @@ const supported = locales.map(({ lang }) => lang.toLowerCase());
       </script>
     )}
   </Fragment>
-  <section class="intro wrap" aria-labelledby="headline">
-    <h1 id="headline">
-      <span>{t.headline[0]}</span>{' '}
-      <span class="accent">
-        {t.headline[1]}
-        <svg viewBox="0 0 320 18" preserveAspectRatio="none" aria-hidden="true">
-          <path fill="currentColor" d="M2 15.9C36 4.7 114 .3 185 .5 242 .4 285 3.1 312 8.4c3.5.6 8.5 4.4 7.4 6.5-.6 1.2-4 .6-9-.1C251.8 7 146.3 6.4 69.8 11.1c-25.6 1.6-49.1 4-64.9 6.5-4.2.7-6.6-.5-2.9-1.7Z"/>
-        </svg>
-      </span>
-    </h1>
-    <p>{t.heroDesc.split('\n').map(line => <span>{line}</span>)}</p>
-    <Install label={t.install} />
+  <section class="intro" aria-labelledby="headline">
+    <div class="wrap">
+      <h1 id="headline">
+        <span>{t.headline[0]}</span>{' '}
+        <span class="accent">
+          {t.headline[1]}
+          <svg viewBox="0 0 320 21" preserveAspectRatio="none" aria-hidden="true">
+            <path fill="currentColor" d="M2 9Q87-1 214 1Q281 1 316 6Q324 10 315 10Q246 4 93 7L72 20Q68 22 69 17L72 8Q35 8 3 11Q-2 11 2 9Z"/>
+          </svg>
+        </span>
+      </h1>
+      <p>{t.heroDesc.split('\n').map(line => <span>{line}</span>)}</p>
+      <Install label={t.install} />
+    </div>
   </section>
   <Demo ui={t.ui} locale={locale} />
   <Guide locale={locale} t={t} />

@@ -167,7 +167,7 @@ def water():
 def scenery(cam):
     viaduct()
     water()
-    horizon(cam)
+    return horizon(cam)
 
 
 def ripples(tree, gradient, rig):

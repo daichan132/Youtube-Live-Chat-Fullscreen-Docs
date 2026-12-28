@@ -1,0 +1,53 @@
+---
+import { getImage } from 'astro:assets';
+import { base } from '../i18n';
+import day from '../assets/shiomi.png';
+import dayTall from '../assets/shiomi-tall.png';
+import night from '../assets/shiomi-night.png';
+import nightTall from '../assets/shiomi-night-tall.png';
+
+const portrait = '(max-width: 660px)';
+const shots = await Promise.all([
+  { theme: 'light', movie: 'coast', wide: day, tall: dayTall },
+  { theme: 'dark', movie: 'coast-night', wide: night, tall: nightTall },
+].map(async ({ theme, movie, wide, tall }) => ({
+  theme,
+  movie: base + movie,
+  wide: await getImage({ src: wide, widths: [800, 1024, 1280, 1536, 1920, 2368], format: 'webp', quality: 84 }),
+  tall: await getImage({ src: tall, widths: [400, 640, 800, 1088, 1248], format: 'webp', quality: 84 }),
+})));
+---
+{/* Some preload scanners look inside templates. Only promote the active poster. */}
+{shots.map(({ theme, movie, wide, tall }) => (
+  <template id={'coast-' + theme}>
+    <picture>
+      <source media={portrait} srcset={tall.srcSet.attribute} sizes="100vw" />
+      <img alt="" src={wide.src} srcset={wide.srcSet.attribute} sizes="100vw" loading="lazy" fetchpriority="high" decoding="async" />
+    </picture>
+    <video id="coast" preload="none" muted playsinline loop disablepictureinpicture>
+      <source src={movie + '-tall-av1.mp4'} media={portrait} type='video/mp4; codecs="av01.0.05M.08"' />
+      <source src={movie + '-tall.mp4'} media={portrait} type="video/mp4" />
+      <source src={movie + '-av1.mp4'} type='video/mp4; codecs="av01.0.08M.08"' />
+      <source src={movie + '.mp4'} type="video/mp4" />
+    </video>
+  </template>
+))}
+<div class="stage-art" aria-hidden="true">
+  <noscript>
+    <picture>
+      <source media={portrait} srcset={shots[0].tall.srcSet.attribute} sizes="100vw" />
+      <img alt="" src={shots[0].wide.src} srcset={shots[0].wide.srcSet.attribute} sizes="100vw" fetchpriority="high" />
+    </picture>
+  </noscript>
+  <script is:inline>
+    // Start the poster request before the chat and player scripts load.
+    {
+      const theme = document.documentElement.dataset.theme || 'light';
+      for (const shot of document.querySelectorAll('template[id^="coast-"]')) {
+        shot.content.querySelector('img').loading = 'eager';
+        if (shot.id === 'coast-' + theme) document.currentScript.before(shot.content.cloneNode(true));
+      }
+    }
+  </script>
+  <span class="stage-edges"></span>
+</div>

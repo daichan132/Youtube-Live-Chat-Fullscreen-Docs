@@ -80,9 +80,12 @@ yt-live-chat-renderer button:hover { background-color: var(--extension-yt-live-c
   flex: none;
 }
 .highlights { position: relative; padding-bottom: 8px; }
-.highlights > div { --highlight: #00bfa5; --on-highlight: #051f1b; }
-.highlights > div + div { --highlight: #1565c0; --on-highlight: white; }
-.highlights button, .highlight-text { background: var(--highlight); color: var(--on-highlight); }
+.tip-green { --highlight: #00bfa5; --on-highlight: #051f1b; }
+.tip-blue { --highlight: #1565c0; --on-highlight: white; }
+.highlights button, .highlight-text, #items > yt-live-chat-paid-message-renderer {
+  background: var(--highlight);
+  color: var(--on-highlight);
+}
 .highlights button { min-height: 30px; padding: 0 13px; font-size: 13px; font-weight: 600; border-radius: 20px; }
 .highlights button:hover, .highlights button[aria-expanded=true] { filter: brightness(1.08); }
 .highlight-text {
@@ -94,6 +97,18 @@ yt-live-chat-renderer button:hover { background-color: var(--extension-yt-live-c
   border-radius: 10px;
 }
 .highlight-text span { display: block; margin-top: 4px; line-height: 1.4; }
+#items > yt-live-chat-paid-message-renderer {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin: var(--extension-yt-live-chat-spacing) 12px;
+  padding-inline: 10px;
+  border-radius: 9px;
+  font-size: var(--extension-yt-live-chat-font-size);
+  overflow-wrap: anywhere;
+}
+yt-live-chat-paid-message-renderer > * { display: flex; align-items: center; min-height: calc(1em + 19px); }
 yt-live-chat-banner-renderer { margin: 0 12px 8px; padding-inline: 9px 0; border-radius: 8px; }
 yt-live-chat-banner-renderer > svg { flex: none; }
 yt-live-chat-banner-renderer > yt-live-chat-text-message-renderer {
@@ -144,9 +159,7 @@ yt-live-chat-item-list-renderer { position: relative; flex: 1; min-height: 0; }
   margin: var(--extension-yt-live-chat-spacing) 0;
   line-height: normal;
   overflow-wrap: anywhere;
-  transition: opacity .12s;
 }
-#items > [data-partial] { opacity: 0; }
 #items > yt-live-chat-text-message-renderer > div {
   text-shadow: var(--extension-yt-live-text-shadow, none);
 }

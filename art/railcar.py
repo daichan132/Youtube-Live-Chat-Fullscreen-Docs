@@ -16,7 +16,7 @@ from geometry import (
 )
 
 
-def motorcar(scene):
+def motorcar(scene, night=False):
     body = group("27 • Local service", scene)
     red = material("Vermilion enamel", "ff3023", 0.18)
     bright = material("Fresh paint", "ff4630", 0.18)
@@ -35,6 +35,9 @@ def motorcar(scene):
     sky = ink("Window reflection", "325970")
     gleam = ink("Sky glint", "4b7789")
     sill = ink("Reflected interior", "102737")
+    cabin = ink("Saloon lamps", "ffca72") if night else glass
+    ceiling = ink("Lit ceiling", "fff2b4") if night else sky
+    seats = ink("Bench", "ad6845") if night else sill
 
     def layer(name, mat, z0, z1, width=2.78, length=14.6, radius=0.245, bevel=0.01):
         slab(name, body, mat, (-7.3, 0, (z0 + z1) / 2), outline(length, width, radius, 10), z1 - z0, "z", bevel)
@@ -65,9 +68,9 @@ def motorcar(scene):
         d = 0.047 if door else 0.018
         side("Window seal", frame, x, z, w, h, d, 0.073)
         side("Silver frame", steel, x, z, w - 0.043, h - 0.045, d + 0.014, 0.061)
-        side("Glass", glass, x, z, w - 0.094, h - 0.094, d + 0.025, 0.05)
-        side("Blue horizon", sky, x, z + 0.265 * h, w - 0.118, 0.276 * h, d + 0.036, 0.028)
-        side("Sill reflection", sill, x, z - 0.344 * h, w - 0.106, 0.16 * h, d + 0.038)
+        side("Glass", cabin, x, z, w - 0.094, h - 0.094, d + 0.025, 0.05)
+        side("Reflected light", ceiling, x, z + 0.265 * h, w - 0.118, 0.276 * h, d + 0.036, 0.028)
+        side("Sill reflection", seats, x, z - 0.344 * h, w - 0.106, 0.16 * h, d + 0.038)
         if not door:
             side("Ventilator", steel, x, z + 0.22 * h, w - 0.06, 0.022, d + 0.052)
             side("Central mullion", steel, x, z, 0.036, h - 0.02, d + 0.052)
